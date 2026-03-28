@@ -1,0 +1,1576 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ complaint.title }} - Complaint Details | ECO Track</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome - REMOVED (already in nav.html) -->
+
+    <style>
+        :root {
+            --primary: #2D8A3E;
+            --primary-dark: #1F5F2A;
+            --primary-light: #e8f5e9;
+            --primary-lighter: #f4fbf5;
+            --amber: #f59e0b;
+            --amber-light: #fef3c7;
+            --blue: #3b82f6;
+            --blue-light: #dbeafe;
+            --green: #22c55e;
+            --green-light: #dcfce7;
+            --gray-900: #111827;
+            --gray-800: #1f2937;
+            --gray-700: #374151;
+            --gray-600: #4b5563;
+            --gray-500: #6b7280;
+            --gray-400: #9ca3af;
+            --gray-300: #d1d5db;
+            --gray-200: #e5e7eb;
+            --gray-100: #f3f4f6;
+            --red: #ef4444;
+            --gray-50: #f9fafb;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--gray-50);
+            color: var(--gray-700);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+
+        }
+
+        /* REMOVED: Navbar styles - now in nav.html */
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 5%;
+            flex: 1;
+        }
+
+        /* Back Link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray-600);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+        }
+
+        /* Header Section */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .header-left {
+            flex: 1;
+        }
+
+        .header-title-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .page-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.25rem;
+            color: var(--gray-900);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .status-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .status-in-progress {
+            background: var(--blue-light);
+            color: var(--blue);
+        }
+
+        .status-in-progress::before {
+            background: var(--blue);
+            animation: pulse 2s infinite;
+        }
+
+        .status-pending {
+            background: var(--amber-light);
+            color: var(--amber);
+        }
+
+        .status-pending::before {
+            background: var(--amber);
+        }
+
+        .status-resolved {
+            background: var(--green-light);
+            color: #166534;
+        }
+
+        .status-resolved::before {
+            background: var(--green);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .header-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+
+        .header-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.65rem 1.25rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-outline {
+            background: var(--white);
+            color: var(--gray-700);
+            border: 1px solid var(--gray-300);
+        }
+
+        .btn-outline:hover {
+            background: var(--gray-50);
+            border-color: var(--gray-400);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-100);
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 24px;
+            left: 15%;
+            right: 15%;
+            height: 4px;
+            background: var(--gray-200);
+            border-radius: 2px;
+        }
+
+        .timeline-progress {
+            position: absolute;
+            top: 24px;
+            left: 15%;
+            width: 50%;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: width 0.5s ease;
+        }
+
+        .timeline-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            flex: 1;
+        }
+
+        .step-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            border: 3px solid var(--gray-200);
+            background: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .step-icon i {
+            font-size: 1.25rem;
+            color: var(--gray-400);
+        }
+
+        .timeline-step.completed .step-icon {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .timeline-step.completed .step-icon i {
+            color: var(--white);
+        }
+
+        .timeline-step.active .step-icon {
+            background: var(--white);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+
+        .timeline-step.active .step-icon i {
+            color: var(--primary);
+        }
+
+        .step-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-step:not(.completed):not(.active) .step-title {
+            color: var(--gray-400);
+        }
+
+        .step-date {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .timeline-step:not(.completed):not(.active) .step-date {
+            color: var(--gray-300);
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 2rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-100);
+            margin-bottom: 1.5rem;
+        }
+
+        .card:last-child {
+            margin-bottom: 0;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-lighter);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .card-subtitle {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            margin-top: 0.25rem;
+        }
+
+        /* Details Grid */
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.875rem;
+        }
+
+        .detail-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gray-50);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-500);
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .detail-icon.urgency-high {
+            background: #fef2f2;
+            color: var(--red);
+        }
+
+        .detail-content {
+            flex: 1;
+        }
+
+        .detail-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.25rem;
+        }
+
+        .detail-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        /* Description Section */
+        .description-section {
+            border-top: 1px solid var(--gray-100);
+            padding-top: 1.5rem;
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+
+        .description-text {
+            color: var(--gray-600);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .description-text p {
+            margin-bottom: 1rem;
+        }
+
+        .description-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Action Buttons Row */
+        .actions-row {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-100);
+        }
+
+        .btn-large {
+            padding: 0.875rem 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* Evidence Gallery */
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .photo-count {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            font-weight: 500;
+        }
+
+        .gallery-main {
+            width: 100%;
+            height: 260px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .gallery-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-main:hover img {
+            transform: scale(1.03);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .gallery-thumb {
+            height: 120px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-thumb:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-thumb::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0);
+            transition: background 0.3s;
+        }
+
+        .gallery-thumb:hover::after {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        /* Map Section */
+        .map-container {
+            width: 100%;
+            height: 280px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 1rem;
+            background: var(--gray-100);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .map-overlay {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+        }
+
+        .map-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .coordinates {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+
+        .coordinates-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Officer Card */
+        .officer-card {
+            background: var(--primary-lighter);
+            border: 1px solid var(--primary-light);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .officer-card:hover {
+            background: var(--primary-light);
+            transform: translateX(4px);
+        }
+
+        .officer-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .officer-info {
+            flex: 1;
+        }
+
+        .officer-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.25rem;
+        }
+
+        .officer-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+        }
+
+        .officer-dept {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+
+        .officer-arrow {
+            color: var(--primary);
+            font-size: 1.25rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--white);
+            border-top: 1px solid var(--gray-200);
+            padding: 3rem 5%;
+            margin-top: 3rem;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 3rem;
+        }
+
+        .footer-brand {
+            max-width: 320px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo img {
+            width: 36px;
+            height: 36px;
+        }
+
+        .footer-logo span {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .footer-desc {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-500);
+            text-decoration: none;
+            transition: color 0.2s;
+            font-size: 1.1rem;
+        }
+
+        .footer-social a:hover {
+            color: var(--primary);
+        }
+
+        .footer-col h4 {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            text-transform: uppercase;
+            margin-bottom: 1.25rem;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--gray-600);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .emergency-box {
+            background: var(--gray-50);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+        }
+
+        .emergency-title {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .hotline {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .hotline-icon {
+            width: 40px;
+            height: 40px;
+            background: #fef2f2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--red);
+        }
+
+        .hotline-info {
+            flex: 1;
+        }
+
+        .hotline-number {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .hotline-desc {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        .btn-chat {
+            width: 100%;
+            margin-top: 0.5rem;
+            background: var(--gray-800);
+            color: var(--white);
+            justify-content: center;
+        }
+
+        .btn-chat:hover {
+            background: var(--gray-900);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 2rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copyright {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-legal a {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 10%;
+                right: 10%;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* REMOVED: .nav-links display: none - handled in nav.html */
+
+            .page-header {
+                flex-direction: column;
+            }
+
+            .header-actions {
+                width: 100%;
+            }
+
+            .header-actions .btn {
+                flex: 1;
+                justify-content: center;
+            }
+
+            .timeline {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .timeline::before,
+            .timeline-progress {
+                display: none;
+            }
+
+            .timeline-step {
+                flex-direction: row;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .step-icon {
+                margin-bottom: 0;
+            }
+
+            .step-content {
+                text-align: left;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .footer-brand {
+                max-width: 100%;
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+
+            .emergency-box {
+                max-width: 300px;
+                margin: 0 auto;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+        }
+
+        /* ── Print / PDF styles ── */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+
+            #printable-complaint,
+            #printable-complaint * {
+                visibility: visible;
+            }
+
+            .print-header {
+                display: block !important;
+                visibility: visible !important;
+            }
+
+            #printable-complaint {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white;
+                padding: 30px 40px;
+            }
+
+            .header-actions,
+            .actions-row,
+            .btn,
+            .footer,
+            .back-link,
+            .navbar,
+            .main-navbar,
+            .nav-container,
+            .nav-user-wrap,
+            .nav-bell-wrap,
+            .map-container,
+            .lightbox {
+                display: none !important;
+            }
+
+            .card,
+            .timeline-section {
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            /* Gallery images */
+            .gallery-main {
+                height: 220px !important;
+                margin-bottom: 12px !important;
+            }
+            .gallery-main img {
+                width: 100% !important;
+                height: 220px !important;
+                object-fit: cover !important;
+            }
+            .gallery-grid {
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 10px !important;
+            }
+            .gallery-thumb {
+                height: 120px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            .gallery-thumb img {
+                width: 100% !important;
+                height: 120px !important;
+                object-fit: cover !important;
+            }
+            .card {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            a[href]:after {
+                content: "" !important;
+            }
+
+            /* page title size */
+            .page-title {
+                font-size: 1.5rem !important;
+            }
+
+            /* ── Location card في الطباعة ── */
+            /* إخفاء الـ map والـ coordinates والـ buttons */
+            .map-container,
+            .print-hide {
+                display: none !important;
+            }
+
+            /* عرض العنوان النصي بشكل واضح */
+            .map-info {
+                display: block !important;
+                padding: 8px 0 !important;
+            }
+
+            .map-info .coordinates {
+                display: block !important;
+            }
+
+            .coordinates-label {
+                font-weight: 700 !important;
+                font-size: 0.75rem !important;
+                text-transform: uppercase !important;
+                color: #6b7280 !important;
+                margin-bottom: 4px !important;
+            }
+        }
+
+        .print-header {
+            display: none;
+            border-bottom: 2px solid #2D8A3E;
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+
+        .print-header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .print-header-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .print-header-brand span {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2D8A3E;
+        }
+
+        .print-header-meta {
+            text-align: right;
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        .print-header-meta strong {
+            display: block;
+            font-size: 0.9rem;
+            color: #111827;
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include "includes/navbar.html" %}
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <!-- Back Link -->
+        <a href="{% url 'my_complaints' %}" class="back-link">
+            <i class="fas fa-chevron-left"></i>
+            Back to My Complaints
+        </a>
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="header-left">
+                <div class="header-title-row">
+                    <h1 class="page-title">{{ complaint.title|default:"Illegal Waste Disposal at Pine Forest" }}</h1>
+                    {% if complaint.status == "NEW" %}
+                    <span class="status-badge status-pending">New</span>
+                    {% elif complaint.status == "IN_PROGRESS" %}
+                    <span class="status-badge status-in-progress">In Progress</span>
+                    {% elif complaint.status == "RESOLVED" %}
+                    <span class="status-badge status-resolved">Resolved</span>
+                    {% endif %}
+                </div>
+                <div class="header-meta">
+                    <span>
+                        <i class="fas fa-hashtag"></i>
+                        Tracking ID: {{ complaint.complaint_id|default:"REP-2024-001" }}
+                    </span>
+                    <span>•</span>
+                    <span>
+                        <i class="far fa-clock"></i>
+                        {{ complaint.created_at|timesince }} ago
+                    </span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-outline" onclick="shareComplaint()">
+                    <i class="fas fa-share-alt"></i>
+                    Share
+                </button>
+            </div>
+        </div>
+
+        <!-- Printable Content Start -->
+        <div id="printable-complaint">
+
+        <!-- Print Header: يظهر فقط عند الطباعة -->
+        <div class="print-header">
+            <div class="print-header-inner">
+                <div class="print-header-brand">
+                    <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="20" r="20" fill="#e8f5e9"/>
+                        <path d="M20 8C13.4 8 8 13.4 8 20s5.4 12 12 12 12-5.4 12-12S26.6 8 20 8zm-1 17v-6l-3 3-1.4-1.4L20 15l5.4 5.6L24 22l-3-3v6h-2z" fill="#2D8A3E"/>
+                    </svg>
+                    <span>ECO Track</span>
+                </div>
+                <div class="print-header-meta">
+                    <strong>Environmental Complaint Report</strong>
+                    Tracking ID: {{ complaint.complaint_id }} &middot; Printed: {% now "M d, Y" %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="timeline-section">
+            <div class="timeline">
+                {% if complaint.status == 'IN_PROGRESS' %}
+                <div class="timeline-progress" style="width: 50%;"></div>
+                {% elif complaint.status == 'RESOLVED' %}
+                <div class="timeline-progress" style="width: 100%;"></div>
+                {% else %}
+                <div class="timeline-progress" style="width: 0%;"></div>
+                {% endif %}
+
+                <!-- Step 1: Submitted -->
+                <div class="timeline-step completed">
+                    <div class="step-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="step-content">
+                        <div class="step-title">Submitted</div>
+                        <div class="step-date">
+                            {{ complaint.created_at|date:"M d, Y" }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: In Progress -->
+                <div
+                    class="timeline-step {% if complaint.status == 'IN_PROGRESS' %}active{% elif complaint.status == 'RESOLVED' %}completed{% endif %}">
+                    <div class="step-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="step-content">
+                        <div class="step-title">In Progress</div>
+                        <div class="step-date">
+                            {% if complaint.status == 'IN_PROGRESS' or complaint.status == 'RESOLVED' %}
+                            {{ complaint.updated_at|date:"M d, Y"|default:"-" }}
+                            {% else %}-{% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Resolved -->
+                <div class="timeline-step {% if complaint.status == 'RESOLVED' %}completed{% endif %}">
+                    <div class="step-icon">
+                        <i class="fas fa-flag-checkered"></i>
+                    </div>
+                    <div class="step-content">
+                        <div class="step-title">Resolved</div>
+                        <div class="step-date">
+                            {% if complaint.status == 'RESOLVED' %}
+                            {{ complaint.resolved_at|date:"M d, Y"|default:"-" }}
+                            {% else %}-{% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+
+            <!-- Left Column -->
+            <div class="left-column">
+
+                <!-- Complaint Details Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div>
+                            <h2 class="card-title">Complaint Details</h2>
+                            <p class="card-subtitle">Comprehensive information regarding the submitted environmental
+                                report.</p>
+                        </div>
+                    </div>
+
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-tag"></i>
+                            </div>
+                            <div class="detail-content">
+                                <div class="detail-label">Category</div>
+                                <div class="detail-value">
+                                    {% if complaint.category %}
+                                        {{ complaint.get_category_display }}
+                                    {% else %}
+                                        Waste Management
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="far fa-calendar-alt"></i>
+                            </div>
+                            <div class="detail-content">
+                                <div class="detail-label">Date Submitted</div>
+                                <div class="detail-value">
+                                    {% if complaint.created_at %}
+                                        {{ complaint.created_at|date:"F d, Y" }}
+                                    {% else %}
+                                        October 12, 2024
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="detail-content">
+                                <div class="detail-label">Exact Location</div>
+                                <div class="detail-value">{{ complaint.address|default:"East Sector, Pine Trail" }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-icon urgency-high">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="detail-content">
+                                <div class="detail-label">Urgency Level</div>
+                                <div class="detail-value">{{ complaint.get_urgency_display|default:"High" }}</div>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="detail-content">
+                                <div class="detail-label">Submitted By</div>
+                                <div class="detail-value">
+                                    {% if complaint.name %}
+                                        {{ complaint.name }}
+                                    {% elif user.get_full_name %}
+                                        {{ user.get_full_name }}
+                                    {% else %}
+                                        {{ user.username }}
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="description-section">
+                        <h3 class="section-label">Full Description</h3>
+                        <div class="description-text">
+                            {% if complaint.description %}
+                            {{ complaint.description|linebreaks }}
+                            {% else %}
+                            <p>No description provided.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="actions-row">
+                        <button class="btn btn-outline btn-large" onclick="downloadPDF()">
+                            <i class="fas fa-download"></i>
+                            Download Report PDF
+                        </button>
+                        <a href="{% url 'edit_complaint' complaint.complaint_id %}" class="btn btn-outline btn-large">
+                            <i class="fas fa-edit"></i>
+                            Update Information
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="right-column">
+
+                <!-- Evidence Gallery Card -->
+                <div class="card">
+                    <div class="gallery-header">
+                        <div class="card-header" style="margin-bottom: 0;">
+                            <div class="card-icon">
+                                <i class="fas fa-images"></i>
+                            </div>
+                            <h2 class="card-title">Evidence Gallery</h2>
+                        </div>
+                        {% if complaint.images.count > 0 %}
+                        <span class="photo-count">{{ complaint.images.count }} Photos</span>
+                        {% elif complaint.image %}
+                        <span class="photo-count">1 Photo</span>
+                        {% else %}
+                        <span class="photo-count">0 Photos</span>
+                        {% endif %}
+                    </div>
+
+                    {% if complaint.images.count > 0 %}
+                    <div class="gallery-main" onclick="openLightbox(0)">
+                        <img src="{{ complaint.images.all.0.image.url }}" alt="Evidence 1">
+                    </div>
+                    {% if complaint.images.count > 1 %}
+                    <div class="gallery-grid">
+                        {% for img in complaint.images.all %}
+                        {% if forloop.counter > 1 and forloop.counter <= 3 %} <div class="gallery-thumb"
+                            onclick="openLightbox({{ forloop.counter0 }})">
+                            <img src="{{ img.image.url }}" alt="Evidence {{ forloop.counter }}">
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% elif complaint.image %}
+                <div class="gallery-main" onclick="openLightbox(0)">
+                    <img src="{{ complaint.image.url }}" alt="Evidence">
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Incident Location Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h2 class="card-title">Incident Location</h2>
+                </div>
+
+                <div class="map-container">
+                    {% if complaint.latitude and complaint.longitude %}
+                    <iframe
+                        src="https://www.google.com/maps?q={{ complaint.latitude }},{{ complaint.longitude }}&output=embed"
+                        allowfullscreen="" loading="lazy">
+                    </iframe>
+                    {% else %}
+                    <div style="height:100%;display:flex;align-items:center;justify-content:center;color:#6b7280;">
+                        No map coordinates available
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="map-info">
+                    <!-- العنوان النصي - يظهر دايماً -->
+                    {% if complaint.address %}
+                    <div class="coordinates">
+                        <div class="coordinates-label">Address</div>
+                        <div>{{ complaint.address }}</div>
+                    </div>
+                    {% endif %}
+                    <!-- الـ coordinates - تتخفى في الطباعة -->
+                    <div class="coordinates print-hide">
+                        <div class="coordinates-label">Coordinates</div>
+                        <div>
+                            {% if complaint.latitude and complaint.longitude %}
+                            {{ complaint.latitude }}, {{ complaint.longitude }}
+                            {% else %}
+                            Not available
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% if complaint.latitude and complaint.longitude %}
+                    <a href="https://maps.google.com/?q={{ complaint.latitude }},{{ complaint.longitude }}"
+                        target="_blank" class="btn btn-outline print-hide">
+                        Open in Google Maps
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+    </div>
+    </div>
+
+    </div>
+    <!-- Printable Content End -->
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="{% static 'images/leaflogo.png' %}" alt="ECO Track">
+                    <span>ECO Track</span>
+                </div>
+                <p class="footer-desc">
+                    Empowering citizens to protect our environment through transparent reporting and real-time
+                    monitoring of ecological issues.
+                </p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Share"><i class="fas fa-share-alt"></i></a>
+                    <a href="#" aria-label="Copy Link"><i class="fas fa-link"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="{% url 'report_issue' %}">Submit Report</a></li>
+                    <li><a href="{% url 'my_complaints' %}">Track Status</a></li>
+                    <li><a href="{% url 'map' %}">Impact Map</a></li>
+                    <li><a href="#">Community Forum</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Environmental Guidelines</a></li>
+                    <li><a href="#">State Regulations</a></li>
+                    <li><a href="#">API Documentation</a></li>
+                    <li><a href="#">Help Center</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <div class="emergency-box">
+                    <h4 class="emergency-title">Emergency Contact</h4>
+                    <div class="hotline">
+                        <div class="hotline-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="hotline-info">
+                            <div class="hotline-number">Hotline: 1-800-ECO-HELP</div>
+                            <div class="hotline-desc">24/7 Environmental Emergency</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-chat">
+                        <i class="fas fa-comment-dots"></i>
+                        Live Support Chat
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="footer-copyright">© 2026 ECO Track System. All environmental data is publicly accessible.</p>
+            <div class="footer-legal">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Accessibility</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox"
+        style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 1000; align-items: center; justify-content: center;">
+        <button onclick="closeLightbox()"
+            style="position: absolute; top: 20px; right: 20px; background: none; border: none; color: white; font-size: 2rem; cursor: pointer;">
+            <i class="fas fa-times"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="Full size"
+            style="max-width: 90%; max-height: 90%; object-fit: contain; border-radius: 8px;">
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Lightbox functionality - dynamic images from complaint
+        const images = "{% for img in complaint.images.all %}{{ img.image.url }}|{% endfor %}{% if complaint.image %}{{ complaint.image.url }}{% endif %}"
+            .split("|")
+            .filter(u => u && u.trim() !== "");
+
+        function openLightbox(index) {
+            if (images.length === 0 || index >= images.length) return;
+            document.getElementById('lightbox-img').src = images[index];
+            document.getElementById('lightbox').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+            document.body.style.overflow = '';
+        }
+
+        // Close lightbox on escape key
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Share functionality
+        function shareComplaint() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'ECO Track Complaint',
+                    text: 'Check out this environmental complaint on ECO Track',
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                alert('Link copied to clipboard!');
+            }
+        }
+
+        // Download PDF
+        function downloadPDF() {
+            window.print();
+        }
+
+        // Close lightbox on background click
+        document.getElementById('lightbox').addEventListener('click', function (e) {
+            if (e.target === this) closeLightbox();
+        });
+
+        (function () {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('print') === 'true') {
+                window.addEventListener('load', function () {
+                    setTimeout(function () { window.print(); }, 800);
+                });
+            }
+        })();
+    </script>
+
+</body>
+
+</html>

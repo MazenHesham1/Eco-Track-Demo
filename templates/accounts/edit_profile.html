@@ -1,0 +1,1619 @@
+{% load static %}
+{% load tz %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECO Track — Edit Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --green-primary: #22c55e;
+            --green-dark: #16a34a;
+            --green-light: #dcfce7;
+            --text-dark: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+            --bg-light: #f9fafb;
+            --white: #ffffff;
+            --red: #ef4444;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            background: var(--bg-light);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 32px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--green-dark);
+            text-decoration: none;
+        }
+
+        .brand img {
+            width: 32px;
+            height: 32px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-tabs a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding: 20px 0;
+            border-bottom: 2px solid transparent;
+            transition: all .2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-tabs a.active {
+            color: var(--green-primary);
+            border-bottom-color: var(--green-primary);
+        }
+
+        .nav-tabs a:hover {
+            color: var(--green-primary);
+        }
+
+        .nav-tabs svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .notification-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: all .2s;
+        }
+
+        .notification-btn:hover {
+            background: var(--bg-light);
+        }
+
+        .notification-btn svg {
+            width: 20px;
+            height: 20px;
+            color: var(--text-muted);
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: var(--red);
+            border-radius: 50%;
+            border: 2px solid var(--white);
+        }
+
+        /* User Menu with Dropdown */
+        .user-menu-wrapper {
+            position: relative;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 6px 12px 6px 6px;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            background: var(--white);
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .user-menu:hover {
+            background: var(--bg-light);
+        }
+
+        .user-menu img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .user-menu span {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .user-menu svg {
+            width: 16px;
+            height: 16px;
+            color: var(--text-muted);
+            transition: transform 0.2s;
+        }
+
+        .user-menu.active svg {
+            transform: rotate(180deg);
+        }
+
+        /* User Dropdown Menu */
+        .user-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            width: 220px;
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.2s;
+            z-index: 1001;
+        }
+
+        .user-dropdown.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .user-dropdown-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .user-dropdown-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .user-dropdown-email {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .user-dropdown-menu {
+            padding: 8px;
+        }
+
+        .user-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: pointer;
+            width: 100%;
+            border: none;
+            background: none;
+            text-align: left;
+        }
+
+        .user-dropdown-item:hover {
+            background: var(--bg-light);
+        }
+
+        .user-dropdown-item svg {
+            width: 18px;
+            height: 18px;
+            color: var(--text-muted);
+        }
+
+        .user-dropdown-item.danger {
+            color: var(--red);
+        }
+
+        .user-dropdown-item.danger svg {
+            color: var(--red);
+        }
+
+        .user-dropdown-divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: 8px 0;
+        }
+
+        /* MAIN CONTENT */
+        main {
+            flex: 1;
+            padding: 48px 32px;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        /* CONTENT GRID */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 48px;
+        }
+
+        /* PROFILE PHOTO SECTION */
+        .profile-photo-section {
+            text-align: center;
+        }
+
+        .profile-photo-section h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        .photo-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--white);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .online-indicator {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            width: 24px;
+            height: 24px;
+            background: var(--green-primary);
+            border-radius: 50%;
+            border: 3px solid var(--white);
+        }
+
+        .btn-change-photo {
+            width: 100%;
+            padding: 10px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--white);
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            transition: all .2s;
+        }
+
+        .btn-change-photo:hover {
+            background: var(--bg-light);
+            border-color: var(--text-muted);
+        }
+
+        .btn-change-photo svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .btn-remove {
+            background: none;
+            border: none;
+            color: var(--red);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin: 0 auto;
+            transition: opacity .2s;
+        }
+
+        .btn-remove:hover {
+            opacity: 0.8;
+        }
+
+        .btn-remove svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .photo-hint {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        /* INFO CARDS */
+        .info-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .info-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-card-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--green-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .info-card-icon svg {
+            width: 20px;
+            height: 20px;
+            color: var(--green-primary);
+        }
+
+        .info-card-content {
+            text-align: left;
+        }
+
+        .info-card-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .info-card-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* FORM SECTIONS */
+        .form-sections {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .form-section {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 32px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        .section-title h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .section-title p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-icon svg {
+            width: 20px;
+            height: 20px;
+            color: var(--text-muted);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper svg {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: var(--text-muted);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 12px 10px 40px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text-dark);
+            background: var(--white);
+            transition: all .2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--green-primary);
+            box-shadow: 0 0 0 3px var(--green-light);
+        }
+
+        .form-hint {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        /* SECURITY SECTION */
+        .security-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .security-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .security-item:first-child {
+            padding-top: 0;
+        }
+
+        .security-info h4 {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .security-info p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .btn-secondary {
+            padding: 8px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--white);
+            color: var(--text-dark);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all .2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-light);
+            border-color: var(--text-muted);
+        }
+
+        .two-factor-box {
+            display: flex;
+            gap: 16px;
+            padding: 20px;
+            background: var(--bg-light);
+            border-radius: 10px;
+            margin-top: 16px;
+        }
+
+        .two-factor-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .two-factor-icon svg {
+            width: 20px;
+            height: 20px;
+            color: var(--text-muted);
+        }
+
+        .two-factor-content h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .two-factor-content p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* FORM ACTIONS */
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 8px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn-cancel {
+            padding: 10px 20px;
+            border: none;
+            background: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color .2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-cancel:hover {
+            color: var(--text-dark);
+        }
+
+
+        .btn-save {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 8px;
+            background: var(--green-primary);
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .btn-save:hover {
+            background: var(--green-dark);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--white);
+            border-top: 1px solid var(--border-color);
+            padding: 24px 32px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--green-dark);
+        }
+
+        .footer-brand img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .footer-left span {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color .2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--green-primary);
+        }
+
+        /* NOTIFICATION MENU */
+        .notif-menu {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            width: 320px;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 10px;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .1);
+            z-index: 999;
+        }
+
+        .notif-menu.show {
+            display: block;
+        }
+
+        .notif-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 4px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .notif-title {
+            font-weight: 600;
+        }
+
+        .mark-all-btn {
+            border: none;
+            background: transparent;
+            color: var(--green-dark);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .mark-all-btn:hover {
+            text-decoration: underline;
+        }
+
+        .notif-item {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+
+        .notif-item:last-child {
+            border-bottom: none;
+        }
+
+        .notif-item.unread {
+            background: #f0fdf4;
+            font-weight: 600;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 968px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-photo-section {
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .info-cards {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .info-card {
+                flex: 1;
+                min-width: 200px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            header {
+                padding: 0 16px;
+            }
+
+            .nav-tabs {
+                display: none;
+            }
+
+            main {
+                padding: 24px 16px;
+            }
+
+            .form-section {
+                padding: 24px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+
+            .form-actions {
+                flex-wrap: wrap;
+            }
+
+            .btn-cancel,
+            .btn-save {
+                flex: 1;
+            }
+
+            .user-dropdown {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-left">
+            <a href="{% url 'home' %}" class="brand">
+                <img src="{% static 'images/leaflogo.png' %}" alt="ECO Track">
+                ECO Track
+            </a>
+            <nav class="nav-tabs">
+                <a href="#">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 3v18h18" />
+                        <path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3" />
+                    </svg>
+                    Tracking
+                </a>
+                <a href="{% url 'edit_profile' %}" class="active"> <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    Profile
+                </a>
+            </nav>
+        </div>
+        <div class="header-right">
+            <!-- Notification wrapper -->
+            <div style="position: relative;">
+                <button class="notification-btn" id="notifBtn" data-list-url="{% url 'notifications_list' %}"
+                    data-mark-url-template="{% url 'notification_mark_read' 0 %}"
+                    data-mark-all-url="{% url 'notifications_mark_all_read' %}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                    </svg>
+                    <span class="notification-dot" id="notifDot" style="display:none;"></span>
+                </button>
+
+                <!-- Dropdown -->
+                <div class="notif-menu" id="notifMenu">
+                    <div class="notif-header">
+                        <div class="notif-title">Notifications</div>
+                        <button type="button" class="mark-all-btn" id="markAllBtn">Mark all</button>
+                    </div>
+                    <div id="notifList"></div>
+                </div>
+            </div>
+
+            <!-- User Menu with Logout Dropdown -->
+            <div class="user-menu-wrapper">
+                <div class="user-menu" id="userMenuBtn">
+                    <img src="{% if request.user.profile.avatar %}{{ request.user.profile.avatar.url }}{% else %}{% static 'images/avatar.jpg' %}{% endif %}"
+                        alt="user" style="width:32px;height:32px;border-radius:50%;object-fit:cover;">
+                    <span>{{ request.user.first_name|default:request.user.username }}</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+
+                <!-- User Dropdown Menu -->
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-dropdown-header">
+                        <div class="user-dropdown-name">{{ request.user.get_full_name|default:request.user.username }}
+                        </div>
+                        <div class="user-dropdown-email">{{ request.user.email }}</div>
+                    </div>
+                    <div class="user-dropdown-menu">
+                        <a href="{% url 'home' %}" class="user-dropdown-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                            </svg>
+                            Dashboard
+                        </a>
+                        <a href="#" class="user-dropdown-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            Profile Settings
+                        </a>
+                        <div class="user-dropdown-divider"></div>
+                        <form method="POST" action="{% url 'logout' %}" style="margin: 0;">
+                            {% csrf_token %}
+                            <button type="submit" class="user-dropdown-item danger">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                    <polyline points="16 17 21 12 16 7"></polyline>
+                                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                                </svg>
+                                Logout
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+        {% if messages %}
+        <div style="margin-bottom:20px;">
+            {% for message in messages %}
+            <div style="
+            padding:12px 16px;
+            border-radius:8px;
+            background:#f0fdf4;
+            color:#166534;
+            border:1px solid #bbf7d0;
+            font-weight:500;
+        ">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        <div class="page-header">
+            <h1>Edit Profile</h1>
+            <p>Manage your personal information, email preferences, and account security.</p>
+        </div>
+
+        <div class="content-grid">
+
+            <form method="POST" enctype="multipart/form-data" style="display: contents;">
+                {% csrf_token %}
+
+                <!-- LEFT COLUMN -->
+                <div class="left-column">
+                    <div class="profile-photo-section">
+                        <h3>Profile Photo</h3>
+
+
+
+                        <!-- Hidden file input -->
+                        <input type="file" id="avatarInput" name="avatar" accept="image/*" style="display:none">
+                        <input type="hidden" name="cropped_avatar" id="croppedAvatar">
+
+                        <div class="photo-container">
+                            <img id="avatarPreview"
+                                src="{% if profile.avatar %}{{ profile.avatar.url }}{% else %}{% static 'images/avatar.jpg' %}{% endif %}"
+                                alt="Profile Photo">
+                            <span class="online-indicator"></span>
+                        </div>
+
+                        <div id="cropModal"
+                            style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:9999; align-items:center; justify-content:center;">
+
+                            <div style="background:#fff; padding:20px; border-radius:12px; width:90%; max-width:500px;">
+                                <h3 style="margin-bottom:12px;">Crop your photo</h3>
+
+                                <div style="max-height:400px;">
+                                    <img id="cropImage" style="max-width:100%;">
+                                </div>
+
+                                <div style="margin-top:15px; display:flex; gap:10px; justify-content:flex-end;">
+                                    <button type="button" id="cancelCropBtn" class="btn-secondary">Cancel</button>
+                                    <button type="button" id="saveCropBtn" class="btn-save">Save Crop</button>
+                                </div>
+                            </div>
+
+                        </div>
+                        <!-- Change Photo button -->
+                        <button type="button" class="btn-change-photo" id="changePhotoBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path
+                                    d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                                <circle cx="12" cy="13" r="4" />
+                            </svg>
+                            Change Photo
+                        </button>
+
+                        <!-- Remove avatar -->
+                        <button type="submit" name="remove_avatar" value="1" class="btn-remove">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3 6 5 6 21 6" />
+                                <path
+                                    d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                            </svg>
+                            Remove
+                        </button>
+
+                        <p class="photo-hint">JPG, GIF or PNG. Max size of 800K</p>
+                    </div>
+
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <div class="info-card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                    <polyline points="22 4 12 14.01 9 11.01" />
+                                </svg>
+                            </div>
+                            <div class="info-card-content">
+                                <div class="info-card-label">Account Status</div>
+                                <div class="info-card-value">
+                                    {% if request.user.is_authenticated %}Verified Member{% else %}Guest{% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="info-card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                    <line x1="16" y1="2" x2="16" y2="6" />
+                                    <line x1="8" y1="2" x2="8" y2="6" />
+                                    <line x1="3" y1="10" x2="21" y2="10" />
+                                </svg>
+                            </div>
+                            <div class="info-card-content">
+                                <div class="info-card-label">Last Login</div>
+                                <div class="info-card-value">
+                                    {% if request.user.last_login %}
+                                    {{ request.user.last_login|localtime|date:"M d, Y - h:i A" }}
+                                    {% else %}
+                                    —
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN -->
+                <div class="form-sections">
+                    <!-- Personal Details -->
+                    <div class="form-section">
+                        <div class="section-header">
+                            <div class="section-title">
+                                <h2>Personal Details</h2>
+                                <p>Update your public identity and contact information.</p>
+                            </div>
+                        </div>
+
+                        <!-- Full Name -->
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <div class="input-wrapper">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>
+                                <input type="text" class="form-input" name="full_name"
+                                    value="{{ request.user.get_full_name }}">
+                            </div>
+                        </div>
+
+                        <!-- Email Address -->
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <div class="input-wrapper">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                    <polyline points="22,6 12,13 2,6" />
+                                </svg>
+                                <input type="email" class="form-input" name="email" value="{{ request.user.email }}">
+                            </div>
+                            <p class="form-hint">We'll use this for your login and notifications.</p>
+                        </div>
+                    </div>
+
+                    <!-- Security -->
+                    <div class="form-section">
+                        <div class="section-header">
+                            <div class="section-title">
+                                <h2>Security</h2>
+                                <p>Manage your account password and authentication.</p>
+                            </div>
+                            <div class="section-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="security-item">
+                            <div class="security-info">
+                                <h4>Password last changed</h4>
+                                <p>
+                                    {% if request.user.profile.password_changed_at %}
+                                    {{ request.user.profile.password_changed_at|timesince }} ago
+                                    {% else %}
+                                    —
+                                    {% endif %}
+                                </p>
+                            </div>
+                            <a href="{% url 'change_password' %}" class="btn-secondary">Change Password</a>
+                        </div>
+
+                        <div class="security-item">
+                            <div class="security-info">
+                                <h4>Two-Factor Authentication</h4>
+                                <p>
+                                    {% if request.user.profile.two_factor_enabled %}
+                                    Enabled — Your account is protected with email verification.
+                                    {% else %}
+                                    Disabled — Add extra security to your account.
+                                    {% endif %}
+                                </p>
+                            </div>
+
+                            {% if request.user.profile.two_factor_enabled %}
+                            <a href="{% url 'disable_2fa' %}" class="btn-secondary">Disable 2FA</a>
+                            {% else %}
+                            <a href="{% url 'enable_2fa' %}" class="btn-secondary">Enable 2FA</a>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <a href="{% url 'home' %}" class="btn-cancel">Cancel</a>
+                        <button type="submit" class="btn-save">Save Changes</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-left">
+                <div class="footer-brand">
+                    <img src="{% static 'images/leaflogo.png' %}" alt="ECO Track">
+                    ECO Track
+                </div>
+                <span>&copy; 2026 ECO Track Inc. All rights reserved.</span>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Support</a>
+            </div>
+        </div>
+    </footer>
+    <!-- ADD THIS SCRIPT TAG BEFORE YOUR EXISTING SCRIPT -->
+<!-- REPLACE YOUR SCRIPT SECTION WITH THIS FIXED VERSION -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+<script>
+    // ── Elements ───────────────────────────────────────────────────
+    const btn = document.getElementById("notifBtn");
+    const menu = document.getElementById("notifMenu");
+    const list = document.getElementById("notifList");
+    const markAllBtn = document.getElementById("markAllBtn");
+    const notifDot = document.getElementById("notifDot");
+
+    const listUrl = btn?.dataset.listUrl;
+    const markUrlTemplate = btn?.dataset.markUrlTemplate;
+    const markAllUrl = btn?.dataset.markAllUrl;
+
+    const userMenuBtn = document.getElementById("userMenuBtn");
+    const userDropdown = document.getElementById("userDropdown");
+
+    const avatarInput = document.getElementById("avatarInput");
+    const avatarPreview = document.getElementById("avatarPreview");
+    const changePhotoBtn = document.getElementById("changePhotoBtn");
+    const cropModal = document.getElementById("cropModal");
+    const cropImage = document.getElementById("cropImage");
+    const saveCropBtn = document.getElementById("saveCropBtn");
+    const cancelCropBtn = document.getElementById("cancelCropBtn");
+    const croppedAvatarInput = document.getElementById("croppedAvatar");
+
+    let cropper = null;
+    let pollingInterval = null;
+
+    // ── CSRF Helper ────────────────────────────────────────────────
+    function getCSRFToken() {
+        const name = "csrftoken";
+        for (let cookie of document.cookie.split(";")) {
+            cookie = cookie.trim();
+            if (cookie.startsWith(name + "=")) {
+                return decodeURIComponent(cookie.substring(name.length + 1));
+            }
+        }
+        return "";
+    }
+
+    // ── Notifications ──────────────────────────────────────────────
+    async function loadNotifications(silent = false) {
+        if (!listUrl || !list) return;
+
+        try {
+            const res = await fetch(listUrl, {
+                credentials: "same-origin",
+                cache: "no-store"
+            });
+
+            const data = await res.json();
+
+            if (!data.notifications || data.notifications.length === 0) {
+                if (notifDot) notifDot.style.display = "none";
+                if (!silent || menu.classList.contains("show")) {
+                    list.innerHTML = "<div style='padding:8px;color:#888'>No notifications</div>";
+                }
+                return;
+            }
+
+            const unreadExists = data.notifications.some(n => !n.is_read);
+            if (notifDot) {
+                notifDot.style.display = unreadExists ? "block" : "none";
+            }
+
+            if (!silent || menu.classList.contains("show")) {
+                list.innerHTML = "";
+
+                data.notifications.forEach((n) => {
+                    const div = document.createElement("div");
+                    div.className = "notif-item " + (n.is_read ? "" : "unread");
+
+                    div.innerHTML = `
+                        <div style="font-weight:600">${n.title}</div>
+                        <div style="font-size:13px;color:#666">${n.message || ""}</div>
+                        <small style="color:#999">${n.created_at}</small>
+                    `;
+
+                    div.onclick = async () => {
+                        if (!markUrlTemplate) return;
+
+                        const url = markUrlTemplate.replace("/0/", `/${n.id}/`);
+
+                        await fetch(url, {
+                            method: "POST",
+                            headers: { "X-CSRFToken": getCSRFToken() },
+                            credentials: "same-origin",
+                        });
+
+                        div.classList.remove("unread");
+                        const remaining = list.querySelectorAll(".notif-item.unread");
+                        if (notifDot) {
+                            notifDot.style.display = remaining.length > 0 ? "block" : "none";
+                        }
+                    };
+
+                    list.appendChild(div);
+                });
+            }
+        } catch (err) {
+            console.error("Failed to load notifications:", err);
+            if (!silent && list) {
+                list.innerHTML = "<div style='padding:8px;color:#888'>Failed to load</div>";
+            }
+        }
+    }
+
+    function startPolling() {
+        if (pollingInterval) return;
+        pollingInterval = setInterval(() => loadNotifications(true), 5000);
+    }
+
+    // ── Mark all as read ───────────────────────────────────────────
+    if (markAllBtn) {
+        markAllBtn.addEventListener("click", async (e) => {
+            e.stopPropagation();
+            if (!markAllUrl) return;
+
+            try {
+                await fetch(markAllUrl, {
+                    method: "POST",
+                    headers: { "X-CSRFToken": getCSRFToken() },
+                    credentials: "same-origin",
+                });
+
+                list.querySelectorAll(".notif-item.unread").forEach(el => el.classList.remove("unread"));
+                if (notifDot) notifDot.style.display = "none";
+            } catch (err) {
+                console.error("Failed to mark all as read:", err);
+            }
+        });
+    }
+
+    // ── Notification bell ──────────────────────────────────────────
+    if (btn) {
+        btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            menu.classList.toggle("show");
+            if (menu.classList.contains("show")) loadNotifications();
+        });
+    }
+
+    // ── User dropdown ──────────────────────────────────────────────
+    if (userMenuBtn) {
+        userMenuBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            userDropdown.classList.toggle("show");
+            userMenuBtn.classList.toggle("active");
+        });
+    }
+
+    // ── Avatar / Cropper ───────────────────────────────────────────
+    
+    function initCropper() {
+        console.log("Initializing cropper...");
+        
+        if (changePhotoBtn && avatarInput) {
+            changePhotoBtn.addEventListener("click", (e) => {
+                e.preventDefault();
+                e.stopPropagation(); // Prevent bubbling
+                avatarInput.click();
+            });
+        }
+
+        if (avatarInput) {
+            avatarInput.addEventListener("change", (e) => {
+                console.log("File selected:", avatarInput.files[0]?.name);
+                const file = avatarInput.files[0];
+                if (!file) {
+                    console.log("No file selected");
+                    return;
+                }
+
+                // Validate file type
+                if (!file.type.startsWith('image/')) {
+                    alert('Please select an image file (JPG, PNG, GIF)');
+                    avatarInput.value = '';
+                    return;
+                }
+
+                if (file.size > 2 * 1024 * 1024) { // 2MB limit
+                    alert('File size must be less than 2MB');
+                    avatarInput.value = '';
+                    return;
+                }
+
+                const reader = new FileReader();
+                
+                reader.onload = function (e) {
+                    console.log("File loaded, preparing image");
+                    
+                    // Reset cropImage before setting new src
+                    cropImage.src = '';
+                    cropImage.style.display = 'block';
+                    
+                    // Set crossOrigin to anonymous to avoid canvas tainting issues
+                    cropImage.crossOrigin = "anonymous";
+                    cropImage.src = e.target.result;
+                    
+                    // Show modal immediately
+                    cropModal.style.display = "flex";
+
+                    // Destroy existing cropper if any
+                    if (cropper) {
+                        cropper.destroy();
+                        cropper = null;
+                    }
+
+                    // Wait for image to load before initializing cropper
+                    cropImage.onload = function() {
+                        console.log("Image loaded into DOM, initializing cropper");
+                        
+                        // Small delay to ensure DOM is ready
+                        setTimeout(() => {
+                            try {
+                                cropper = new Cropper(cropImage, {
+                                    aspectRatio: 1,
+                                    viewMode: 1,
+                                    dragMode: "move",
+                                    autoCropArea: 0.9, // Slightly less than 1 to show boundaries
+                                    responsive: true,
+                                    background: false,
+                                    guides: true,
+                                    center: true,
+                                    highlight: true,
+                                    cropBoxMovable: true,
+                                    cropBoxResizable: true,
+                                    toggleDragModeOnDblclick: false,
+                                    ready: function() {
+                                        console.log("Cropper is ready - instance:", cropper);
+                                        // Test that we can get canvas
+                                        const testCanvas = cropper.getCroppedCanvas({ width: 100, height: 100 });
+                                        console.log("Test canvas created:", !!testCanvas);
+                                    }
+                                });
+                            } catch (err) {
+                                console.error("Error initializing cropper:", err);
+                                alert("Error loading image cropper: " + err.message);
+                            }
+                        }, 100);
+                    };
+                    
+                    cropImage.onerror = function(err) {
+                        console.error("Image load error:", err);
+                        alert("Error loading image");
+                        cropModal.style.display = "none";
+                    };
+                };
+
+                reader.onerror = function(err) {
+                    console.error("FileReader error:", err);
+                    alert("Error reading file");
+                };
+
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Save crop button - CRITICAL FIX: Ensure this is attached and working
+        if (saveCropBtn) {
+            // Remove any existing listeners to prevent duplicates
+            const newSaveBtn = saveCropBtn.cloneNode(true);
+            saveCropBtn.parentNode.replaceChild(newSaveBtn, saveCropBtn);
+            
+            newSaveBtn.addEventListener("click", function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                console.log("Save crop clicked!");
+                console.log("Cropper exists:", !!cropper);
+                
+                if (!cropper) {
+                    console.error("No cropper instance found - cannot save");
+                    alert("Error: Image cropper not initialized. Please try again.");
+                    return;
+                }
+
+                try {
+                    console.log("Getting cropped canvas...");
+                    
+                    // Get cropped canvas with specific dimensions
+                    const canvas = cropper.getCroppedCanvas({
+                        width: 300,
+                        height: 300,
+                        fillColor: '#ffffff',
+                        imageSmoothingEnabled: true,
+                        imageSmoothingQuality: 'high',
+                    });
+
+                    console.log("Canvas obtained:", !!canvas);
+                    
+                    if (!canvas) {
+                        console.error("getCroppedCanvas returned null");
+                        alert("Error: Could not generate cropped image");
+                        return;
+                    }
+
+                    // Convert to JPEG
+                    console.log("Converting to data URL...");
+                    const croppedData = canvas.toDataURL("image/jpeg", 0.9);
+                    console.log("Data URL generated, length:", croppedData.length);
+
+                    // Validate the data
+                    if (!croppedData || croppedData.length < 100) {
+                        console.error("Invalid cropped data");
+                        alert("Error: Invalid image data generated");
+                        return;
+                    }
+
+                    // Update preview
+                    if (avatarPreview) {
+                        avatarPreview.src = croppedData;
+                        console.log("Preview updated");
+                    }
+                    
+                    // Store in hidden input for form submission
+                    if (croppedAvatarInput) {
+                        croppedAvatarInput.value = croppedData;
+                        console.log("Hidden input updated");
+                    }
+
+                    // Clean up
+                    cropModal.style.display = "none";
+                    cropper.destroy();
+                    cropper = null;
+                    
+                    console.log("Crop saved successfully!");
+
+                } catch (err) {
+                    console.error("Error in save crop:", err);
+                    alert("Error saving crop: " + err.message);
+                }
+            });
+            
+            console.log("Save crop button listener attached");
+        } else {
+            console.error("Save crop button not found!");
+        }
+
+        // Cancel crop button
+        if (cancelCropBtn) {
+            const newCancelBtn = cancelCropBtn.cloneNode(true);
+            cancelCropBtn.parentNode.replaceChild(newCancelBtn, cancelCropBtn);
+            
+            newCancelBtn.addEventListener("click", function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                console.log("Cancel crop clicked");
+                cropModal.style.display = "none";
+                if (cropper) {
+                    cropper.destroy();
+                    cropper = null;
+                }
+                if (avatarInput) avatarInput.value = "";
+            });
+        }
+    }
+
+    // ── Outside click close ────────────────────────────────────────
+    document.addEventListener("click", (e) => {
+        if (menu && btn && !btn.contains(e.target) && !menu.contains(e.target)) {
+            menu.classList.remove("show");
+        }
+
+        if (userDropdown && userMenuBtn &&
+            !userMenuBtn.contains(e.target) &&
+            !userDropdown.contains(e.target)) {
+            userDropdown.classList.remove("show");
+            userMenuBtn.classList.remove("active");
+        }
+
+        // Close crop modal when clicking outside
+        if (cropModal && cropModal.style.display === "flex" && 
+            cropModal === e.target) {
+            console.log("Closing crop modal via outside click");
+            cropModal.style.display = "none";
+            if (cropper) {
+                cropper.destroy();
+                cropper = null;
+            }
+        }
+    });
+
+    // ── Init ───────────────────────────────────────────────────────
+    if (document.readyState === 'loading') {
+        document.addEventListener("DOMContentLoaded", initialize);
+    } else {
+        initialize();
+    }
+
+    function initialize() {
+        console.log("Initializing application...");
+        loadNotifications();
+        startPolling();
+        initCropper();
+    }
+</script>
+</body>
+
+</html>

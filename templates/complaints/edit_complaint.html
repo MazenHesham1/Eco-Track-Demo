@@ -1,0 +1,1401 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Complaint | ECO Track</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+
+    <style>
+        :root {
+            --primary: #16a34a;
+            --primary-dark: #15803d;
+            --primary-light: #dcfce7;
+            --primary-lighter: #f0fdf4;
+            --amber: #f59e0b;
+            --amber-light: #fef3c7;
+            --blue: #3b82f6;
+            --blue-light: #dbeafe;
+            --red: #ef4444;
+            --red-light: #fee2e2;
+            --gray-900: #111827;
+            --gray-800: #1f2937;
+            --gray-700: #374151;
+            --gray-600: #4b5563;
+            --gray-500: #6b7280;
+            --gray-400: #9ca3af;
+            --gray-300: #d1d5db;
+            --gray-200: #e5e7eb;
+            --gray-100: #f3f4f6;
+            --gray-50: #f9fafb;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            --radius-sm: 6px;
+            --radius: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--gray-50);
+            color: var(--gray-800);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--gray-500);
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumb a {
+            color: var(--gray-500);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+
+        .breadcrumb-separator {
+            color: var(--gray-400);
+        }
+
+        .breadcrumb-current {
+            color: var(--gray-700);
+            font-weight: 500;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .header-left h1 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.025em;
+        }
+
+        .header-description {
+            color: var(--gray-500);
+            font-size: 1rem;
+            max-width: 600px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1rem;
+            border-radius: var(--radius);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--gray-700);
+            border: 1px solid var(--gray-300);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-50);
+            border-color: var(--gray-400);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--gray-600);
+        }
+
+        .btn-ghost:hover {
+            background: var(--gray-100);
+            color: var(--gray-900);
+        }
+
+        .btn-sm {
+            padding: 0.5rem 0.75rem;
+            font-size: 0.8125rem;
+        }
+
+        /* Timeline */
+        .timeline-section {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gray-200);
+            border-radius: 1px;
+        }
+
+        .timeline-progress {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 1px;
+            transition: width 0.5s ease;
+        }
+
+        .timeline-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            flex: 1;
+        }
+
+        .step-indicator {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.75rem;
+            border: 2px solid var(--gray-200);
+            background: var(--white);
+            transition: all 0.2s;
+        }
+
+        .step-indicator svg {
+            width: 20px;
+            height: 20px;
+            color: var(--gray-400);
+        }
+
+        .timeline-step.completed .step-indicator {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .timeline-step.completed .step-indicator svg {
+            color: var(--white);
+        }
+
+        .timeline-step.active .step-indicator {
+            background: var(--white);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+
+        .timeline-step.active .step-indicator svg {
+            color: var(--primary);
+        }
+
+        .step-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .timeline-step:not(.completed):not(.active) .step-label {
+            color: var(--gray-400);
+        }
+
+        .step-date {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            margin-top: 0.25rem;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+            margin-bottom: 1.5rem;
+        }
+
+        .card:last-child {
+            margin-bottom: 0;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .card-subtitle {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+            margin-top: 0.25rem;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--gray-700);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-label-required::after {
+            content: '*';
+            color: var(--red);
+            margin-left: 0.25rem;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 0.625rem 0.875rem;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius);
+            font-size: 0.875rem;
+            color: var(--gray-900);
+            background: var(--white);
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: var(--gray-400);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .character-count {
+            text-align: right;
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            margin-top: 0.375rem;
+        }
+
+        /* Radio Group */
+        .radio-group {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            position: relative;
+        }
+
+        .radio-option input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.875rem;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius);
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--gray-700);
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--white);
+        }
+
+        .radio-option input:checked + .radio-label {
+            border-color: var(--primary);
+            background: var(--primary-lighter);
+            color: var(--primary-dark);
+        }
+
+        .radio-label::before {
+            content: '';
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--gray-300);
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+
+        .radio-option input:checked + .radio-label::before {
+            border-color: var(--primary);
+            background: var(--primary);
+            box-shadow: inset 0 0 0 3px var(--white);
+        }
+
+        /* ── Location / Map Section ── */
+        .location-preview {
+            width: 100%;
+            height: 260px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 1rem;
+            background: #f3f4f6;
+        }
+
+        #incident-map {
+            width: 100%;
+            height: 100%;
+        }
+
+        .map-hint {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 500;
+            background: rgba(255, 255, 255, .95);
+            border: 1px solid #d1d5db;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #15803d;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            pointer-events: none;
+        }
+
+        .map-locate-btn {
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+            z-index: 500;
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+            cursor: pointer;
+            color: #15803d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .map-locate-btn:hover {
+            background: #f0fdf4;
+            color: #16a34a;
+        }
+
+        .address-status {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .address-status.success {
+            color: #16a34a;
+        }
+
+        .address-status.error {
+            color: #ef4444;
+        }
+
+        .coordinates-display {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.8125rem;
+            color: var(--gray-500);
+            margin-top: 0.75rem;
+        }
+
+        .coordinate-item {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        /* Attachments */
+        .attachments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .attachment-item {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
+        }
+
+        .attachment-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .attachment-remove {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            width: 24px;
+            height: 24px;
+            background: rgba(0, 0, 0, 0.5);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            transition: background 0.2s;
+        }
+
+        .attachment-remove:hover {
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .attachment-add {
+            aspect-ratio: 1;
+            border: 2px dashed var(--gray-300);
+            border-radius: var(--radius);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--gray-500);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .attachment-add:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-lighter);
+        }
+
+        .attachment-add svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Status Card */
+        .status-badge-large {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .status-badge-large::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .status-submitted {
+            background: var(--blue-light);
+            color: var(--blue);
+        }
+
+        .status-submitted::before {
+            background: var(--blue);
+        }
+
+        .status-in-progress {
+            background: var(--amber-light);
+            color: var(--amber);
+        }
+
+        .status-in-progress::before {
+            background: var(--amber);
+            animation: pulse 2s infinite;
+        }
+
+        .status-resolved {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .status-resolved::before {
+            background: var(--primary);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .complaint-id {
+            font-family: 'SF Mono', monospace;
+            font-size: 0.875rem;
+            color: var(--gray-500);
+            margin-top: 0.5rem;
+        }
+
+        /* Quick Actions */
+        .action-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .action-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: var(--radius);
+            color: var(--gray-700);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .action-item:hover {
+            background: var(--gray-50);
+            color: var(--primary);
+        }
+
+        .action-item svg {
+            width: 18px;
+            height: 18px;
+            color: var(--gray-400);
+        }
+
+        /* History */
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .history-item {
+            display: flex;
+            gap: 0.875rem;
+        }
+
+        .history-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--gray-100);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .history-icon svg {
+            width: 16px;
+            height: 16px;
+            color: var(--gray-500);
+        }
+
+        .history-content {
+            flex: 1;
+        }
+
+        .history-text {
+            font-size: 0.875rem;
+            color: var(--gray-700);
+            font-weight: 500;
+        }
+
+        .history-meta {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            margin-top: 0.25rem;
+        }
+
+        /* Privacy Note */
+        .privacy-note {
+            background: var(--gray-50);
+            border-radius: var(--radius);
+            padding: 1rem;
+            font-size: 0.8125rem;
+            color: var(--gray-600);
+            line-height: 1.5;
+        }
+
+        .privacy-note svg {
+            width: 16px;
+            height: 16px;
+            color: var(--gray-400);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Section Divider */
+        .section-divider {
+            height: 1px;
+            background: var(--gray-200);
+            margin: 1.5rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 10%;
+                right: 10%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+            }
+
+            .header-actions {
+                width: 100%;
+            }
+
+            .header-actions .btn {
+                flex: 1;
+            }
+
+            .timeline {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .timeline::before,
+            .timeline-progress {
+                display: none;
+            }
+
+            .timeline-step {
+                flex-direction: row;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .step-indicator {
+                margin-bottom: 0;
+            }
+
+            .step-content {
+                text-align: left;
+            }
+
+            .radio-group {
+                flex-direction: column;
+            }
+
+            .attachments-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .timeline-section {
+                padding: 1rem;
+            }
+
+            .card {
+                padding: 1rem;
+            }
+
+            .attachments-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        } 
+        @media print {
+            /* إخفاء كل حاجة */
+            body * {
+                visibility: hidden;
+            }
+
+            /* رسالة توجيه بدل الطباعة المباشرة */
+            .print-redirect-msg {
+                visibility: visible !important;
+                position: fixed;
+                inset: 0;
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+                gap: 1rem;
+                background: white;
+                font-family: 'Inter', sans-serif;
+                text-align: center;
+                padding: 2rem;
+            }
+
+            .print-redirect-msg h2 {
+                font-size: 1.25rem;
+                color: #111827;
+            }
+
+            .print-redirect-msg p {
+                color: #6b7280;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include "includes/navbar.html" %}
+
+    <div class="container">
+
+        <!-- Page Header -->
+        <header class="page-header">
+            <nav class="breadcrumb">
+                <a href="{% url 'my_complaints' %}">Dashboard</a>
+                <span class="breadcrumb-separator">/</span>
+                <a href="{% url 'my_complaints' %}">Reports</a>
+                <span class="breadcrumb-separator">/</span>
+                <a href="{% url 'my_complaints' %}">Complaint</a>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-current">Edit</span>
+            </nav>
+
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>Edit Complaint</h1>
+                    <p class="header-description">Update your environmental complaint details. Changes will be reviewed by our team before being applied to your case.</p>
+                </div>
+                <div class="header-actions">
+                    <a href="{% url 'my_complaints' %}" class="btn btn-secondary">Cancel</a>
+                    <!-- ✅ Print Report: يفتح صفحة View ويطبع منها مباشرة -->
+                    <button type="button" onclick="printFromView()" class="btn btn-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                        </svg>
+                        Print Report
+                    </button>
+                    <button type="submit" form="complaint-form" class="btn btn-primary">Save Changes</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Printable Content Start -->
+        <div id="printable-complaint">
+
+        <!-- Timeline -->
+        <section class="timeline-section">
+            <div class="timeline">
+                {% if complaint.status == 'IN_PROGRESS' %}
+                <div class="timeline-progress" style="width: 50%;"></div>
+                {% elif complaint.status == 'RESOLVED' %}
+                <div class="timeline-progress" style="width: 100%;"></div>
+                {% else %}
+                <div class="timeline-progress" style="width: 0%;"></div>
+                {% endif %}
+
+                <!-- Step 1: Submitted -->
+                <div class="timeline-step completed">
+                    <div class="step-indicator">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </div>
+                    <div class="step-content">
+                        <div class="step-label">Submitted</div>
+                        <div class="step-date">{{ complaint.created_at|date:"M d, Y" }}</div>
+                    </div>
+                </div>
+
+                <!-- Step 2: In Progress -->
+                <div class="timeline-step {% if complaint.status == 'IN_PROGRESS' %}active{% elif complaint.status == 'RESOLVED' %}completed{% endif %}">
+                    <div class="step-indicator">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div class="step-content">
+                        <div class="step-label">In Progress</div>
+                        <div class="step-date">
+                            {% if complaint.status == 'IN_PROGRESS' or complaint.status == 'RESOLVED' %}
+                                {{ complaint.updated_at|date:"M d, Y"|default:"-" }}
+                            {% else %}-{% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Resolved -->
+                <div class="timeline-step {% if complaint.status == 'RESOLVED' %}completed{% endif %}">
+                    <div class="step-indicator">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div class="step-content">
+                        <div class="step-label">Resolved</div>
+                        <div class="step-date">
+                            {% if complaint.status == 'RESOLVED' %}
+                                {{ complaint.resolved_at|date:"M d, Y"|default:"-" }}
+                            {% else %}-{% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+
+            <!-- Left Column: Form -->
+            <div class="left-column">
+                <form id="complaint-form" method="POST" action="{% url 'edit_complaint' complaint.complaint_id %}" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <!-- Basic Information -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Basic Information</h2>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label form-label-required" for="title">Complaint Title</label>
+                            <input type="text" id="title" name="title" class="form-input" value="{{ complaint.title }}" required maxlength="150">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label form-label-required" for="category">Category</label>
+                            <select id="category" name="category" class="form-select" required>
+                                <option value="">Select category</option>
+                                <option value="air_pollution" {% if complaint.category == 'air_pollution' %}selected{% endif %}>Air Pollution</option>
+                                <option value="water_pollution" {% if complaint.category == 'water_pollution' %}selected{% endif %}>Water Pollution</option>
+                                <option value="noise_pollution" {% if complaint.category == 'noise_pollution' %}selected{% endif %}>Noise Pollution</option>
+                                <option value="waste_dumping" {% if complaint.category == 'waste_dumping' %}selected{% endif %}>Illegal Waste Dumping</option>
+                                <option value="illegal_burning" {% if complaint.category == 'illegal_burning' %}selected{% endif %}>Illegal Burning</option>
+                                <option value="other" {% if complaint.category == 'other' %}selected{% endif %}>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label form-label-required" for="description">Description</label>
+                            <textarea id="description" name="description" class="form-textarea" required minlength="50" maxlength="2000" oninput="updateCharCount(this)">{{ complaint.description }}</textarea>
+                            <div class="character-count">
+                                <span id="char-count">{{ complaint.description|length }}</span> / 2000 characters
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Location</h2>
+                        </div>
+
+                        <!-- Interactive Leaflet Map -->
+                        <div class="location-preview">
+                            <div id="incident-map"></div>
+                            <div class="map-hint">
+                                <i class="fas fa-mouse-pointer"></i>
+                                Click map to update location
+                            </div>
+                            <button type="button" class="map-locate-btn" id="locateMeBtn"
+                                    title="Use my current location" aria-label="Use my location">
+                                <i class="fas fa-crosshairs"></i>
+                            </button>
+                        </div>
+
+                        <!-- Hidden coordinate inputs -->
+                        <input type="hidden" id="id_latitude"  name="latitude"  value="{{ complaint.latitude|default:'' }}">
+                        <input type="hidden" id="id_longitude" name="longitude" value="{{ complaint.longitude|default:'' }}">
+
+                        <!-- Address field (auto-filled by reverse geocode) -->
+                        <div class="form-group">
+                            <label class="form-label form-label-required" for="address">Address</label>
+                            <input type="text" id="address" name="address" class="form-input"
+                                   value="{{ complaint.address }}" required readonly>
+                            <div class="address-status" id="addressStatus"></div>
+                        </div>
+
+                        <!-- "Use My Location" button below the address -->
+                        <button type="button" class="btn btn-secondary btn-sm" id="useLocationBtn">
+                            <i class="fas fa-location-arrow"></i>
+                            Use My Location
+                        </button>
+                    </div>
+
+                    <!-- Urgency Level -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Urgency Level</h2>
+                        </div>
+
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="urgency-low" name="urgency" value="low" {% if complaint.urgency == 'low' %}checked{% endif %}>
+                                <label for="urgency-low" class="radio-label">Low</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="urgency-medium" name="urgency" value="medium" {% if complaint.urgency == 'medium' or not complaint.urgency %}checked{% endif %}>
+                                <label for="urgency-medium" class="radio-label">Medium</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="urgency-high" name="urgency" value="high" {% if complaint.urgency == 'high' %}checked{% endif %}>
+                                <label for="urgency-high" class="radio-label">High</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="urgency-critical" name="urgency" value="critical" {% if complaint.urgency == 'critical' %}checked{% endif %}>
+                                <label for="urgency-critical" class="radio-label">Critical</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Attachments -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Attachments</h2>
+                                <p class="card-subtitle">Photos and documents supporting your complaint</p>
+                            </div>
+                        </div>
+
+                        <div class="attachments-grid">
+                            {% for image in complaint.images.all %}
+                            <div class="attachment-item">
+                                <img src="{{ image.image.url }}" alt="Attachment {{ forloop.counter }}">
+                                <button type="button" class="attachment-remove" onclick="removeAttachment(this)" data-id="{{ image.id }}">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+                            {% endfor %}
+
+                            <div class="attachment-add" onclick="document.getElementById('file-upload').click()">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                                </svg>
+                                <span>Add</span>
+                            </div>
+                        </div>
+                        <input type="file" id="file-upload" name="new_images" multiple accept="image/*" style="display: none;" onchange="previewNewFiles(this)">
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- Right Column: Sidebar -->
+            <div class="right-column">
+
+                <!-- Current Status -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Current Status</h2>
+                    </div>
+
+                    {% if complaint.status == 'NEW' %}
+                    <div class="status-badge-large status-submitted">Submitted</div>
+                    {% elif complaint.status == 'IN_PROGRESS' %}
+                    <div class="status-badge-large status-in-progress">In Progress</div>
+                    {% elif complaint.status == 'RESOLVED' %}
+                    <div class="status-badge-large status-resolved">Resolved</div>
+                    {% endif %}
+
+                    <div class="complaint-id">ID: {{ complaint.complaint_id }}</div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Quick Actions</h2>
+                    </div>
+                    <div class="action-list">
+                        <a href="{% url 'my_complaints' %}" class="action-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                            </svg>
+                            Back to My Complaints
+                        </a>
+                        <a href="#" class="action-item" onclick="printComplaintOnly(); return false;">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                            </svg>
+                            Print Report
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Change History -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Change History</h2>
+                    </div>
+                    <div class="history-list">
+                        <div class="history-item">
+                            <div class="history-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                </svg>
+                            </div>
+                            <div class="history-content">
+                                <div class="history-text">Complaint submitted</div>
+                                <div class="history-meta">{{ complaint.created_at|timesince }} ago</div>
+                            </div>
+                        </div>
+
+                        {% if complaint.status != 'NEW' %}
+                        <div class="history-item">
+                            <div class="history-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <div class="history-content">
+                                <div class="history-text">Status changed to {{ complaint.get_status_display }}</div>
+                                <div class="history-meta">{{ complaint.updated_at|timesince|default:"recently" }} ago</div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Privacy Note -->
+                <div class="card" style="background: transparent; border: none; box-shadow: none; padding: 0;">
+                    <div class="privacy-note">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                        <p>Your complaint data is securely stored and only accessible to authorized personnel. Personal information is kept confidential per our privacy policy.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <!-- Printable Content End -->
+
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+    <script>
+        /* ── Print helper ── */
+        /* ✅ يفتح صفحة View بـ ?print=true فتطبع تلقائياً */
+        function printFromView() {
+            const viewUrl = "{% url 'track_complaint_detail' complaint.complaint_id %}?print=true";
+            window.open(viewUrl, '_blank');
+        }
+
+        /* ── General form helpers ── */
+        function updateCharCount(textarea) {
+            const count = textarea.value.length;
+            document.getElementById('char-count').textContent = count;
+        }
+
+        function removeAttachment(btn) {
+            if (confirm('Remove this attachment?')) {
+                const imageId = btn.dataset.id;
+                if (imageId) {
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = 'delete_images';
+                    input.value = imageId;
+                    document.getElementById('complaint-form').appendChild(input);
+                }
+                btn.closest('.attachment-item').remove();
+            }
+        }
+
+        function previewNewFiles(input) {
+            const grid = input.closest('.card').querySelector('.attachments-grid');
+            const addBtn = grid.querySelector('.attachment-add');
+            Array.from(input.files).forEach(file => {
+                if (!file.type.startsWith('image/')) return;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const item = document.createElement('div');
+                    item.className = 'attachment-item';
+                    item.innerHTML = `
+                        <img src="${e.target.result}" alt="New attachment">
+                        <button type="button" class="attachment-remove" onclick="this.closest('.attachment-item').remove()">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>`;
+                    grid.insertBefore(item, addBtn);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+    </script>
+
+    <!-- ── Interactive Map Script ── -->
+    <script>
+    (function () {
+        const map = L.map('incident-map', {
+            center: [26.8206, 30.8025], // Egypt default
+            zoom: 6,
+            attributionControl: false
+        });
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19
+        }).addTo(map);
+
+        const pinIcon = L.divIcon({
+            className: '',
+            html: `<div style="
+                width:28px;height:28px;
+                background:#16a34a;
+                border:3px solid white;
+                border-radius:50% 50% 50% 0;
+                transform:rotate(-45deg);
+                box-shadow:0 3px 10px rgba(0,0,0,.25);
+            "></div>`,
+            iconSize: [28, 28],
+            iconAnchor: [14, 28],
+        });
+
+        let marker = null;
+
+        const latInput    = document.getElementById('id_latitude');
+        const lngInput    = document.getElementById('id_longitude');
+        const addressInput = document.getElementById('address');
+        const statusBox   = document.getElementById('addressStatus');
+
+        function setStatus(text, type = '') {
+            statusBox.className = 'address-status';
+            if (type) statusBox.classList.add(type);
+            statusBox.textContent = text;
+        }
+
+        function reverseGeocode(lat, lng) {
+            setStatus('Looking up address...');
+
+            fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`, {
+                headers: { 'Accept-Language': 'ar' }
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data && data.display_name) {
+                    addressInput.value = data.display_name;
+                    setStatus('Address updated successfully', 'success');
+                } else {
+                    setStatus('Address not found, please try another location', 'error');
+                }
+            })
+            .catch(() => {
+                setStatus('Network error while fetching address', 'error');
+            });
+        }
+
+        function placeMarker(lat, lng) {
+            latInput.value = Number(lat).toFixed(6);
+            lngInput.value = Number(lng).toFixed(6);
+
+            if (marker) {
+                marker.setLatLng([lat, lng]);
+            } else {
+                marker = L.marker([lat, lng], { icon: pinIcon, draggable: true }).addTo(map);
+
+                marker.on('dragend', function (e) {
+                    const pos = e.target.getLatLng();
+                    latInput.value = pos.lat.toFixed(6);
+                    lngInput.value = pos.lng.toFixed(6);
+                    reverseGeocode(pos.lat, pos.lng);
+                });
+            }
+
+            reverseGeocode(lat, lng);
+        }
+
+        map.on('click', function (e) {
+            placeMarker(e.latlng.lat, e.latlng.lng);
+            map.setView(e.latlng, Math.max(map.getZoom(), 15));
+        });
+
+        function useMyLocation(btn) {
+            if (!navigator.geolocation) {
+                alert('Geolocation is not supported by your browser.');
+                return;
+            }
+
+            const original = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+
+            navigator.geolocation.getCurrentPosition(
+                function (pos) {
+                    const lat = pos.coords.latitude;
+                    const lng = pos.coords.longitude;
+                    map.setView([lat, lng], 16);
+                    placeMarker(lat, lng);
+                    btn.innerHTML = original;
+                    btn.disabled = false;
+                },
+                function () {
+                    alert('Unable to retrieve your location.');
+                    btn.innerHTML = original;
+                    btn.disabled = false;
+                }
+            );
+        }
+
+        document.getElementById('locateMeBtn').addEventListener('click', function () {
+            useMyLocation(this);
+        });
+
+        document.getElementById('useLocationBtn').addEventListener('click', function () {
+            useMyLocation(this);
+        });
+
+        // If the complaint already has saved coordinates, show them on the map
+        if (latInput.value && lngInput.value) {
+            const lat = parseFloat(latInput.value);
+            const lng = parseFloat(lngInput.value);
+            map.setView([lat, lng], 15);
+            marker = L.marker([lat, lng], { icon: pinIcon, draggable: true }).addTo(map);
+
+            marker.on('dragend', function (e) {
+                const pos = e.target.getLatLng();
+                latInput.value = pos.lat.toFixed(6);
+                lngInput.value = pos.lng.toFixed(6);
+                reverseGeocode(pos.lat, pos.lng);
+            });
+        }
+    })();
+    </script>
+
+</body>
+
+</html>

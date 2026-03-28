@@ -1,0 +1,935 @@
+{% load static %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    /* ── MAIN NAVBAR ── */
+    .main-navbar {
+        background: #fff;
+        border-bottom: 1px solid #eee;
+        padding: 18px 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        overflow: visible;
+    }
+
+    .nav-container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        overflow: visible;
+    }
+
+    /* Left */
+    .nav-left {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: #2d5a27;
+        font-weight: bold;
+        font-size: 1.5rem;
+    }
+
+    .logo img {
+        height: 42px;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 20px;
+    }
+
+    .nav-links a {
+        color: #555;
+        text-decoration: none;
+        font-size: 1.05rem;
+        transition: color 0.2s;
+        white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+        color: #2d5a27;
+    }
+
+    .nav-links .active {
+        color: #2d5a27;
+        font-weight: 600;
+    }
+
+    /* Right */
+    .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        position: relative;
+        overflow: visible;
+    }
+
+    /* ── NOTIFICATION BELL ── */
+    .nav-bell-wrap {
+        position: relative;
+        overflow: visible;
+    }
+
+    .nav-bell {
+        position: relative;
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 50%;
+        transition: background 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: none;
+        border: none;
+    }
+
+    .nav-bell:hover {
+        background: #f5f5f5;
+    }
+
+    .nav-bell i {
+        font-size: 1.2rem;
+        color: #555;
+    }
+
+    .bell-badge {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        width: 18px;
+        height: 18px;
+        background: #ef4444;
+        color: white;
+        border-radius: 50%;
+        font-size: 0.7rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid white;
+    }
+
+    .bell-dropdown {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 10px);
+        width: 360px;
+        max-height: 400px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        display: none;
+        border: 1px solid #eee;
+        z-index: 1001;
+        overflow: hidden;
+    }
+
+    .bell-dropdown.show {
+        display: block;
+        animation: slideDown 0.2s ease;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .bell-header {
+        padding: 16px 20px;
+        border-bottom: 1px solid #eee;
+        font-weight: 600;
+        color: #333;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .bell-mark-read {
+        background: none;
+        border: none;
+        color: #2d5a27;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 0;
+        transition: color 0.2s;
+    }
+
+    .bell-mark-read:hover {
+        color: #1f3f1c;
+        text-decoration: underline;
+    }
+
+    .bell-list {
+        max-height: 350px;
+        overflow-y: auto;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .bell-item {
+        padding: 14px 20px;
+        border-bottom: 1px solid #f5f5f5;
+        transition: background 0.2s;
+    }
+
+    .bell-item:hover {
+        background: #f5f7fa;
+        cursor: pointer;
+    }
+
+    .bell-item.unread {
+        background: #eef6ff;
+        border-left: 3px solid #2f8f3a;
+    }
+
+    .bell-item.unread:hover {
+        background: #ddeeff;
+    }
+
+    .bell-title {
+        color: #111827;
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-bottom: 4px;
+    }
+
+    .bell-text {
+        color: #4b5563;
+        font-size: 0.85rem;
+        line-height: 1.4;
+        margin-bottom: 4px;
+    }
+
+    .bell-time {
+        color: #9ca3af;
+        font-size: 0.75rem;
+    }
+
+    .bell-empty {
+        padding: 40px 20px;
+        text-align: center;
+        color: #9ca3af;
+        font-size: 0.9rem;
+    }
+
+    /* ── USER PILL ── */
+    .nav-user-wrap {
+        position: relative;
+        overflow: visible;
+        z-index: 1001;
+    }
+
+    .nav-user-pill {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 999px;
+        padding: 5px 12px;
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative;
+        z-index: 1001;
+    }
+
+    .nav-user-pill:hover {
+        border-color: #2d5a27;
+        box-shadow: 0 2px 8px rgba(45, 90, 39, 0.1);
+    }
+
+    .user-avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .nav-user-pill span {
+        font-size: 1rem;
+        color: #333;
+        max-width: 120px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .nav-user-pill i {
+        font-size: 0.8rem;
+        color: #777;
+        transition: transform 0.2s;
+    }
+
+    .nav-user-pill.active i {
+        transform: rotate(180deg);
+    }
+
+    /* ── USER DROPDOWN ── */
+    .user-dropdown {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 10px);
+        width: 340px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        display: none;
+        border: 1px solid #eee;
+        z-index: 1002;
+        overflow: visible;
+    }
+
+    .user-dropdown.show {
+        display: block;
+        animation: slideDown 0.2s ease;
+    }
+
+    .user-dropdown-header {
+        padding: 20px;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: linear-gradient(135deg, #f8faf8 0%, #fff 100%);
+    }
+
+    .user-avatar-lg {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #fff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        flex-shrink: 0;
+    }
+
+    .user-info-text {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .user-name {
+        font-weight: 600;
+        color: #333;
+        font-size: 1rem;
+        margin-bottom: 4px;
+    }
+
+    .user-email {
+        font-size: 0.85rem;
+        color: #777;
+        word-break: break-all;
+        line-height: 1.3;
+    }
+
+    .user-dropdown ul {
+        list-style: none;
+        padding: 10px;
+        margin: 0;
+    }
+
+    .user-dropdown a {
+        text-decoration: none;
+        color: #444;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        transition: all 0.2s;
+    }
+
+    .user-dropdown a:hover {
+        background: #f0f7f0;
+        color: #2d5a27;
+    }
+
+    .user-dropdown a i {
+        width: 20px;
+        text-align: center;
+        color: #777;
+        font-size: 1rem;
+    }
+
+    .logout {
+        color: #dc3545 !important;
+    }
+
+    .logout:hover {
+        background: #fff5f5 !important;
+    }
+
+    .divider {
+        height: 1px;
+        background: #eee;
+        margin: 8px 0;
+    }
+
+    /* ── GUEST AUTH BUTTONS ── */
+    .nav-auth-buttons {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .btn-login {
+        padding: 10px 22px;
+        border: 1.5px solid #2d5a27;
+        border-radius: 8px;
+        color: #2d5a27;
+        text-decoration: none;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: all 0.2s;
+    }
+
+    .btn-login:hover {
+        background: #f0f7f0;
+    }
+
+    .btn-register {
+        padding: 10px 22px;
+        background: #2d5a27;
+        border: 1.5px solid #2d5a27;
+        border-radius: 8px;
+        color: #fff;
+        text-decoration: none;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: all 0.2s;
+    }
+
+    .btn-register:hover {
+        background: #1f3f1c;
+        border-color: #1f3f1c;
+    }
+
+    /* ── MOBILE ── */
+    .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: #555;
+        cursor: pointer;
+        padding: 5px;
+    }
+
+    .mobile-nav-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1999;
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .mobile-nav-overlay.show {
+        display: block;
+        opacity: 1;
+    }
+
+    .mobile-nav {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background: #fff;
+        z-index: 2000;
+        transition: left 0.3s ease;
+        box-shadow: 2px 0 20px rgba(0, 0, 0, 0.1);
+        overflow-y: auto;
+    }
+
+    .mobile-nav.show {
+        left: 0;
+    }
+
+    .mobile-nav-header {
+        padding: 20px;
+        background: linear-gradient(135deg, #2d5a27 0%, #3d7a35 100%);
+        color: white;
+    }
+
+    .mobile-nav-header .logo {
+        color: white;
+        margin-bottom: 15px;
+    }
+
+    .mobile-user-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .mobile-user-info img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .mobile-user-info .user-name {
+        color: white;
+        margin-bottom: 2px;
+    }
+
+    .mobile-user-info .user-email {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.75rem;
+    }
+
+    .mobile-nav-links {
+        padding: 15px;
+    }
+
+    .mobile-nav-links a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 15px;
+        color: #444;
+        text-decoration: none;
+        border-radius: 10px;
+        margin-bottom: 5px;
+        transition: all 0.2s;
+    }
+
+    .mobile-nav-links a:hover,
+    .mobile-nav-links a.active {
+        background: #f0f7f0;
+        color: #2d5a27;
+    }
+
+    .mobile-nav-links a i {
+        width: 24px;
+        text-align: center;
+        color: #777;
+    }
+
+    .mobile-nav-divider {
+        height: 1px;
+        background: #eee;
+        margin: 15px;
+    }
+
+    .mobile-logout {
+        color: #dc3545 !important;
+    }
+
+    /* Mobile guest buttons */
+    .mobile-auth-buttons {
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .mobile-auth-buttons .btn-login,
+    .mobile-auth-buttons .btn-register {
+        text-align: center;
+        padding: 12px;
+        border-radius: 10px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+        .nav-links {
+            gap: 15px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .nav-links {
+            display: none;
+        }
+
+        .mobile-menu-btn {
+            display: block;
+            order: -1;
+            margin-right: 10px;
+        }
+
+        .nav-left {
+            flex: 1;
+        }
+
+        .nav-user-pill span {
+            display: none;
+        }
+
+        .nav-user-pill {
+            padding: 5px;
+        }
+
+        .mobile-nav {
+            display: block;
+        }
+
+        .user-dropdown {
+            right: 0;
+            width: 320px;
+            max-width: calc(100vw - 40px);
+        }
+
+        .bell-dropdown {
+            right: -80px;
+            width: 340px;
+            max-width: calc(100vw - 40px);
+        }
+    }
+
+    @media (max-width: 480px) {
+        .nav-container {
+            padding: 0 15px;
+        }
+
+        .logo span {
+            font-size: 1rem;
+        }
+
+        .logo img {
+            height: 28px;
+        }
+
+        .user-dropdown {
+            right: -10px;
+            width: calc(100vw - 30px);
+            max-width: 340px;
+        }
+
+        .bell-dropdown {
+            right: -100px;
+            width: calc(100vw - 30px);
+            max-width: 360px;
+        }
+    }
+
+    @media (max-width: 360px) {
+        .user-dropdown {
+            right: -5px;
+            width: calc(100vw - 20px);
+        }
+
+        .bell-dropdown {
+            right: -60px;
+            width: calc(100vw - 20px);
+        }
+    }
+</style>
+
+<!-- ── MOBILE NAV OVERLAY ── -->
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+<!-- ── MOBILE NAVIGATION DRAWER ── -->
+<nav class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-header">
+        <a href="{% url 'home' %}" class="logo">
+            <img src="{% static 'images/leaflogo.png' %}" alt="ECO Track">
+            <span>ECO Track</span>
+        </a>
+
+        {% if user.is_authenticated %}
+        <div class="mobile-user-info">
+            {% if user.profile.avatar %}
+            <img src="{{ user.profile.avatar.url }}" alt="{{ user.get_full_name|default:user.username }}">
+            {% else %}
+            <img src="{% static 'images/avatar.png' %}" alt="{{ user.get_full_name|default:user.username }}">
+            {% endif %}
+            <div>
+                <div class="user-name">{{ user.get_full_name|default:user.username }}</div>
+                <div class="user-email">{{ user.email }}</div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="mobile-nav-divider"></div>
+
+    <div class="mobile-nav-links">
+        <a href="{% url 'home' %}"><i class="fas fa-home"></i> Home</a>
+        <a href="{% url 'about' %}"><i class="fas fa-info-circle"></i> About</a>
+        <a href="{% url 'services' %}"><i class="fas fa-cogs"></i> Services</a>
+        <a href="{% url 'reports' %}"><i class="fas fa-chart-bar"></i> Reports</a>
+        <a href="{% url 'map' %}"><i class="fas fa-map-marker-alt"></i> Map</a>
+        <a href="{% url 'contact' %}"><i class="fas fa-envelope"></i> Contact</a>
+
+        {% if user.is_authenticated %}
+        <a href="{% url 'my_complaints' %}" {% if request.resolver_match.url_name == 'my_complaints' or request.resolver_match.url_name == 'track_complaint_detail' %}class="active"{% endif %}>
+            <i class="fas fa-route"></i> Tracking
+        </a>
+        <div class="mobile-nav-divider"></div>
+        <a href="#"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="{% url 'edit_profile' %}"><i class="fas fa-user-cog"></i> Profile Settings</a>
+        <a href="{% url 'logout' %}" class="mobile-logout">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+        {% endif %}
+    </div>
+
+    {% if not user.is_authenticated %}
+    <div class="mobile-auth-buttons">
+        <a href="{% url 'login' %}" class="btn-login">Login</a>
+        <a href="{% url 'register' %}" class="btn-register">Sign Up</a>
+    </div>
+    {% endif %}
+</nav>
+
+<!-- ── MAIN NAVBAR ── -->
+<header class="main-navbar">
+    <div class="nav-container">
+
+        <!-- Left Side -->
+        <div class="nav-left">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <a href="{% url 'home' %}" class="logo">
+                <img src="{% static 'images/leaflogo.png' %}" alt="ECO Track">
+                <span>ECO Track</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'about' %}">About</a>
+                <a href="{% url 'services' %}">Services</a>
+                <a href="{% url 'reports' %}">Reports</a>
+                <a href="{% url 'map' %}">Map</a>
+                <a href="{% url 'contact' %}">Contact</a>
+                {% if user.is_authenticated %}
+                <a href="{% url 'my_complaints' %}" {% if request.resolver_match.url_name == 'my_complaints' or request.resolver_match.url_name == 'track_complaint_detail' %}class="active"{% endif %}>Tracking</a>
+                {% endif %}
+            </nav>
+        </div>
+
+        <!-- Right Side -->
+        <div class="nav-right">
+
+            {% if user.is_authenticated %}
+
+            <!-- ── BELL ── -->
+            <div class="nav-bell-wrap">
+                <button class="nav-bell" id="bellBtn" type="button" aria-label="Notifications">
+                    <i class="fas fa-bell"></i>
+                    {% if navbar_unread_count > 0 %}
+                    <span class="bell-badge">{{ navbar_unread_count }}</span>
+                    {% endif %}
+                </button>
+
+                <div class="bell-dropdown" id="bellDropdown">
+                    <div class="bell-header">
+                        <span>Notifications</span>
+                        {% if navbar_unread_count > 0 %}
+                        <button class="bell-mark-read" id="markAllRead" type="button">Mark all</button>
+                        {% endif %}
+                    </div>
+
+                    {% if navbar_notifications %}
+                    <ul class="bell-list">
+                        {% for note in navbar_notifications %}
+                        <li class="bell-item {% if not note.is_read %}unread{% endif %}">
+                            <div class="bell-title">{{ note.title }}</div>
+                            <div class="bell-text">{{ note.message }}</div>
+                            <div class="bell-time">{{ note.created_at|timesince }} ago</div>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <div class="bell-empty">No notifications yet.</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- ── USER PILL ── -->
+            <div class="nav-user-wrap">
+                <div class="nav-user-pill" id="userPill">
+                    {% if user.profile.avatar %}
+                    <img src="{{ user.profile.avatar.url }}" alt="{{ user.get_full_name|default:user.username }}" class="user-avatar">
+                    {% else %}
+                    <img src="{% static 'images/avatar.png' %}" alt="{{ user.get_full_name|default:user.username }}" class="user-avatar">
+                    {% endif %}
+                    <span>{{ user.get_full_name|default:user.username }}</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+
+                <!-- User Dropdown -->
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-dropdown-header">
+                        {% if user.profile.avatar %}
+                        <img src="{{ user.profile.avatar.url }}" alt="{{ user.get_full_name|default:user.username }}" class="user-avatar-lg">
+                        {% else %}
+                        <img src="{% static 'images/avatar.png' %}" alt="{{ user.get_full_name|default:user.username }}" class="user-avatar-lg">
+                        {% endif %}
+                        <div class="user-info-text">
+                            <div class="user-name">{{ user.get_full_name|default:user.username }}</div>
+                            <div class="user-email">{{ user.email }}</div>
+                        </div>
+                    </div>
+
+                    <ul>
+                        <li><a href="#"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                        <li><a href="{% url 'edit_profile' %}"><i class="fas fa-user-cog"></i> Profile Settings</a></li>
+                        <li class="divider"></li>
+                        <li>
+                            <a href="{% url 'logout' %}" class="logout">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            {% else %}
+
+            <!-- ── GUEST BUTTONS ── -->
+            <div class="nav-auth-buttons">
+                <a href="{% url 'login' %}" class="btn-login">Login</a>
+                <a href="{% url 'register' %}" class="btn-register">Sign Up</a>
+            </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+</header>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const userPill = document.getElementById('userPill');
+        const userDropdown = document.getElementById('userDropdown');
+        const bellBtn = document.getElementById('bellBtn');
+        const bellDropdown = document.getElementById('bellDropdown');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileNavOverlay = document.getElementById('mobileNavOverlay');
+
+        // ── User dropdown ─────────────────────────────────────────
+        if (userPill && userDropdown) {
+            userPill.addEventListener('click', function (e) {
+                e.stopPropagation();
+                const isOpen = userDropdown.classList.contains('show');
+                // close bell first
+                if (bellDropdown) bellDropdown.classList.remove('show');
+                // toggle user
+                userDropdown.classList.toggle('show', !isOpen);
+                userPill.classList.toggle('active', !isOpen);
+            });
+        }
+
+        // ── Bell dropdown ─────────────────────────────────────────
+        if (bellBtn && bellDropdown) {
+            bellBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                const isOpen = bellDropdown.classList.contains('show');
+                // close user first
+                if (userDropdown) userDropdown.classList.remove('show');
+                if (userPill) userPill.classList.remove('active');
+                // toggle bell
+                bellDropdown.classList.toggle('show', !isOpen);
+            });
+        }
+
+        // ── Close dropdowns on outside click ─────────────────────
+        document.addEventListener('click', function (e) {
+            if (userPill && userDropdown &&
+                !userPill.contains(e.target) && !userDropdown.contains(e.target)) {
+                userDropdown.classList.remove('show');
+                userPill.classList.remove('active');
+            }
+            if (bellBtn && bellDropdown &&
+                !bellBtn.contains(e.target) && !bellDropdown.contains(e.target)) {
+                bellDropdown.classList.remove('show');
+            }
+        });
+
+        // ── Mark all notifications as read ────────────────────────
+        const markAllReadBtn = document.getElementById('markAllRead');
+        if (markAllReadBtn) {
+            markAllReadBtn.addEventListener('click', function () {
+                fetch("{% url 'notifications_mark_all_read' %}", {
+                    method: 'POST',
+                    headers: { 'X-CSRFToken': '{{ csrf_token }}', 'Content-Type': 'application/json' }
+                }).then(res => {
+                    if (res.ok) {
+                        // Remove badge
+                        const badge = document.querySelector('.bell-badge');
+                        if (badge) badge.remove();
+                        // Mark all items as read visually
+                        document.querySelectorAll('.bell-item.unread').forEach(el => el.classList.remove('unread'));
+                        // Hide the button itself
+                        markAllReadBtn.remove();
+                    }
+                }).catch(() => { });
+            });
+        }
+
+        // ── Mobile nav toggle ─────────────────────────────────────
+        if (mobileMenuBtn && mobileNav && mobileNavOverlay) {
+            function openMobile() { 
+                mobileNav.classList.add('show'); 
+                mobileNavOverlay.classList.add('show'); 
+                document.body.style.overflow = 'hidden'; 
+            }
+            function closeMobile() { 
+                mobileNav.classList.remove('show'); 
+                mobileNavOverlay.classList.remove('show'); 
+                document.body.style.overflow = ''; 
+            }
+
+            mobileMenuBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                mobileNav.classList.contains('show') ? closeMobile() : openMobile();
+            });
+
+            mobileNavOverlay.addEventListener('click', closeMobile);
+        }
+
+        // ── Escape key ────────────────────────────────────────────
+        document.addEventListener('keydown', function (e) {
+            if (e.key !== 'Escape') return;
+            if (userDropdown) userDropdown.classList.remove('show');
+            if (userPill) userPill.classList.remove('active');
+            if (bellDropdown) bellDropdown.classList.remove('show');
+            if (mobileNav) mobileNav.classList.remove('show');
+            if (mobileNavOverlay) mobileNavOverlay.classList.remove('show');
+            document.body.style.overflow = '';
+        });
+
+    });
+</script>

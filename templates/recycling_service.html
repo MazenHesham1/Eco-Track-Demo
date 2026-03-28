@@ -1,0 +1,1222 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECO Track Services — Accessible Recycling Centers</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts - Matching Home Page -->
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --green-dark: #1c4d2e;
+            --green-mid: #2e7d4f;
+            --green-accent: #3aaa5c;
+            --green-hero-bg: #dff0e3;
+            --green-light: #e8f5e9;
+            --text-dark: #111a14;
+            --text-mid: #3d4f42;
+            --text-muted: #6b7f70;
+            --white: #ffffff;
+            --border: #cce4d4;
+            --bg-light: #f8fbf9;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text-dark);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Fraunces', serif;
+        }
+
+        /* NAV - Matching Home Page */
+        .navbar-custom {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            font-family: 'Fraunces', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--green-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-mid);
+            transition: color .2s;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: var(--green-accent);
+        }
+
+        .nav-links a.active {
+            color: var(--green-accent);
+            font-weight: 700;
+        }
+
+        /* HERO - Matching Home Page Style */
+        .hero {
+            background: linear-gradient(135deg, var(--green-hero-bg) 0%, var(--white) 100%);
+            padding: 110px 0 80px;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--green-light);
+            color: var(--green-dark);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .hero h1 {
+            font-family: 'Fraunces', serif;
+            font-weight: 900;
+            font-size: clamp(36px, 4vw, 56px);
+            line-height: 1.1;
+            color: var(--green-dark);
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            color: var(--green-accent);
+        }
+
+        .hero-description {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--text-mid);
+            max-width: 480px;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-eco-primary {
+            background: var(--green-dark);
+            color: white;
+            border: none;
+            padding: 12px 26px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: background .2s, transform .15s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .btn-eco-primary:hover {
+            background: var(--green-mid);
+            transform: translateY(-1px);
+            color: white;
+        }
+
+        .btn-eco-outline {
+            background: transparent;
+            color: var(--green-dark);
+            border: 1.5px solid var(--green-dark);
+            padding: 12px 26px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: background .2s, transform .15s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .btn-eco-outline:hover {
+            background: var(--green-dark);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        /* EXACT HERO IMAGE */
+        .hero-image {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(28, 77, 46, 0.15);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 16px;
+            display: block;
+        }
+
+        /* CIRCULAR ECONOMY */
+        .circular-economy {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .circular-economy h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+
+        .circular-economy > p {
+            color: var(--text-mid);
+            font-size: 15px;
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+
+        /* EXACT CIRCULAR IMAGE */
+        .circular-image {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .circular-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 16px;
+            display: block;
+        }
+
+        .circular-features {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .circular-feature {
+            display: flex;
+            gap: 16px;
+        }
+
+        .circular-feature-icon {
+            width: 52px;
+            height: 52px;
+            background: var(--green-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* FIXED: Icon size */
+        .circular-feature-icon img {
+            width: 24px;
+            height: 24px;
+            filter: invert(55%) sepia(60%) saturate(400%) hue-rotate(95deg) brightness(90%);
+        }
+
+        .circular-feature-text h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .circular-feature-text p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* SPECIALIZED STREAMS */
+        .streams {
+            padding: 80px 0;
+            background: var(--bg-light);
+            text-align: center;
+        }
+
+        .streams h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .streams > p {
+            color: var(--text-muted);
+            font-size: 15px;
+            max-width: 600px;
+            margin: 0 auto 48px;
+            line-height: 1.6;
+        }
+
+        /* EXACT STREAM CARDS WITH ICONS */
+        .stream-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            text-align: left;
+            transition: transform .2s, box-shadow .2s;
+            height: 100%;
+        }
+
+        .stream-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(30, 80, 50, 0.1);
+        }
+
+        .stream-icon {
+            width: 52px;
+            height: 52px;
+            background: var(--green-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        /* FIXED: Icon size */
+        .stream-icon img {
+            width: 24px;
+            height: 24px;
+            filter: invert(55%) sepia(60%) saturate(400%) hue-rotate(95deg) brightness(90%);
+        }
+
+        .stream-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .stream-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* PATH TO ZERO WASTE */
+        .path-section {
+            padding: 80px 0;
+            background: var(--white);
+            text-align: center;
+        }
+
+        .path-section h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .path-section > p {
+            color: var(--text-muted);
+            font-size: 15px;
+            max-width: 600px;
+            margin: 0 auto 48px;
+            line-height: 1.6;
+        }
+
+        .path-step {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: left;
+            position: relative;
+            transition: transform .2s, box-shadow .2s;
+            height: 100%;
+        }
+
+        .path-step:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(30, 80, 50, 0.1);
+        }
+
+        .path-step-number {
+            position: absolute;
+            top: -16px;
+            left: 24px;
+            width: 32px;
+            height: 32px;
+            background: var(--green-accent);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fraunces', serif;
+        }
+
+        .path-step h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            margin-top: 8px;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .path-step p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* FAQ */
+        .faq {
+            padding: 80px 0;
+            background: var(--bg-light);
+            text-align: center;
+        }
+
+        .faq h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .faq > p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 40px;
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background .2s;
+            user-select: none;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .faq-question:hover {
+            background: var(--bg-light);
+        }
+
+        .faq-question::after {
+            content: '›';
+            font-size: 22px;
+            color: var(--text-muted);
+            transform: rotate(90deg);
+            display: inline-block;
+            transition: transform .2s;
+            flex-shrink: 0;
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(-90deg);
+        }
+
+        /* FIXED: FAQ icon size */
+        .faq-icon {
+            width: 20px;
+            height: 20px;
+            background: var(--green-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .faq-icon img {
+            width: 12px;
+            height: 12px;
+            filter: invert(55%) sepia(60%) saturate(400%) hue-rotate(95deg) brightness(90%);
+        }
+
+        .faq-question-content {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        .faq-answer {
+            padding: 0 24px 20px 56px;
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* CTA - Matching Home Page */
+        .cta-section {
+            padding: 0 20px 80px;
+            background: var(--bg-light);
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #2e7d4f 0%, #1c3a4d 100%);
+            border-radius: 20px;
+            padding: 60px 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 28px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .cta-content p {
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .btn-cta-white {
+            background: white;
+            color: var(--green-dark);
+            border: none;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .btn-cta-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-cta-outline {
+            background: transparent;
+            color: white;
+            border: 1.5px solid rgba(255,255,255,0.5);
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: all .2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .btn-cta-outline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .cta-buttons a {
+            min-width: 200px;
+            justify-content: center;
+        }
+
+        @media (max-width: 991px) {
+            .cta-buttons {
+                align-items: center;
+            }
+        }
+
+        /* STATS BAR */
+        .stats-bar {
+            padding: 60px 0;
+            background: var(--white);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stat-item h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--green-accent);
+            margin-bottom: 4px;
+            letter-spacing: -1px;
+        }
+
+        .stat-item p {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        /* FOOTER - Matching Home Page */
+        footer {
+            background: var(--green-dark);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 56px 0 32px;
+        }
+
+        .footer-brand p {
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.6);
+            max-width: 280px;
+        }
+
+        /* FIXED: Footer social icon size */
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-socials a {
+            width: 32px;
+            height: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color .2s, background .2s;
+        }
+
+        .footer-socials a:hover {
+            border-color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-socials svg {
+            width: 14px;
+            height: 14px;
+            fill: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-col h4 {
+            font-size: 13px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 16px;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-col ul li a {
+            text-decoration: none;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            transition: color .2s;
+        }
+
+        .footer-col ul li a:hover {
+            color: white;
+        }
+
+        /* FIXED: Contact icon size */
+        .contact-info {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 10px;
+        }
+
+        .contact-info li svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--green-accent);
+            fill: none;
+            stroke-width: 2;
+            flex-shrink: 0;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 24px;
+            text-align: center;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        /* ANIMATIONS - Matching Home Page */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp .7s ease both;
+        }
+
+        .delay-1 { animation-delay: .15s; }
+        .delay-2 { animation-delay: .3s; }
+
+        /* RESPONSIVE */
+        @media (max-width: 991px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero {
+                padding: 100px 0 60px;
+                text-align: center;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-image {
+                margin-top: 40px;
+            }
+
+            .cta-box {
+                text-align: center;
+            }
+
+            .cta-buttons {
+                justify-content: center;
+                margin-top: 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .circular-economy, .streams, .path-section, .faq, .stats-bar {
+                padding: 60px 0;
+            }
+
+            .cta-box {
+                padding: 40px 20px;
+            }
+
+            .cta-content h2 {
+                font-size: 24px;
+            }
+
+            footer {
+                padding: 40px 0 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV - Matching Home Page -->
+    <nav class="navbar-custom">
+        <div class="container h-100">
+            <div class="d-flex justify-content-between align-items-center h-100">
+                <a class="nav-logo" href="{% url 'home' %}">
+                    <img src="{% static 'images/leaflogo.png' %}" alt="ECO Track Logo">
+                    ECO Track
+                </a>
+                
+                <ul class="nav-links d-none d-lg-flex">
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'about' %}">About</a></li>
+                    <li><a class="active" href="{% url 'services' %}">Services</a></li>
+                    <li><a href="{% url 'reports' %}">Reports</a></li>
+                    <li><a href="{% url 'map' %}">Map</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+                
+                <div class="nav-icons">
+                    <a href="#" class="btn-eco-outline" style="padding: 8px 16px; font-size: 13px;">Log In</a>
+                    <a href="#" class="btn-eco-primary" style="padding: 8px 16px; font-size: 13px;">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO - EXACT IMAGES FROM YOUR FILE -->
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 animate-fade-up">
+                    <div class="hero-badge">
+                        Sustainability First
+                    </div>
+                    <h1>Accessible <span>Recycling</span> Centers</h1>
+                    <p class="hero-description">Join our mission to close the loop. We provide convenient drop-off locations and advanced processing for all your household and commercial recyclables.</p>
+                    <div class="hero-buttons">
+                        <a href="#" class="btn-eco-primary">Find a Center Near You</a>
+                        <a href="#" class="btn-eco-outline">What Can I Recycle?</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 animate-fade-up delay-1">
+                    <!-- EXACT IMAGE FROM YOUR FILE -->
+                    <div class="hero-image">
+                        <img src="{% static 'images/recycling-center.webp' %}" alt="Recycling Center">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CIRCULAR ECONOMY - EXACT IMAGES FROM YOUR FILE -->
+    <section class="circular-economy">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 animate-fade-up order-lg-2">
+                    <h2>Driving the Circular Economy</h2>
+                    <p>We believe that waste is just a resource in the wrong place. Our centers are equipped with cutting-edge technology to ensure maximum material recovery.</p>
+
+                    <div class="circular-features">
+                        <div class="circular-feature">
+                            <div class="circular-feature-icon">
+                                <!-- EXACT ICON FROM YOUR FILE -->
+                                <img src="{% static 'icons/map-pin.svg' %}" alt="Access">
+                            </div>
+                            <div class="circular-feature-text">
+                                <h4>Hyper-Local Access</h4>
+                                <p>Over 50 drop-off points strategically located across the metropolitan area for easy access.</p>
+                            </div>
+                        </div>
+                        <div class="circular-feature">
+                            <div class="circular-feature-icon">
+                                <!-- EXACT ICON FROM YOUR FILE -->
+                                <img src="{% static 'icons/clock.svg' %}" alt="Hours">
+                            </div>
+                            <div class="circular-feature-text">
+                                <h4>Extended Hours</h4>
+                                <p>Most centers are open 7 days a week, from 7:00 AM to 9:00 PM, to fit your busy schedule.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 animate-fade-up delay-1 order-lg-1">
+                    <!-- EXACT IMAGE FROM YOUR FILE -->
+                    <div class="circular-image">
+                        <img src="{% static 'images/recycling-process.webp' %}" alt="Recycling Process">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIALIZED STREAMS - EXACT ICONS FROM YOUR FILE -->
+    <section class="streams">
+        <div class="container">
+            <h2 class="animate-fade-up">Specialized Recycling Streams</h2>
+            <p class="animate-fade-up delay-1">We handle more than just the basics. Our facilities are designed to process complex materials responsibly and efficiently.</p>
+
+            <div class="row g-4 mt-2">
+                <!-- Card 1 - EXACT ICON FROM YOUR FILE -->
+                <div class="col-md-6 col-lg-3 animate-fade-up delay-1">
+                    <div class="stream-card">
+                        <div class="stream-icon">
+                            <img src="{% static 'icons/cpu.svg' %}" alt="E-Waste">
+                        </div>
+                        <h3>E-Waste Processing</h3>
+                        <p>Securely dispose of old electronics, batteries, and circuit boards. We extract precious metals and ensure zero-landfill data security.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 - EXACT ICON FROM YOUR FILE -->
+                <div class="col-md-6 col-lg-3 animate-fade-up delay-1">
+                    <div class="stream-card">
+                        <div class="stream-icon">
+                            <img src="{% static 'icons/recycle.svg' %}" alt="Plastic">
+                        </div>
+                        <h3>Plastic Repurposing</h3>
+                        <p>We accept plastics 1 through 7. Our optical sorting technology ensures high-purity flakes for manufacturing new products.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 - EXACT ICON FROM YOUR FILE -->
+                <div class="col-md-6 col-lg-3 animate-fade-up delay-2">
+                    <div class="stream-card">
+                        <div class="stream-icon">
+                            <img src="{% static 'icons/file.svg' %}" alt="Paper">
+                        </div>
+                        <h3>Paper Recycling</h3>
+                        <p>From office documents to cardboard packaging. We pulp and process paper to save thousands of trees every single month.</p>
+                    </div>
+                </div>
+
+                <!-- Card 4 - EXACT ICON FROM YOUR FILE -->
+                <div class="col-md-6 col-lg-3 animate-fade-up delay-2">
+                    <div class="stream-card">
+                        <div class="stream-icon">
+                            <img src="{% static 'icons/glass.svg' %}" alt="Glass">
+                        </div>
+                        <h3>Glass Recovery</h3>
+                        <p>Unlimited recyclability. We crush glass into cullet for new containers, fiberglass insulation, and high-strength construction sand.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PATH TO ZERO WASTE -->
+    <section class="path-section">
+        <div class="container">
+            <h2 class="animate-fade-up">Your Path to Zero Waste</h2>
+            <p class="animate-fade-up delay-1">Recycling should be simple. Follow these three easy steps to make a lasting impact on your local environment today.</p>
+
+            <div class="row g-4 mt-2">
+                <div class="col-md-4 animate-fade-up delay-1">
+                    <div class="path-step">
+                        <div class="path-step-number">01</div>
+                        <h3>Sort Your Waste</h3>
+                        <p>Separate your recyclables into paper, plastic, glass, and electronics using our provided sorting guide for your home or business.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 animate-fade-up delay-2">
+                    <div class="path-step">
+                        <div class="path-step-number">02</div>
+                        <h3>Find Your Center</h3>
+                        <p>Use our real-time interactive map to locate the nearest ECO Track recycling hub. Check live traffic and current center capacity.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 animate-fade-up delay-2">
+                    <div class="path-step">
+                        <div class="path-step-number">03</div>
+                        <h3>Drop Off & Earn</h3>
+                        <p>Bring your sorted items to the center. Scan your ECO Track app during drop-off to earn points for local community rewards.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ - EXACT ICONS FROM YOUR FILE -->
+    <section class="faq">
+        <div class="container">
+            <h2 class="animate-fade-up">Frequently Asked Questions</h2>
+            <p class="animate-fade-up delay-1">Everything you need to know about our recycling protocols and center operations.</p>
+
+            <div class="faq-list animate-fade-up delay-2">
+                <div class="faq-item active">
+                    <div class="faq-question">
+                        <div class="faq-question-content">
+                            <div class="faq-icon">
+                                <!-- EXACT ICON FROM YOUR FILE -->
+                                <img src="{% static 'icons/check.svg' %}" alt="Check">
+                            </div>
+                            What specific items are accepted at the centers?
+                        </div>
+                    </div>
+                    <div class="faq-answer">We accept all clean paper and cardboard, plastics (Types 1-7), glass bottles and jars, aluminum cans, and most small household electronics. For a full detailed list, please download our official Recycling Guide from the resources section.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <div class="faq-question-content">
+                            <div class="faq-icon">
+                                <!-- EXACT ICON FROM YOUR FILE -->
+                                <img src="{% static 'icons/clock.svg' %}" alt="Clock">
+                            </div>
+                            Are centers open during public holidays?
+                        </div>
+                    </div>
+                    <div class="faq-answer">Most of our centers remain open on public holidays with modified hours. Major holidays like Christmas and New Year's Day may have limited hours. Check our app for real-time center availability.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <div class="faq-question-content">
+                            <div class="faq-icon">
+                                <!-- EXACT ICON FROM YOUR FILE -->
+                                <img src="{% static 'icons/alert.svg' %}" alt="Alert">
+                            </div>
+                            How do I handle contaminated waste or food containers?
+                        </div>
+                    </div>
+                    <div class="faq-answer">Please rinse food containers before recycling. Items with significant food residue, grease, or hazardous materials cannot be processed and should be disposed of as general waste.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <div class="faq-question-content">
+                            <div class="faq-icon">
+                                <!-- EXACT ICON FROM YOUR FILE -->
+                                <img src="{% static 'icons/gift.svg' %}" alt="Gift">
+                            </div>
+                            How do the reward points work?
+                        </div>
+                    </div>
+                    <div class="faq-answer">Every pound of recyclables earns you points. Accumulate points to redeem discounts at local partner businesses, free recycling bins, or donate them to community environmental projects.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA - Matching Home Page -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-box animate-fade-up">
+                <div class="row align-items-center">
+                    <div class="col-lg-8 text-lg-start text-center">
+                        <div class="cta-content">
+                            <h2>Ready to start your recycling journey?</h2>
+                            <p>Request a dedicated recycling bin for your home or schedule a bulk pickup for your business today. Our team is ready to help you make a difference.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 text-lg-end text-center">
+                        <div class="cta-buttons">
+                            <a href="#" class="btn-cta-white">Request This Service</a>
+                            <a href="{% url 'services' %}" class="btn-cta-outline">Back to Services</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <section class="stats-bar">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-6 col-md-3 animate-fade-up">
+                    <div class="stat-item text-center">
+                        <h3>5,000+</h3>
+                        <p>Tons Recycled</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 animate-fade-up delay-1">
+                    <div class="stat-item text-center">
+                        <h3>120+</h3>
+                        <p>Active Centers</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 animate-fade-up delay-2">
+                    <div class="stat-item text-center">
+                        <h3>92%</h3>
+                        <p>Recovery Rate</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 animate-fade-up delay-2">
+                    <div class="stat-item text-center">
+                        <h3>15k</h3>
+                        <p>Trees Saved</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER - Matching Home Page with EXACT SVGs -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                
+                <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
+                    <div class="footer-brand">
+                        <a href="{% url 'home' %}" class="nav-logo mb-3" style="color: white;">
+                            <img src="{% static 'images/leaflogo.png' %}" alt="ECO Track Logo">
+                            ECO Track
+                        </a>
+                        <p>Leading the way in sustainable waste management and community environmental action since 2024.</p>
+                        <!-- EXACT FOOTER SOCIAL SVGs FROM YOUR FILE -->
+                        <div class="footer-socials">
+                            <a href="#"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+                            <a href="#"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg></a>
+                            <a href="#"><svg viewBox="0 0 24 24"><path d="M17 2H7a5 5 0 00-5 5v10a5 5 0 005 5h10a5 5 0 005-5V7a5 5 0 00-5-5zm3 15a3 3 0 01-3 3H7a3 3 0 01-3-3V7a3 3 0 013-3h10a3 3 0 013 3v10zm-9-9.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9zm0 7.5a3 3 0 110-6 3 3 0 010 6zm4.5-8a1 1 0 100 2 1 1 0 000-2z"/></svg></a>
+                            <a href="#"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zm2-7a2 2 0 110 4 2 2 0 010-4z"/></svg></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <div class="footer-col">
+                        <h4>Services</h4>
+                        <ul>
+                            <li><a href="{% url 'waste_service' %}">Waste Collection</a></li>
+                            <li><a href="#">Recycling Centers</a></li>
+                            <li><a href="#">Hazardous Waste</a></li>
+                            <li><a href="#">Commercial Services</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <div class="footer-col">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="{% url 'about' %}">About Us</a></li>
+                            <li><a href="#">Our Impact</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="{% url 'contact' %}">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-col">
+                        <h4>Contact Us</h4>
+                        <!-- EXACT CONTACT SVG ICONS FROM YOUR FILE -->
+                        <ul class="contact-info">
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+                                1-800-ECO-TRCK
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                help@ecotrack.com
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                123 Green Way, Eco City
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="footer-bottom">
+                &copy; 2026 ECO Track Services. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- FAQ Toggle Script -->
+    <script>
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+    </script>
+
+</body>
+</html>

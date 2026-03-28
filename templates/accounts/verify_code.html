@@ -1,0 +1,196 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECO Track — Verification Code</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-dark: #1c4d2e;
+    --green-mid: #2e7d4f;
+    --green-accent: #3aaa5c;
+    --text-dark: #111a14;
+    --text-mid: #3d4f42;
+    --text-muted: #6b7f70;
+    --white: #ffffff;
+    --bg: #f3f4f6;
+    --input-border: #d1d5db;
+  }
+
+  html, body { height: 100%; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    display: flex; align-items: center; justify-content: center;
+    position: relative; padding: 0 32px; height: 68px;
+    background: var(--white); border-bottom: 1px solid #e5e7eb;
+  }
+  .nav-back {
+    position: absolute; left: 32px;
+    display: flex; align-items: center; gap: 6px;
+    font-size: 14px; font-weight: 500; color: var(--text-mid);
+    text-decoration: none; transition: color .2s;
+  }
+  .nav-back:hover { color: var(--text-dark); }
+  .nav-back svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+  .nav-logo {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 20px; font-weight: 700; color: var(--green-accent); text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 36px; height: 36px; background: var(--green-accent);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo-icon img { width: 22px; height: 22px; object-fit: contain; filter: brightness(0) invert(1); }
+
+  /* MAIN */
+  main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 24px; }
+
+  /* CARD */
+  .card {
+    background: var(--white); border-radius: 20px;
+    padding: 44px 40px 36px; width: 100%; max-width: 420px;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+  }
+  .card h1 {
+    font-family: 'Fraunces', serif; font-size: 24px; font-weight: 900;
+    color: var(--text-dark); text-align: center; margin-bottom: 10px; letter-spacing: -0.3px;
+  }
+  .card .subtitle {
+    font-size: 13px; color: var(--text-muted); text-align: center;
+    line-height: 1.6; margin-bottom: 32px; max-width: 300px; margin-left: auto; margin-right: auto;
+  }
+
+  /* OTP INPUTS */
+  .otp-wrapper { display: flex; gap: 10px; justify-content: center; margin-bottom: 28px; }
+  .otp-input {
+    width: 54px; height: 58px;
+    border: 1.5px solid var(--input-border); border-radius: 10px;
+    font-size: 22px; font-weight: 700; font-family: 'DM Sans', sans-serif;
+    color: var(--text-dark); text-align: center; outline: none;
+    background: var(--white); transition: border-color .2s, box-shadow .2s;
+  }
+  .otp-input:focus {
+    border-color: var(--green-accent);
+    box-shadow: 0 0 0 3px rgba(58,170,92,0.15);
+  }
+
+  /* BUTTON */
+  .btn-verify {
+    width: 100%; background: var(--green-accent); color: white; border: none;
+    padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 700;
+    font-family: 'DM Sans', sans-serif; cursor: pointer; letter-spacing: 0.3px;
+    transition: background .2s, transform .15s; margin-bottom: 20px;
+  }
+  .btn-verify:hover { background: var(--green-mid); transform: translateY(-1px); }
+
+  /* RESEND */
+  .resend-text { text-align: center; font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
+  .resend-text a { color: var(--green-accent); font-weight: 600; text-decoration: none; transition: color .2s; }
+  .resend-text a:hover { color: var(--green-mid); }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1.5px dashed #e5e7eb; margin-bottom: 20px; }
+
+  /* CARD FOOTER */
+  .card-footer { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 13px; color: var(--text-muted); }
+  .card-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; transition: color .2s; }
+  .card-footer a:hover { color: var(--text-dark); }
+  .card-footer .dot { width: 4px; height: 4px; background: var(--input-border); border-radius: 50%; display: inline-block; }
+
+  /* ERROR */
+  .alert { background: #fee2e2; color: #991b1b; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; text-align: center; }
+
+  /* FOOTER */
+  footer { text-align: center; padding: 24px; border-top: 1px solid #e5e7eb; background: var(--bg); }
+  .footer-copy { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
+  .footer-links { display: flex; align-items: center; justify-content: center; gap: 20px; }
+  .footer-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color .2s; }
+  .footer-links a:hover { color: var(--text-dark); }
+
+  /* RESPONSIVE */
+  @media (max-width: 480px) {
+    .card { padding: 32px 20px 28px; }
+    .otp-input { width: 44px; height: 50px; font-size: 18px; }
+    .otp-wrapper { gap: 6px; }
+    .nav-back span { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="{% url 'forget' %}" class="nav-back">
+    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    <span>Back</span>
+  </a>
+  <a class="nav-logo" href="{% url 'home' %}">
+    <div class="nav-logo-icon">
+      <img src="{% static 'images/leaflogo.png' %}" alt="ECO Track Logo">
+    </div>
+    ECO Track
+  </a>
+</nav>
+
+<!-- MAIN -->
+<main>
+  <div class="card">
+    <h1>Verification Code</h1>
+    <p class="subtitle">Enter the 6-digit code we sent to your email address. It may take a few minutes to arrive.</p>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="POST" action="{% url 'verify_code' %}">
+      {% csrf_token %}
+      <div class="otp-wrapper">
+        <input class="otp-input" type="text" name="d1" maxlength="1" inputmode="numeric" pattern="[0-9]" required autofocus>
+        <input class="otp-input" type="text" name="d2" maxlength="1" inputmode="numeric" pattern="[0-9]" required>
+        <input class="otp-input" type="text" name="d3" maxlength="1" inputmode="numeric" pattern="[0-9]" required>
+        <input class="otp-input" type="text" name="d4" maxlength="1" inputmode="numeric" pattern="[0-9]" required>
+        <input class="otp-input" type="text" name="d5" maxlength="1" inputmode="numeric" pattern="[0-9]" required>
+        <input class="otp-input" type="text" name="d6" maxlength="1" inputmode="numeric" pattern="[0-9]" required>
+      </div>
+      <button type="submit" class="btn-verify">Verify</button>
+    </form>
+
+    <p class="resend-text">Didn't receive the code? <a href="{% url 'resend_code' %}">Resend code</a></p>
+
+    <hr class="divider">
+
+    <div class="card-footer">
+      <a href="{% url 'forget' %}">Change email</a>
+      <span class="dot"></span>
+      <a href="{% url 'login' %}">Back to login</a>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-copy">&copy; 2026 ECO Track. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+    <a href="#">Support</a>
+  </div>
+</footer>
+
+</body>
+</html>

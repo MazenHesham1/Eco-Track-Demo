@@ -1,0 +1,1841 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Submitted - ECO Track</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green-900: #0d2b14;
+            --green-800: #1F5F2A;
+            --green-700: #2D8A3E;
+            --green-600: #3a9e4e;
+            --green-500: #4CAF50;
+            --green-100: #e8f5e9;
+            --green-50: #f4fbf5;
+            --amber: #f59e0b;
+            --amber-light: #fef3c7;
+            --blue: #3b82f6;
+            --blue-light: #dbeafe;
+            --gray-900: #111827;
+            --gray-700: #374151;
+            --gray-600: #4b5563;
+            --gray-500: #6b7280;
+            --gray-400: #9ca3af;
+            --gray-200: #e5e7eb;
+            --gray-100: #f3f4f6;
+            --gray-50: #f9fafb;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-700);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+        }
+
+        .nav-logo span {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.35rem;
+            color: var(--green-700);
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--gray-600);
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--green-700);
+        }
+
+        .nav-links a.active {
+            position: relative;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--green-700);
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: var(--green-700);
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--green-100);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Success Card */
+        .success-card {
+            background: linear-gradient(135deg, var(--green-50) 0%, var(--white) 100%);
+            border: 1px solid #c8e6c9;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 1rem;
+            background: var(--amber-light);
+            color: var(--amber);
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 100px;
+            text-transform: uppercase;
+        }
+
+        .status-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--amber);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--green-100);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .success-icon i {
+            font-size: 2.5rem;
+            color: var(--green-700);
+        }
+
+        .success-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2rem;
+            color: var(--gray-900);
+            margin-bottom: 0.75rem;
+        }
+
+        .success-message {
+            color: var(--gray-600);
+            font-size: 1.05rem;
+            max-width: 500px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .complaint-id-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--white);
+            border: 2px solid var(--green-100);
+            border-radius: 10px;
+            padding: 0.875rem 1.25rem;
+        }
+
+        .complaint-id-label {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .complaint-id-value {
+            font-family: monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--green-700);
+        }
+
+        .copy-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: var(--gray-100);
+            border-radius: 6px;
+            cursor: pointer;
+            color: var(--gray-500);
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: var(--green-100);
+            color: var(--green-700);
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        /* Details Card */
+        .details-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .details-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .details-header h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.35rem;
+            color: var(--gray-900);
+        }
+
+        .print-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            color: var(--gray-600);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .print-btn:hover {
+            border-color: var(--green-700);
+            color: var(--green-700);
+            background: var(--green-50);
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .detail-item.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .detail-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            text-transform: uppercase;
+        }
+
+        .detail-value {
+            font-size: 1rem;
+            color: var(--gray-900);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .detail-value i {
+            color: var(--green-700);
+        }
+
+        .category-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.75rem;
+            background: var(--blue-light);
+            color: var(--blue);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-tag.submitted {
+            background: var(--amber-light);
+            color: var(--amber);
+        }
+
+        .status-tag.under-review {
+            background: var(--blue-light);
+            color: var(--blue);
+        }
+
+        .status-tag.resolved {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        /* Attachments */
+        .attachments {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .attachments-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .attachments-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .attachments-title i {
+            color: var(--green-700);
+        }
+
+        .attachments-count {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        .attachments-grid {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .attachment-item {
+            width: 120px;
+            height: 90px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid var(--gray-200);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .attachment-item:hover {
+            border-color: var(--green-700);
+        }
+
+        .attachment-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .attachment-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .attachment-item:hover .attachment-overlay {
+            opacity: 1;
+        }
+
+        .attachment-overlay i {
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .action-card,
+        .help-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0.875rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            border: none;
+            margin-bottom: 0.75rem;
+        }
+
+        .btn:last-child {
+            margin-bottom: 0;
+        }
+
+        .btn-primary {
+            background: var(--green-700);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--green-800);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(45, 138, 62, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--green-700);
+            border: 2px solid var(--green-100);
+        }
+
+        .btn-secondary:hover {
+            background: var(--green-50);
+            border-color: var(--green-700);
+        }
+
+        .btn-tertiary {
+            background: var(--gray-100);
+            color: var(--gray-700);
+        }
+
+        .btn-tertiary:hover {
+            background: var(--gray-200);
+        }
+
+        /* Help Card */
+        .help-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 0.75rem;
+        }
+
+        .help-title i {
+            color: var(--green-700);
+        }
+
+        .help-text {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .help-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--green-700);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .help-link:hover {
+            gap: 0.6rem;
+        }
+
+        .contact-list {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .contact-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--green-50);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--green-700);
+            font-size: 0.9rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-label {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        .contact-value {
+            font-size: 0.9rem;
+            color: var(--gray-900);
+            font-weight: 500;
+        }
+
+        /* Process Section - 5 STEPS */
+        .process-section {
+            margin-top: 3rem;
+            grid-column: 1 / -1;
+        }
+
+        .process-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .process-header h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            color: var(--gray-900);
+            white-space: nowrap;
+        }
+
+        .process-line {
+            flex: 1;
+            height: 1px;
+            background: var(--gray-200);
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+            align-items: stretch;
+        }
+
+        .process-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 16px;
+            padding: 1.25rem;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+
+        .process-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+            border-color: var(--green-200);
+        }
+
+        /* Connector line between cards */
+        .process-card::after {
+            content: '';
+            position: absolute;
+            top: 2.5rem;
+            right: -0.75rem;
+            width: 0.75rem;
+            height: 2px;
+            background: var(--gray-300);
+            z-index: 1;
+        }
+
+        .process-card:last-child::after {
+            display: none;
+        }
+
+        .process-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--green-50);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.875rem;
+            color: var(--green-700);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .process-card:hover .process-icon {
+            background: var(--green-700);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .process-card.completed .process-icon {
+            background: var(--green-700);
+            color: white;
+        }
+
+        .process-step {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--green-700);
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.5px;
+        }
+
+        .process-title-sm {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.6rem;
+            line-height: 1.3;
+        }
+
+        .process-desc {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+
+        /* Progress indicator */
+        .process-progress {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--gray-100);
+        }
+
+        .progress-dots {
+            display: flex;
+            gap: 0.3rem;
+        }
+
+        .progress-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gray-200);
+            transition: all 0.3s ease;
+        }
+
+        .progress-dot.active {
+            background: var(--green-700);
+            transform: scale(1.2);
+        }
+
+        .progress-dot.completed {
+            background: var(--green-700);
+        }
+
+        .progress-text {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            font-weight: 500;
+            margin-left: auto;
+        }
+
+        /* Full width layout for process section container */
+        .process-section-container {
+            grid-column: 1 / -1;
+            width: 100%;
+        }
+
+        .nav-user-pill {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 999px;
+            padding: 0.35rem 0.75rem 0.35rem 0.35rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+            cursor: pointer;
+        }
+
+        .user-pill-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            white-space: nowrap;
+        }
+
+        .user-pill-arrow {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            transition: transform 0.2s ease;
+        }
+
+        .nav-user-pill.open .user-pill-arrow {
+            transform: rotate(180deg);
+        }
+
+        .user-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--green-100);
+        }
+
+        .user-avatar-lg {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--green-100);
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 240px;
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+            padding: 0.75rem;
+            display: none;
+            z-index: 1000;
+        }
+
+        .nav-user-pill.open .user-dropdown {
+            display: block;
+        }
+
+        .user-dropdown-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem;
+            border-bottom: 1px solid var(--gray-200);
+            margin-bottom: 0.5rem;
+        }
+
+        .user-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .user-role {
+            font-size: 0.8rem;
+            color: var(--green-700);
+        }
+
+        .user-dropdown-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .user-dropdown-links li {
+            margin: 0;
+            padding: 0;
+        }
+
+        .user-dropdown-links a {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.75rem 0.8rem;
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--gray-700);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .user-dropdown-links a:hover {
+            background: var(--green-50);
+            color: var(--green-700);
+        }
+
+        .user-dropdown-links .divider {
+            height: 1px;
+            background: var(--gray-200);
+            margin: 0.4rem 0;
+        }
+
+        .logout-link {
+            color: #dc2626 !important;
+        }
+
+        .logout-link:hover {
+            background: #fef2f2 !important;
+            color: #b91c1c !important;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--white);
+            border-top: 1px solid var(--gray-200);
+            padding: 4rem 5% 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand {
+            max-width: 300px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo img {
+            width: 32px;
+            height: 32px;
+        }
+
+        .footer-logo span {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.35rem;
+            color: var(--green-700);
+            font-weight: 600;
+        }
+
+        .footer-desc {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .footer-social a {
+            width: 36px;
+            height: 36px;
+            background: var(--gray-100);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-600);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .footer-social a:hover {
+            background: var(--green-700);
+            color: white;
+        }
+
+        .footer-col h4 {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            text-transform: uppercase;
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--gray-600);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--green-700);
+        }
+
+        .footer-contact {
+            margin-bottom: 1rem;
+        }
+
+        .footer-contact:last-child {
+            margin-bottom: 0;
+        }
+
+        .footer-contact-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--green-700);
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .footer-contact-value {
+            font-size: 0.9rem;
+            color: var(--gray-700);
+            padding-left: 1.25rem;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-copyright {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-legal a {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-legal a:hover {
+            color: var(--green-700);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        /* PRINT STYLES - FIXED */
+        @media print {
+            @page {
+                size: A4;
+                margin: 15mm;
+            }
+
+            body {
+                background: white !important;
+                color: black !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            /* Hide interactive elements */
+            .navbar,
+            .sidebar,
+            .footer,
+            .copy-btn,
+            .print-btn,
+            .lightbox,
+            .nav-user-pill,
+            .user-dropdown {
+                display: none !important;
+            }
+
+            /* Reset layout for print */
+            .main-content {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .content-grid {
+                display: block !important;
+                grid-template-columns: none !important;
+            }
+
+            .main-column {
+                width: 100% !important;
+            }
+
+            /* Success card print styles */
+            .success-card {
+                background: white !important;
+                border: 2px solid var(--green-700) !important;
+                padding: 1.5rem !important;
+                margin-bottom: 1.5rem !important;
+                page-break-inside: avoid;
+            }
+
+            .status-badge {
+                position: static !important;
+                display: inline-flex !important;
+                margin-bottom: 1rem !important;
+                border: 1px solid var(--amber) !important;
+            }
+
+            .success-icon {
+                width: 60px !important;
+                height: 60px !important;
+                margin-bottom: 1rem !important;
+            }
+
+            .success-title {
+                font-size: 1.5rem !important;
+            }
+
+            /* Details card print styles */
+            .details-card {
+                box-shadow: none !important;
+                border: 1px solid var(--gray-300) !important;
+                padding: 1.5rem !important;
+                page-break-inside: avoid;
+            }
+
+            .details-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 1rem !important;
+            }
+
+            /* Process section print styles */
+            .process-section-container {
+                margin-top: 2rem !important;
+                page-break-before: always;
+            }
+
+            .process-section {
+                margin-top: 0 !important;
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(5, 1fr) !important;
+                gap: 0.75rem !important;
+            }
+
+            .process-card {
+                border: 1px solid var(--gray-300) !important;
+                padding: 1rem !important;
+                page-break-inside: avoid;
+            }
+
+            .process-card::after {
+                display: none !important;
+            }
+
+            .process-icon {
+                width: 36px !important;
+                height: 36px !important;
+                font-size: 1rem !important;
+            }
+
+            .process-title-sm {
+                font-size: 0.9rem !important;
+            }
+
+            .process-desc {
+                font-size: 0.8rem !important;
+            }
+
+            /* Ensure colors print */
+            .process-card.completed .process-icon {
+                background: var(--green-700) !important;
+                color: white !important;
+            }
+
+            .category-badge,
+            .status-tag {
+                border: 1px solid currentColor !important;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .process-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .process-card:nth-child(3)::after {
+                display: none;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .action-card,
+            .help-card {
+                flex: 1;
+                min-width: 280px;
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-card::after {
+                display: none;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .success-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .success-title {
+                font-size: 1.5rem;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .process-card {
+                padding: 1.25rem;
+            }
+
+            .process-card::after {
+                display: none;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .footer-brand {
+                max-width: 100%;
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .user-pill-name {
+                display: none;
+            }
+
+            .user-pill-arrow {
+                display: none;
+            }
+
+            .user-dropdown {
+                right: 0;
+                width: 220px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="{% url 'home' %}" class="nav-logo">
+            <img src="{% static 'images/leaflogo.png' %}" alt="ECO Track">
+            <span>ECO Track</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="{% url 'services' %}">Services</a></li>
+            <li><a href="{% url 'reports' %}">Reports</a></li>
+            <li><a href="{% url 'map' %}">Map</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+            <li><a href="#" class="active">Tracking</a></li>
+        </ul>
+
+        <div class="nav-user-pill" id="userPill">
+            {% if user.profile.avatar %}
+            <img src="{{ user.profile.avatar.url }}" alt="Profile" class="user-avatar">
+            {% else %}
+            <img src="{% static 'images/avatar.png' %}" alt="Profile" class="user-avatar">
+            {% endif %}
+            <span class="user-pill-name">{{ user.get_full_name|default:user.username }}</span>
+            <i class="fas fa-chevron-down user-pill-arrow"></i>
+
+            <!-- Dropdown -->
+            <div class="user-dropdown" id="userDropdown">
+                <div class="user-dropdown-header">
+                    {% if user.profile.avatar %}
+                    <img src="{{ user.profile.avatar.url }}" alt="Profile" class="user-avatar-lg">
+                    {% else %}
+                    <img src="{% static 'images/avatar.png' %}" alt="Profile" class="user-avatar-lg">
+                    {% endif %}
+                    <div>
+                        <div class="user-name">{{ user.get_full_name|default:user.username }}</div>
+                        <div class="user-role">Member</div>
+                    </div>
+                </div>
+
+                <ul class="user-dropdown-links">
+                    <li><a href="{% url 'edit_profile' %}"><i class="fas fa-user"></i> My Profile</a></li>
+                    <li><a href="#"><i class="fas fa-flag"></i> My Reports</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                    <li class="divider"></li>
+                    <li>
+                        <a href="{% url 'logout' %}" class="logout-link">
+                            <i class="fas fa-sign-out-alt"></i> Sign Out
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Success Card -->
+        <div class="success-card">
+            <div class="status-badge">{{ complaint.status|default:"Submitted" }}</div>
+
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+
+            <h1 class="success-title">Your complaint has been submitted successfully</h1>
+            <p class="success-message">
+                Your report was received successfully. We take environmental concerns seriously and will get back to you
+                within 48 hours.
+            </p>
+
+            <div class="complaint-id-box">
+                <span class="complaint-id-label">Complaint ID</span>
+                <span class="complaint-id-value" id="complaintId">{{ complaint.complaint_id|slice:":8" }}</span>
+                <button class="copy-btn" onclick="copyId()" title="Copy to clipboard">
+                    <i class="fas fa-copy"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+
+            <!-- Main Column -->
+            <div class="main-column">
+                <!-- Details Card -->
+                <div class="details-card">
+                    <div class="details-header">
+                        <h2>Complaint Details</h2>
+                        <button class="print-btn" onclick="window.print()">
+                            <i class="fas fa-print"></i>
+                            Print Receipt
+                        </button>
+                    </div>
+
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Complaint Title</span>
+                            <span class="detail-value">
+                                <i class="fas fa-file-alt"></i>
+                                {{ complaint.title }}
+                            </span>
+                        </div>
+
+                        <div class="detail-item">
+                            <span class="detail-label">Category</span>
+                            <span class="detail-value">
+                                <span class="category-badge">
+                                    <i class="fas fa-tag"></i>
+                                    {{ complaint.get_category_display }}
+                                </span>
+                            </span>
+                        </div>
+
+                        <div class="detail-item">
+                            <span class="detail-label">Submission Date</span>
+                            <span class="detail-value">
+                                <i class="far fa-clock"></i>
+                                {{ complaint.created_at|date:"M d, Y - h:i A" }}
+                            </span>
+                        </div>
+
+                        <div class="detail-item">
+                            <span class="detail-label">Location</span>
+                            <span class="detail-value">
+                                <i class="fas fa-map-marker-alt"></i>
+                                {{ complaint.address }}
+                            </span>
+                        </div>
+
+                        <div class="detail-item">
+                            <span class="detail-label">Submitted By</span>
+                            <span class="detail-value">
+                                <i class="fas fa-user"></i>
+                                {{ complaint.reporter_name|default:user.get_full_name }}
+                            </span>
+                        </div>
+
+                        <div class="detail-item">
+                            <span class="detail-label">Current Status</span>
+                            <span class="detail-value">
+                                <span class="status-tag submitted">
+                                    <span class="status-dot"></span>
+                                    {{ complaint.get_status_display }}
+                                </span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Attachments -->
+                    <div class="attachments">
+                        <div class="attachments-header">
+                            <span class="attachments-title">
+                                <i class="fas fa-paperclip"></i>
+                                Uploaded Evidence
+                            </span>
+                            <span class="attachments-count">
+                                {{ complaint.images.count }} file{{ complaint.images.count|pluralize }}
+                            </span>
+                        </div>
+
+                        <div class="attachments-grid">
+                            {% for img in complaint.images.all %}
+                            <div class="attachment-item" onclick="openLightbox(this)">
+                                <img src="{{ img.image.url }}" alt="Evidence">
+                                <div class="attachment-overlay">
+                                    <i class="fas fa-expand"></i>
+                                </div>
+                            </div>
+                            {% empty %}
+                            <p>No evidence uploaded.</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Action Card -->
+                <div class="action-card">
+                    <a href="{% url 'my_complaints' %}" class="btn btn-primary">
+                        View My Complaints
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                    <a href="{% url 'report_issue' %}" class="btn btn-secondary">
+                        Submit Another Complaint
+                    </a>
+
+                    <a href="{% url 'track_complaint_detail' complaint.complaint_id %}" class="btn btn-primary">
+                        Track This Complaint
+                    </a>
+                </div>
+
+                <!-- Help Card -->
+                <div class="help-card">
+                    <div class="help-title">
+                        <i class="fas fa-question-circle"></i>
+                        Need help?
+                    </div>
+                    <p class="help-text">
+                        Have questions about the tracking process or need to update your report? Our support team is
+                        here to help.
+                    </p>
+                    <a href="{% url 'contact' %}" class="help-link">
+                        Contact Support
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                    <div class="contact-list">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-info">
+                                <span class="contact-label">Email Support</span>
+                                <span class="contact-value">support@ecotrack.example</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="contact-info">
+                                <span class="contact-label">Emergency Hotline</span>
+                                <span class="contact-value">1-800-ECO-HELP</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Process Section - 5 STEPS (Full Width) -->
+            <div class="process-section-container">
+                <div class="process-section">
+                    <div class="process-header">
+                        <h2>What happens next?</h2>
+                        <div class="process-line"></div>
+                    </div>
+
+                    <div class="process-grid">
+                        <!-- Step 1: Verification -->
+                        <div class="process-card completed">
+                            <div class="process-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="process-step">Step 1</div>
+                            <div class="process-title-sm">Verification</div>
+                            <div class="process-desc">
+                                Our specialists will review the details and evidence provided to verify the claim within
+                                24 hours.
+                            </div>
+                            <div class="process-progress">
+                                <div class="progress-dots">
+                                    <div class="progress-dot completed"></div>
+                                    <div class="progress-dot"></div>
+                                    <div class="progress-dot"></div>
+                                    <div class="progress-dot"></div>
+                                    <div class="progress-dot"></div>
+                                </div>
+                                <span class="progress-text">Completed</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Under Review -->
+                        <div class="process-card">
+                            <div class="process-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <div class="process-step">Step 2</div>
+                            <div class="process-title-sm">Under Review</div>
+                            <div class="process-desc">
+                                Your complaint is being assessed by our environmental experts for priority and validity.
+                            </div>
+                            <div class="process-progress">
+                                <div class="progress-dots">
+                                    <div class="progress-dot completed"></div>
+                                    <div class="progress-dot active"></div>
+                                    <div class="progress-dot"></div>
+                                    <div class="progress-dot"></div>
+                                    <div class="progress-dot"></div>
+                                </div>
+                                <span class="progress-text">In Progress</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Field Inspection -->
+                        <div class="process-card">
+                            <div class="process-icon">
+                                <i class="fas fa-hard-hat"></i>
+                            </div>
+                            <div class="process-step">Step 3</div>
+                            <div class="process-title-sm">Field Inspection</div>
+                            <div class="process-desc">
+                                If required, a field agent will be dispatched to the location to assess the
+                                environmental impact.
+                            </div>
+                            <div class="process-progress">
+                                <div class="progress-dots">
+                                    <div class="progress-dot completed"></div>
+                                    <div class="progress-dot completed"></div>
+                                    <div class="progress-dot"></div>
+                                    <div class="progress-dot"></div>
+                                    <div class="progress-dot"></div>
+                                </div>
+                                <span class="progress-text">Pending</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Resolution Report -->
+                        <div class="process-card">
+                            <div class="process-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="process-step">Step 4</div>
+                            <div class="process-title-sm">Resolution Report</div>
+                            <div class="process-desc">
+                                Once resolved, you'll receive a full report of the actions taken by ECO Track and
+                                partner agencies.
+                            </div>
+                            <div class="process-progress">
+                                <div class="progress-dots">
+                                    <div class="progress-dot completed"></div>
+                                    <div class="progress-dot completed"></div>
+                                    <div class="progress-dot completed"></div>
+                                    <div class="progress-dot"></div>
+                                    <div class="progress-dot"></div>
+                                </div>
+                                <span class="progress-text">Pending</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 5: Case Closed -->
+                        <div class="process-card">
+                            <div class="process-icon">
+                                <i class="fas fa-flag-checkered"></i>
+                            </div>
+                            <div class="process-step">Step 5</div>
+                            <div class="process-title-sm">Case Closed</div>
+                            <div class="process-desc">
+                                Final confirmation with citizen feedback. Your complaint is officially closed and
+                                archived for future reference.
+                            </div>
+                            <div class="process-progress">
+                                <div class="progress-dots">
+                                    <div class="progress-dot completed"></div>
+                                    <div class="progress-dot completed"></div>
+                                    <div class="progress-dot completed"></div>
+                                    <div class="progress-dot completed"></div>
+                                    <div class="progress-dot"></div>
+                                </div>
+                                <span class="progress-text">Pending</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="{% static 'images/leaflogo.png' %}" alt="ECO Track">
+                    <span>ECO Track</span>
+                </div>
+                <p class="footer-desc">
+                    Empowering citizens to protect our environment through transparent reporting and accountable action.
+                    Join the movement for a cleaner planet.
+                </p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Submit a Complaint</a></li>
+                    <li><a href="{% url 'map' %}">Live Pollution Map</a></li>
+                    <li><a href="#">Data Transparency</a></li>
+                    <li><a href="#">Educational Hub</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Annual Report 2025</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">API for Developers</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <div class="footer-contact">
+                    <div class="footer-contact-label">
+                        <i class="fas fa-envelope"></i>
+                        Email Support
+                    </div>
+                    <div class="footer-contact-value">support@ecotrack.example</div>
+                </div>
+                <div class="footer-contact">
+                    <div class="footer-contact-label">
+                        <i class="fas fa-phone-alt"></i>
+                        Emergency Hotline
+                    </div>
+                    <div class="footer-contact-value">1-800-ECO-HELP</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="footer-copyright">© 2026 ECO Track Environmental Agency. All rights reserved.</p>
+            <div class="footer-legal">
+                <a href="#">Cookies</a>
+                <a href="#">Sitemap</a>
+                <a href="#">Accessibility</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <img src="" alt="Full size" id="lightbox-img">
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // ── User pill dropdown ──────────────────────────────────────────
+        const userPill = document.getElementById('userPill');
+
+        if (userPill) {
+            userPill.addEventListener('click', function (e) {
+                e.stopPropagation();
+                userPill.classList.toggle('open');
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!userPill.contains(e.target)) {
+                    userPill.classList.remove('open');
+                }
+            });
+        }
+
+        // ── Copy complaint ID ───────────────────────────────────────────
+        function copyId() {
+            const idText = document.getElementById('complaintId').textContent;
+            navigator.clipboard.writeText(idText).then(function () {
+                const btn = document.querySelector('.copy-btn');
+                btn.innerHTML = '<i class="fas fa-check"></i>';
+                setTimeout(function () {
+                    btn.innerHTML = '<i class="fas fa-copy"></i>';
+                }, 2000);
+            });
+        }
+
+        // ── Image lightbox ──────────────────────────────────────────────
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = img.src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // ── Track complaint ─────────────────────────────────────────────
+        function trackComplaint() {
+            const id = document.getElementById('complaintId').textContent;
+            window.location.href = '#?id=' + encodeURIComponent(id);
+        }
+
+        // ── Global keyboard shortcuts ───────────────────────────────────
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+
+</body>
+
+</html>

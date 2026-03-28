@@ -1,0 +1,1241 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report an Issue – ECO Track</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --g900: #0d2b14;
+            --g800: #1F5F2A;
+            --g700: #2D8A3E;
+            --g600: #3a9e4e;
+            --g400: #4CAF50;
+            --g200: #c8eacc;
+            --g100: #e8f5e9;
+            --g50: #f4fbf5;
+
+            --amber: #f59e0b;
+            --blue: #3b82f6;
+            --red: #ef4444;
+            --orange: #f97316;
+
+            --text-dark: #111c14;
+            --text-body: #2e4038;
+            --text-muted: #5a7265;
+            --white: #ffffff;
+
+            --shadow-xs: 0 1px 4px rgba(0, 0, 0, .06);
+            --shadow-sm: 0 2px 12px rgba(0, 0, 0, .08);
+            --shadow-md: 0 8px 28px rgba(0, 0, 0, .12);
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, .16);
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --transition: .25s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--white);
+            color: var(--text-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 4rem 5%;
+            background: var(--g50);
+            border-bottom: 1px solid var(--g200);
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            color: var(--g700);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            max-width: 480px;
+        }
+
+        .hero-image {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            aspect-ratio: 4/3;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* MAIN FORM SECTION */
+        .main-content {
+            padding: 3rem 5% 5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Messages */
+        .messages {
+            margin-bottom: 2rem;
+        }
+
+        .message {
+            padding: 1rem 1.25rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+            font-size: .95rem;
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+        }
+
+        .message.success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+
+        .message.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        .message.info {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #93c5fd;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: var(--white);
+            border: 1px solid #e5e7eb;
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-card h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.75rem;
+            color: var(--text-dark);
+            margin-bottom: .5rem;
+        }
+
+        .form-card>p {
+            color: var(--text-muted);
+            font-size: .95rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: .5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: .9rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group label .optional {
+            font-weight: 400;
+            color: var(--text-muted);
+            font-size: .85rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: .85rem 1rem;
+            border: 1.5px solid #e5e7eb;
+            border-radius: var(--radius-sm);
+            font-family: 'DM Sans', sans-serif;
+            font-size: .95rem;
+            color: var(--text-dark);
+            background: var(--white);
+            transition: all var(--transition);
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--g700);
+            box-shadow: 0 0 0 3px rgba(45, 138, 62, 0.1);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #9ca3af;
+        }
+
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .input-icon-wrap {
+            position: relative;
+        }
+
+        .input-icon-wrap i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 1rem;
+        }
+
+        .input-icon-wrap input {
+            padding-left: 2.75rem;
+        }
+
+        /* Error messages */
+        .errorlist {
+            list-style: none;
+            color: var(--red);
+            font-size: .85rem;
+            margin-top: .25rem;
+        }
+
+        .field-error input,
+        .field-error textarea,
+        .field-error select {
+            border-color: var(--red);
+        }
+
+        /* Radio Group */
+        .radio-group {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            cursor: pointer;
+            font-size: .95rem;
+            color: var(--text-body);
+            font-weight: 500;
+        }
+
+        .radio-label input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--g700);
+            cursor: pointer;
+        }
+
+        /* Section Divider */
+        .section-divider {
+            margin: 2.5rem 0;
+            padding-top: 2.5rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .section-divider h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.25rem;
+            color: var(--text-dark);
+            margin-bottom: .5rem;
+        }
+
+        .section-divider>p {
+            color: var(--text-muted);
+            font-size: .9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Two Column Cards */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: var(--white);
+            border: 1px solid #e5e7eb;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .info-card h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.35rem;
+            color: var(--text-dark);
+            margin-bottom: .5rem;
+        }
+
+        .info-card>p {
+            color: var(--text-muted);
+            font-size: .9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Map Preview — interactive Leaflet map */
+        .map-preview {
+            width: 100%;
+            height: 240px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            margin-bottom: 1rem;
+            background: #e8ede9;
+            position: relative;
+            border: 1.5px solid var(--g200);
+        }
+
+        #incident-map {
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* Use My Location button (below address field) */
+        .btn-use-location {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .55rem;
+            width: 100%;
+            margin-top: .75rem;
+            padding: .65rem 1rem;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--g200);
+            background: var(--g50);
+            color: var(--g700);
+            font-family: 'DM Sans', sans-serif;
+            font-size: .88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .btn-use-location:hover {
+            background: var(--g100);
+            border-color: var(--g700);
+            box-shadow: 0 2px 10px rgba(45,138,62,.15);
+        }
+
+        .btn-use-location:active {
+            transform: scale(.98);
+        }
+
+        .btn-use-location i {
+            font-size: .95rem;
+        }
+
+        /* Map instruction banner */
+        .map-hint {
+            position: absolute;
+            top: 8px; left: 50%; transform: translateX(-50%);
+            z-index: 800;
+            background: rgba(255,255,255,.95);
+            border: 1px solid var(--g200);
+            border-radius: 100px;
+            padding: .35rem .9rem;
+            font-size: .75rem; font-weight: 600;
+            color: var(--g700);
+            white-space: nowrap;
+            pointer-events: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,.1);
+            display: flex; align-items: center; gap: .4rem;
+        }
+
+        /* Locate me button (inside map) */
+        .map-locate-btn {
+            position: absolute;
+            bottom: 10px; right: 10px; z-index: 800;
+            width: 34px; height: 34px;
+            background: var(--white);
+            border: 2px solid rgba(0,0,0,.15);
+            border-radius: var(--radius-sm);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,.15);
+            transition: background var(--transition);
+            color: var(--g700); font-size: .9rem;
+        }
+
+        .map-locate-btn:hover { background: var(--g50); }
+
+        /* Address row with geocode status */
+        .address-status {
+            display: flex; align-items: center; gap: .4rem;
+            font-size: .75rem; margin-top: .35rem; min-height: 18px;
+        }
+
+        .address-status.loading { color: var(--text-muted); }
+        .address-status.success { color: var(--g700); }
+        .address-status.error   { color: var(--red); }
+
+        .map-overlay {
+            display: none; /* no longer needed */
+        }
+
+        /* File Upload */
+        .file-upload {
+            border: 2px dashed #d1d5db;
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            text-align: center;
+            transition: all var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .file-upload:hover {
+            border-color: var(--g700);
+            background: var(--g50);
+        }
+
+        .file-upload input[type="file"] {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-upload-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--g100);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: var(--g700);
+            font-size: 1.25rem;
+        }
+
+        .file-upload-text {
+            font-size: .95rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: .25rem;
+        }
+
+        .file-upload-hint {
+            font-size: .85rem;
+            color: var(--text-muted);
+        }
+
+        .file-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .75rem;
+            margin-top: 1rem;
+        }
+
+        .file-preview-item {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            position: relative;
+            border: 2px solid var(--g200);
+        }
+
+        .file-preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Disabled Button */
+        .btn-disabled {
+            background: #f3f4f6;
+            color: #9ca3af;
+            cursor: not-allowed;
+            border: 1.5px solid #e5e7eb;
+        }
+
+        /* Form Actions */
+        .form-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .btn-submit {
+            background: var(--g700);
+            color: white;
+            padding: .875rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .btn-submit:hover {
+            background: var(--g800);
+        }
+
+        .btn-clear {
+            background: white;
+            color: var(--text-muted);
+            border: 1.5px solid #e5e7eb;
+            padding: .875rem 1.5rem;
+        }
+
+        .btn-clear:hover {
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--white);
+            border-top: 1px solid #e5e7eb;
+            padding: 2rem 5%;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: .9rem;
+            transition: color var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--g700);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1.25rem;
+        }
+
+        .footer-social a {
+            color: var(--text-muted);
+            font-size: 1.25rem;
+            transition: color var(--transition);
+        }
+
+        .footer-social a:hover {
+            color: var(--g700);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .hero-container {
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content p {
+                margin: 0 auto;
+            }
+
+            .hero-image {
+                order: -1;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .form-card {
+                padding: 1.5rem;
+            }
+
+            .radio-group {
+                gap: 1rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 2rem 5%;
+            }
+
+            .main-content {
+                padding: 2rem 5%;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn-submit,
+            .btn-clear {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    {% include "includes/navbar.html" %}
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Report Environmental Concerns</h1>
+                <p>Your voice helps protect our planet. Easily submit complaints about environmental issues and
+                    contribute to a healthier community.</p>
+            </div>
+            <div class="hero-image">
+                <img src="{% static 'images/complaint-hero.jpg' %}" alt="Environmental protection"
+                    onerror="this.src='https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&h=600&fit=crop'">
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- Django Messages -->
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message {{ message.tags }}">
+                <i
+                    class="fas fa-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' %}exclamation-circle{% else %}info-circle{% endif %}"></i>
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Complaint Form -->
+        <form method="POST" action="{% url 'report_issue' %}" enctype="multipart/form-data" id="complaintForm">
+            {% csrf_token %}
+
+            <!-- Complaint Details Card -->
+            <div class="form-card">
+                <h2>Complaint Details</h2>
+                <p>Provide detailed information about the environmental incident.</p>
+
+                <div class="form-grid">
+                    <!-- Title -->
+                    <div class="form-group full-width {% if form.title.errors %}field-error{% endif %}">
+                        <label for="id_title">Complaint Title <span style="color: var(--red);">*</span></label>
+                        <input type="text" id="id_title" name="title" placeholder="e.g., Excessive Noise from Factory"
+                            value="{{ form.title.value|default:'' }}" required maxlength="150">
+                        {% if form.title.errors %}
+                        <ul class="errorlist">
+                            {% for error in form.title.errors %}
+                            <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group full-width {% if form.description.errors %}field-error{% endif %}">
+                        <label for="id_description">Detailed Description <span
+                                style="color: var(--red);">*</span></label>
+                        <textarea id="id_description" name="description"
+                            placeholder="Describe the incident, its impact, and any relevant observations." required
+                            minlength="50">{{ form.description.value|default:'' }}</textarea>
+                        {% if form.description.errors %}
+                        <ul class="errorlist">
+                            {% for error in form.description.errors %}
+                            <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                    </div>
+
+                    <!-- Category -->
+                    <div class="form-group {% if form.category.errors %}field-error{% endif %}">
+                        <label for="id_category">Category <span style="color: var(--red);">*</span></label>
+                        <select id="id_category" name="category" required>
+
+                            <option value="">Select a category</option>
+
+                            <option value="air_pollution"
+                                {% if form.category.value == 'air_pollution' %}selected{% endif %}>
+                                Air Pollution
+                            </option>
+
+                            <option value="water_pollution"
+                                {% if form.category.value == 'water_pollution' %}selected{% endif %}>
+                                Water Pollution
+                            </option>
+
+                            <option value="noise_pollution"
+                                {% if form.category.value == 'noise_pollution' %}selected{% endif %}>
+                                Noise Pollution
+                            </option>
+
+                            <option value="waste_dumping"
+                                {% if form.category.value == 'waste_dumping' %}selected{% endif %}>
+                                Illegal Waste Dumping
+                            </option>
+
+                            <option value="illegal_burning"
+                                {% if form.category.value == 'illegal_burning' %}selected{% endif %}>
+                                Illegal Burning
+                            </option>
+
+                            <option value="other"
+                                {% if form.category.value == 'other' %}selected{% endif %}>
+                                Other
+                            </option>
+
+                        </select>
+                        {% if form.category.errors %}
+                        <ul class="errorlist">
+                            {% for error in form.category.errors %}
+                            <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                    </div>
+
+                    <!-- Urgency Level -->
+                    <div class="form-group {% if form.urgency.errors %}field-error{% endif %}">
+                        <label>Urgency Level <span style="color: var(--red);">*</span></label>
+
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="urgency" value="low"
+                                    {% if form.urgency.value == 'low' %}checked{% endif %}>
+                                Low
+                            </label>
+
+                            <label class="radio-label">
+                                <input type="radio" name="urgency" value="medium"
+                                    {% if form.urgency.value == 'medium' or not form.urgency.value %}checked{% endif %}>
+                                Medium
+                            </label>
+
+                            <label class="radio-label">
+                                <input type="radio" name="urgency" value="high"
+                                    {% if form.urgency.value == 'high' %}checked{% endif %}>
+                                High
+                            </label>
+
+                            <label class="radio-label">
+                                <input type="radio" name="urgency" value="critical"
+                                    {% if form.urgency.value == 'critical' %}checked{% endif %}>
+                                Critical
+                            </label>
+                        </div>
+
+                        {% if form.urgency.errors %}
+                        <ul class="errorlist">
+                            {% for error in form.urgency.errors %}
+                            <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                    </div>
+
+                    <!-- Optional Contact Information -->
+                    <div class="section-divider">
+                        <h3>Your Contact Information <span class="optional">(Optional)</span></h3>
+                        <p>We may contact you for more details regarding your complaint.</p>
+
+                        <div class="form-grid">
+                            <!-- Name -->
+                            <div class="form-group {% if form.name.errors %}field-error{% endif %}">
+                                <label for="id_reporter_name">Your Name</label>
+                                <div class="input-icon-wrap">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" id="id_reporter_name" name="name" placeholder="John Doe"
+                                        value="{{ form.name.value|default:'' }}" maxlength="100">
+                                </div>
+                                {% if form.name.errors %}
+                                <ul class="errorlist">
+                                    {% for error in form.name.errors %}
+                                    <li>{{ error }}</li>
+                                    {% endfor %}
+                                </ul>
+                                {% endif %}
+                            </div>
+
+                            <!-- Email -->
+                            <div class="form-group {% if form.email.errors %}field-error{% endif %}">
+                                <label for="id_reporter_email">Email</label>
+                                <div class="input-icon-wrap">
+                                    <i class="fas fa-envelope"></i>
+                                    <input type="email" id="id_reporter_email" name="email"
+                                        placeholder="john.doe@example.com" value="{{ form.email.value|default:'' }}"
+                                        maxlength="254">
+                                </div>
+                                {% if form.email.errors %}
+                                <ul class="errorlist">
+                                    {% for error in form.email.errors %}
+                                    <li>{{ error }}</li>
+                                    {% endfor %}
+                                </ul>
+                                {% endif %}
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="form-group {% if form.phone.errors %}field-error{% endif %}">
+                                <label for="id_reporter_phone">Phone Number</label>
+                                <div class="input-icon-wrap">
+                                    <i class="fas fa-phone"></i>
+                                    <input type="tel" id="id_reporter_phone" name="phone" placeholder="+1 234 567 8900"
+                                        value="{{ form.phone.value|default:'' }}" maxlength="20">
+                                </div>
+                                {% if form.phone.errors %}
+                                <ul class="errorlist">
+                                    {% for error in form.phone.errors %}
+                                    <li>{{ error }}</li>
+                                    {% endfor %}
+                                </ul>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Location and Photos -->
+            </div><!-- /.form-card -->
+
+            <div class="two-column">
+                    <!-- Location Card -->
+                    <div class="info-card">
+                        <h3>Location of Incident</h3>
+                        <p>Click on the map to pin the exact location — the address will fill in automatically.</p>
+
+                        <!-- Interactive Leaflet map -->
+                        <div class="map-preview">
+                            <div id="incident-map"></div>
+                            <div class="map-hint">
+                                <i class="fas fa-mouse-pointer"></i>
+                                Click map to pin location
+                            </div>
+                            <button type="button" class="map-locate-btn" id="locateMeBtn"
+                                    title="Use my current location" aria-label="Use my location">
+                                <i class="fas fa-crosshairs"></i>
+                            </button>
+                        </div>
+
+                        <!-- Hidden lat/lng fields submitted with the form -->
+                        <input type="hidden" id="id_latitude"  name="latitude">
+                        <input type="hidden" id="id_longitude" name="longitude">
+
+                        <div class="form-group {% if form.address.errors %}field-error{% endif %}">
+                            <label for="id_address">Address <span style="color: var(--red);">*</span></label>
+                            <div class="input-icon-wrap">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <input type="text" id="id_address" name="address"
+                                    placeholder="Click the map or use my location…"
+                                    value="{{ form.address.value|default:'' }}" required maxlength="255">
+                            </div>
+                            <!-- geocoding status line -->
+                            <div class="address-status" id="addressStatus"></div>
+                            {% if form.address.errors %}
+                            <ul class="errorlist">
+                                {% for error in form.address.errors %}
+                                <li>{{ error }}</li>
+                                {% endfor %}
+                            </ul>
+                            {% endif %}
+                        </div>
+
+                        <!-- Use My Location button -->
+                        <button type="button" class="btn-use-location" id="useLocationBtn">
+                            <i class="fas fa-location-arrow"></i>
+                            Use My Location Now
+                        </button>
+
+                    </div>
+
+                    <!-- Photos Card -->
+                    <div class="info-card">
+                        <h3>Supporting Photos</h3>
+                        <p>Upload photos to provide visual evidence of the incident.</p>
+
+                        <div class="file-upload" id="fileUpload">
+                            <input type="file" id="id_images" name="images" accept="image/*" multiple onchange="previewImages(this)">
+                            <div class="file-upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <div class="file-upload-text">Upload Photos</div>
+                            <div class="file-upload-hint">Click or drag images here (PNG, JPG up to 5MB each)</div>
+                        </div>
+
+                        <div class="file-preview" id="filePreview"></div>
+
+                        {% if form.image.errors %}
+                        <ul class="errorlist">
+                            {% for error in form.image.errors %}
+                            <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+
+                        <p style="text-align: center; color: var(--text-muted); font-size: .9rem; margin-top: 1rem;"
+                            id="noPhotosText">
+                            {% if not form.image.value %}No photos uploaded yet.{% endif %}
+                        </p>
+                    </div>
+            </div><!-- /.two-column -->
+
+            <!-- Submit Actions -->
+            <div class="form-actions">
+                <button type="submit" class="btn btn-submit">
+                    <i class="fas fa-paper-plane" style="margin-right: .5rem;"></i>
+                    Submit Complaint
+                </button>
+                <button type="button" class="btn btn-clear" onclick="clearForm()">
+                    <i class="fas fa-trash-alt" style="margin-right: .5rem;"></i>
+                    Clear Form
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <ul class="footer-links">
+                <li><a href="{% url 'about' %}">About ECO Track</a></li>
+                <li><a href="#">Legal</a></li>
+                <li><a href="#">Support</a></li>
+            </ul>
+            <div class="footer-social">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+    
+
+        // Image preview functionality
+        function previewImages(input) {
+            const preview = document.getElementById('filePreview');
+            const noPhotosText = document.getElementById('noPhotosText');
+
+            preview.innerHTML = '';
+
+            if (input.files && input.files.length > 0) {
+                noPhotosText.style.display = 'none';
+
+                Array.from(input.files).forEach(file => {
+                    if (file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+
+                        reader.onload = function (e) {
+                            const div = document.createElement('div');
+                            div.className = 'file-preview-item';
+                            div.innerHTML = `<img src="${e.target.result}" alt="Preview">`;
+                            preview.appendChild(div);
+                        };
+
+                        reader.readAsDataURL(file);
+                    }
+                });
+            } else {
+                noPhotosText.style.display = 'block';
+            }
+        }
+
+        // Clear form
+        function clearForm() {
+            document.getElementById('filePreview').innerHTML = '';
+            document.getElementById('noPhotosText').style.display = 'block';
+            document.getElementById('complaintForm').reset();
+        }
+
+        // Drag and drop for file upload
+        const fileUpload = document.getElementById('fileUpload');
+
+        if (fileUpload) {
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                fileUpload.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                fileUpload.addEventListener(eventName, () => {
+                    fileUpload.style.borderColor = 'var(--g700)';
+                    fileUpload.style.background = 'var(--g50)';
+                }, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                fileUpload.addEventListener(eventName, () => {
+                    fileUpload.style.borderColor = '#d1d5db';
+                    fileUpload.style.background = 'transparent';
+                }, false);
+            });
+
+            fileUpload.addEventListener('drop', (e) => {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                document.getElementById('id_images').files = files;
+                previewImages(document.getElementById('id_images'));
+            }, false);
+        }
+    </script>
+
+    <!-- Leaflet JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+    <!-- ── INTERACTIVE LOCATION MAP ─────────────────────────────────── -->
+    <script>
+    (function () {
+        /* ── Map init ── */
+        const map = L.map('incident-map', {
+            center: [20, 0],
+            zoom: 2,
+            zoomControl: true,
+            attributionControl: false,
+        });
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+        }).addTo(map);
+
+        /* ── Custom green pin icon ── */
+        const pinIcon = L.divIcon({
+            className: '',
+            html: `<div style="
+                width:28px;height:28px;
+                background:var(--g700);
+                border:3px solid white;
+                border-radius:50% 50% 50% 0;
+                transform:rotate(-45deg);
+                box-shadow:0 3px 10px rgba(0,0,0,.3);
+            "></div>`,
+            iconSize: [28, 28],
+            iconAnchor: [14, 28],
+        });
+
+        let marker = null;
+
+        /* ── Reverse geocode with Nominatim (free, no key) ── */
+        function reverseGeocode(lat, lng) {
+            const status  = document.getElementById('addressStatus');
+            const addrBox = document.getElementById('id_address');
+
+            status.className = 'address-status loading';
+            status.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Looking up address…';
+
+            fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`, {
+                headers: { 'Accept-Language': 'ar' }
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data && data.display_name) {
+                    addrBox.value = data.display_name;
+                    status.className = 'address-status success';
+                    status.innerHTML = '<i class="fas fa-check-circle"></i> Address filled automatically';
+                } else {
+                    status.className = 'address-status error';
+                    status.innerHTML = '<i class="fas fa-exclamation-circle"></i> Could not find address — please type it manually';
+                }
+            })
+            .catch(() => {
+                status.className = 'address-status error';
+                status.innerHTML = '<i class="fas fa-exclamation-circle"></i> Network error — please type address manually';
+            });
+        }
+
+        /* ── Place / move marker ── */
+        function placeMarker(lat, lng) {
+            document.getElementById('id_latitude').value  = lat.toFixed(6);
+            document.getElementById('id_longitude').value = lng.toFixed(6);
+
+            if (marker) {
+                marker.setLatLng([lat, lng]);
+            } else {
+                marker = L.marker([lat, lng], { icon: pinIcon, draggable: true }).addTo(map);
+
+                /* Allow dragging to refine position */
+                marker.on('dragend', function (e) {
+                    const pos = e.target.getLatLng();
+                    document.getElementById('id_latitude').value  = pos.lat.toFixed(6);
+                    document.getElementById('id_longitude').value = pos.lng.toFixed(6);
+                    reverseGeocode(pos.lat, pos.lng);
+                });
+            }
+
+            reverseGeocode(lat, lng);
+        }
+
+        /* ── Click on map to pin ── */
+        map.on('click', function (e) {
+            placeMarker(e.latlng.lat, e.latlng.lng);
+            map.setView(e.latlng, Math.max(map.getZoom(), 15));
+        });
+
+        /* ── Shared "get my location" logic ── */
+        function getMyLocation(btn) {
+            if (!navigator.geolocation) {
+                alert('Geolocation is not supported by your browser.');
+                return;
+            }
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Locating…';
+            btn.disabled = true;
+
+            navigator.geolocation.getCurrentPosition(
+                function (pos) {
+                    const { latitude: lat, longitude: lng } = pos.coords;
+                    map.setView([lat, lng], 16);
+                    placeMarker(lat, lng);
+                    btn.innerHTML = originalHTML;
+                    btn.disabled = false;
+                },
+                function () {
+                    alert('Unable to retrieve your location. Please allow location access and try again.');
+                    btn.innerHTML = originalHTML;
+                    btn.disabled = false;
+                }
+            );
+        }
+
+        /* ── Crosshair button inside the map ── */
+        document.getElementById('locateMeBtn').addEventListener('click', function () {
+            getMyLocation(this);
+        });
+
+        /* ── "Use My Location Now" button below address field ── */
+        document.getElementById('useLocationBtn').addEventListener('click', function () {
+            getMyLocation(this);
+        });
+
+        /* ── If address already has a value (form re-render after error),
+               try to geocode it forward so the map shows the pin ── */
+        const existingAddr = document.getElementById('id_address').value.trim();
+        const existingLat  = document.getElementById('id_latitude').value;
+        const existingLng  = document.getElementById('id_longitude').value;
+
+        if (existingLat && existingLng) {
+            const lat = parseFloat(existingLat);
+            const lng = parseFloat(existingLng);
+            map.setView([lat, lng], 15);
+            marker = L.marker([lat, lng], { icon: pinIcon, draggable: true }).addTo(map);
+        } else if (existingAddr) {
+            fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(existingAddr)}&limit=1`)
+            .then(r => r.json())
+            .then(data => {
+                if (data && data[0]) {
+                    const lat = parseFloat(data[0].lat);
+                    const lng = parseFloat(data[0].lon);
+                    map.setView([lat, lng], 15);
+                    marker = L.marker([lat, lng], { icon: pinIcon, draggable: true }).addTo(map);
+                    document.getElementById('id_latitude').value  = lat.toFixed(6);
+                    document.getElementById('id_longitude').value = lng.toFixed(6);
+                }
+            });
+        }
+    })();
+    </script>
+
+</body>
+
+</html>

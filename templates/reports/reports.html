@@ -1,0 +1,22 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waste Management Reports</title>
+
+  <script>
+    window.reportData = {
+      totalReports: {{ total_reports|default:"0" }},
+      totalWaste: {{ total_waste|default:"0" }}
+    };
+  </script>
+
+  <link rel="stylesheet" crossorigin href="{% static 'dist/assets/index.css' %}">
+  <script type="module" crossorigin src="{% static 'dist/assets/index.js' %}"></script>
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>

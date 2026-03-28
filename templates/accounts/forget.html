@@ -1,0 +1,283 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECO Track — Forgot Password</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-dark: #1c4d2e;
+    --green-mid: #2e7d4f;
+    --green-accent: #3aaa5c;
+    --text-dark: #111a14;
+    --text-mid: #3d4f42;
+    --text-muted: #6b7f70;
+    --white: #ffffff;
+    --bg: #f3f4f6;
+    --input-border: #d1d5db;
+    --input-focus: #3aaa5c;
+  }
+
+  html, body {
+    height: 100%;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 48px;
+    background: var(--bg);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 20px; font-weight: 700; color: var(--green-accent);
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 36px; height: 36px;
+    background: var(--green-accent);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .nav-logo-icon img {
+    width: 22px; height: 22px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+  }
+
+  /* ── MAIN ── */
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 24px 60px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 44px 40px 36px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+  }
+
+  .card h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--text-dark);
+    text-align: center;
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+  }
+
+  .card .subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+
+  /* ── INPUT ── */
+  .input-wrapper {
+    position: relative;
+    margin-bottom: 14px;
+  }
+  .input-wrapper .input-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+  }
+  .input-wrapper .input-icon svg {
+    width: 16px; height: 16px;
+    stroke: #9ca3af; fill: none; stroke-width: 1.8;
+  }
+  .input-wrapper input {
+    width: 100%;
+    padding: 11px 14px 11px 38px;
+    border: 1.5px solid var(--input-border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-dark);
+    background: var(--white);
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .input-wrapper input::placeholder { color: #9ca3af; }
+  .input-wrapper input:focus {
+    border-color: var(--input-focus);
+    box-shadow: 0 0 0 3px rgba(58,170,92,0.12);
+  }
+
+  /* ── BUTTON ── */
+  .btn-send {
+    width: 100%;
+    background: var(--green-accent);
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: background .2s, transform .15s;
+    margin-bottom: 20px;
+  }
+  .btn-send:hover { background: var(--green-mid); transform: translateY(-1px); }
+
+  /* ── RETURN LINK ── */
+  .return-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 14px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .return-link:hover { color: var(--text-dark); }
+  .return-link svg {
+    width: 15px; height: 15px;
+    stroke: currentColor; fill: none; stroke-width: 2;
+  }
+
+  /* ── BOTTOM SECTION ── */
+  .bottom {
+    text-align: center;
+    padding: 32px 24px 24px;
+  }
+
+  .secure-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .secure-badge svg {
+    width: 15px; height: 15px;
+    stroke: var(--text-muted); fill: none; stroke-width: 1.8;
+  }
+  .secure-badge span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .secure-text {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 320px;
+    margin: 0 auto 16px;
+  }
+
+  .copyright {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .footer-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+  }
+  .footer-links a {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .footer-links a:hover { color: var(--text-dark); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="{% url 'home' %}">
+    <div class="nav-logo-icon">
+      <img src="{% static 'images/leaflogo.png' %}" alt="ECO Track Logo">
+    </div>
+    ECO Track
+  </a>
+</nav>
+
+<!-- MAIN -->
+<main>
+  <div class="card">
+    <h1>Forgot your password?</h1>
+    <p class="subtitle">Enter your email to receive a verification code.</p>
+
+    <form method="POST" action="{% url 'forget' %}">
+      {% csrf_token %}
+
+      <div class="input-wrapper">
+        <span class="input-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </span>
+        <input type="email" name="email" placeholder="name@company.com" required>
+      </div>
+
+      <button type="submit" class="btn-send">Send Code</button>
+    </form>
+
+    <a href="{% url 'login' %}" class="return-link">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      Return to login
+    </a>
+  </div>
+</main>
+
+<!-- BOTTOM -->
+<div class="bottom">
+  <div class="secure-badge">
+    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <span>Secure Encryption</span>
+  </div>
+  <p class="secure-text">Protecting your account is our top priority. ECO Track uses industry-standard verification to ensure your data stays private and secure.</p>
+  <p class="copyright">&copy; 2026 ECO Track. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+    <a href="#">Support</a>
+  </div>
+</div>
+
+</body>
+</html>

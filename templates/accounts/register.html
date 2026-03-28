@@ -1,0 +1,240 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECO Track — Registration</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          eco: {
+            dark: '#1c4d2e',
+            mid: '#2e7d4f',
+            accent: '#3aaa5c',
+            light: '#f0fdf4'
+          },
+          text: {
+            dark: '#111a14',
+            mid: '#3d4f42',
+            muted: '#6b7f70'
+          }
+        },
+        fontFamily: {
+          fraunces: ['Fraunces', 'serif'],
+          dm: ['DM Sans', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body {
+    font-family: 'DM Sans', sans-serif;
+  }
+  .font-fraunces {
+    font-family: 'Fraunces', serif;
+  }
+  .input-focus:focus {
+    outline: none;
+    border-color: #3aaa5c;
+    box-shadow: 0 0 0 4px rgba(58, 170, 92, 0.1);
+  }
+  .hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+  }
+  .slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  @keyframes slideUp {
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+  .delay-100 { animation-delay: 0.1s; }
+  .delay-200 { animation-delay: 0.2s; }
+  .delay-300 { animation-delay: 0.3s; }
+</style>
+</head>
+<body class="bg-white text-text-dark min-h-screen flex flex-col overflow-x-hidden">
+
+<!-- NAV -->
+<nav class="flex items-center justify-between px-6 md:px-12 h-16 bg-white border-b border-gray-100 sticky top-0 z-50 backdrop-blur-sm bg-white/95">
+  <a href="{% url 'home' %}" class="flex items-center gap-2 text-xl font-bold text-eco-accent no-underline hover:opacity-80 transition-opacity">
+    <img src="{% static 'images/leaflogo.png' %}" alt="ECO Track Logo" class="w-8 h-8 object-contain">
+    ECO Track
+  </a>
+  
+  <ul class="hidden md:flex gap-8 list-none">
+    <li><a href="{% url 'home' %}" class="text-sm font-medium text-text-mid hover:text-eco-accent transition-colors no-underline">Home</a></li>
+    <li><a href="#" class="text-sm font-medium text-text-mid hover:text-eco-accent transition-colors no-underline">Features</a></li>
+    <li><a href="#" class="text-sm font-medium text-text-mid hover:text-eco-accent transition-colors no-underline">About Us</a></li>
+  </ul>
+  
+  <a href="{% url 'login' %}" class="hidden md:block bg-transparent text-text-dark border border-gray-300 px-5 py-2 rounded-lg text-sm font-semibold hover:border-eco-accent hover:text-eco-accent transition-all">
+    Login
+  </a>
+  
+  <button class="md:hidden p-2 text-text-mid" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+    </svg>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-100">
+  <div class="px-6 py-4 space-y-3">
+    <a href="{% url 'home' %}" class="block text-text-mid hover:text-eco-accent font-medium">Home</a>
+    <a href="#" class="block text-text-mid hover:text-eco-accent font-medium">Features</a>
+    <a href="#" class="block text-text-mid hover:text-eco-accent font-medium">About Us</a>
+    <a href="{% url 'login' %}" class="block text-eco-accent font-semibold">Login</a>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="flex-1 grid md:grid-cols-2 items-center gap-8 md:gap-16 px-6 md:px-12 lg:px-20 py-8 md:py-16 max-w-7xl mx-auto w-full">
+
+  <!-- LEFT -->
+  <div class="slide-up">
+    <h1 class="font-fraunces text-3xl md:text-4xl lg:text-5xl font-black text-text-dark leading-tight mb-5 tracking-tight">
+      Embark on a greener journey with ECO Track
+    </h1>
+    <p class="text-base text-text-muted leading-relaxed mb-8 max-w-md">
+      Monitor and reduce your environmental footprint with our intuitive tools and comprehensive insights. Join a community dedicated to sustainable living.
+    </p>
+    <div class="w-full max-w-md h-56 md:h-64 rounded-2xl overflow-hidden bg-gradient-to-br from-gray-400 to-gray-600 shadow-lg">
+      <img src="{% static 'images/free.png' %}" alt="Person watering plants illustration" class="w-full h-full object-cover">
+    </div>
+  </div>
+
+  <!-- RIGHT (FORM) -->
+  <div class="slide-up delay-100">
+    <div class="bg-white border border-gray-200 rounded-2xl p-6 md:p-10 shadow-lg hover-lift max-w-md mx-auto md:ml-auto">
+      <h2 class="font-fraunces text-2xl font-black text-text-dark text-center mb-2 tracking-tight">
+        Join ECO Track
+      </h2>
+      <p class="text-sm text-text-muted text-center mb-8 leading-relaxed">
+        Create an account to start your journey towards a greener future.
+      </p>
+
+      <form method="POST" action="{% url 'register' %}" class="space-y-5">
+        {% csrf_token %}
+
+        <div class="slide-up delay-200">
+          <label for="fullname" class="block text-sm font-semibold text-text-dark mb-2">Full Name</label>
+          <input 
+            type="text" 
+            id="fullname" 
+            name="fullname" 
+            placeholder="John Doe" 
+            required
+            class="input-focus w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-text-dark bg-white placeholder-gray-400 transition-all"
+          >
+        </div>
+
+        <div class="slide-up delay-200">
+          <label for="email" class="block text-sm font-semibold text-text-dark mb-2">Email</label>
+          <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            placeholder="john.doe@example.com" 
+            required
+            class="input-focus w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-text-dark bg-white placeholder-gray-400 transition-all"
+          >
+        </div>
+
+        <div class="slide-up delay-300">
+          <label for="password" class="block text-sm font-semibold text-text-dark mb-2">Password</label>
+          <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            placeholder="••••••••" 
+            required
+            class="input-focus w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-text-dark bg-white placeholder-gray-400 transition-all"
+          >
+        </div>
+
+        <div class="slide-up delay-300">
+          <label for="confirm_password" class="block text-sm font-semibold text-text-dark mb-2">Confirm Password</label>
+          <input 
+            type="password" 
+            id="confirm_password" 
+            name="confirm_password" 
+            placeholder="••••••••" 
+            required
+            class="input-focus w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-text-dark bg-white placeholder-gray-400 transition-all"
+          >
+        </div>
+
+        <button 
+          type="submit" 
+          class="w-full bg-eco-accent text-white border-0 py-3.5 rounded-lg text-base font-bold tracking-wide hover:bg-eco-mid active:scale-[0.98] transition-all duration-200 shadow-md hover:shadow-lg"
+        >
+          Register
+        </button>
+      </form>
+
+      <p class="text-center mt-6 text-sm text-text-muted">
+        Already have an account? 
+        <a href="{% url 'login' %}" class="text-eco-accent font-semibold hover:text-eco-mid transition-colors no-underline">Login</a>
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="border-t border-gray-100 px-6 md:px-12 py-5 flex flex-col md:flex-row items-center justify-between gap-4">
+  <span class="text-sm text-text-muted">&copy; 2026 ECO Track. All rights reserved.</span>
+  
+  <div class="flex items-center gap-6">
+    <div class="flex gap-5">
+      <a href="#" class="text-sm text-text-muted hover:text-text-dark transition-colors no-underline">Company</a>
+      <a href="#" class="text-sm text-text-muted hover:text-text-dark transition-colors no-underline">Legal</a>
+    </div>
+    
+    <div class="flex gap-3">
+      <!-- Twitter/X -->
+      <a href="#" class="text-text-muted hover:text-text-dark transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+        </svg>
+      </a>
+      <!-- LinkedIn -->
+      <a href="#" class="text-text-muted hover:text-text-dark transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zm2-7a2 2 0 110 4 2 2 0 010-4z"/>
+        </svg>
+      </a>
+      <!-- Facebook -->
+      <a href="#" class="text-text-muted hover:text-text-dark transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+        </svg>
+      </a>
+      <!-- Instagram -->
+      <a href="#" class="text-text-muted hover:text-text-dark transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17 2H7a5 5 0 00-5 5v10a5 5 0 005 5h10a5 5 0 005-5V7a5 5 0 00-5-5zm3 15a3 3 0 01-3 3H7a3 3 0 01-3-3V7a3 3 0 013-3h10a3 3 0 013 3v10zm-9-9.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9zm0 7.5a3 3 0 110-6 3 3 0 010 6zm4.5-8a1 1 0 100 2 1 1 0 000-2z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

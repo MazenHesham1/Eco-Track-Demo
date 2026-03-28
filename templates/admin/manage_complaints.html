@@ -1,0 +1,1448 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Complaints - ECO Track Admin</title>
+    
+    <!-- ── SVG ICONS SPRITE ── -->
+    <svg style="display: none;" xmlns="http://www.w3.org/2000/svg">
+        <!-- Logo Icon - Stylized Leaf with Pulse -->
+        <symbol id="icon-logo" viewBox="0 0 48 48">
+            <defs>
+                <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#4ade80"/>
+                    <stop offset="100%" style="stop-color:#2d5a27"/>
+                </linearGradient>
+            </defs>
+            <path d="M24 4 C12 4 4 14 4 24 C4 34 12 44 24 44 C36 44 44 34 44 24 C44 14 36 4 24 4 Z" fill="url(#leafGrad)" opacity="0.1"/>
+            <path d="M24 8 C16 8 10 16 10 24 C10 32 16 40 24 40 C32 40 38 32 38 24 C38 16 32 8 24 8 Z" fill="none" stroke="url(#leafGrad)" stroke-width="2"/>
+            <path d="M24 12 C24 12 24 20 24 24 C24 28 20 32 16 32 M24 24 C28 24 32 20 32 16" stroke="url(#leafGrad)" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <circle cx="24" cy="24" r="3" fill="#2d5a27"/>
+        </symbol>
+
+        <!-- Dashboard/Stats Icons -->
+        <symbol id="icon-inbox" viewBox="0 0 24 24">
+            <path d="M3 6C3 4.34315 4.34315 3 6 3H18C19.6569 3 21 4.34315 21 6V18C21 19.6569 19.6569 21 18 21H6C4.34315 21 3 19.6569 3 18V6Z" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+            <path d="M3 9H7L9 12H15L17 9H21" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M12 12V16" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M10 14L12 16L14 14" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+
+        <symbol id="icon-alert" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+            <path d="M12 7V13" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="16" r="1" fill="#f59e0b"/>
+        </symbol>
+
+        <symbol id="icon-clock" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5"/>
+            <path d="M12 7V12L15 15" stroke="#8b5cf6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </symbol>
+
+        <symbol id="icon-check" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+            <path d="M8 12L11 15L16 9" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </symbol>
+
+        <!-- Category Icons -->
+        <symbol id="icon-waste" viewBox="0 0 24 24">
+            <path d="M6 6H18L17 20H7L6 6Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M9 6V4C9 3.44772 9.44772 3 10 3H14C14.5523 3 15 3.44772 15 4V6" stroke="#d97706" stroke-width="1.5"/>
+            <path d="M10 10V16" stroke="#d97706" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M14 10V16" stroke="#d97706" stroke-width="1.5" stroke-linecap="round"/>
+        </symbol>
+
+        <symbol id="icon-air" viewBox="0 0 24 24">
+            <path d="M3 12C3 12 6 9 12 9C18 9 21 12 21 12" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <path d="M3 16C3 16 6 13 12 13C18 13 21 16 21 16" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.6"/>
+            <path d="M3 8C3 8 6 5 12 5C18 5 21 8 21 8" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.4"/>
+            <circle cx="18" cy="6" r="2" fill="#ef4444" opacity="0.8"/>
+        </symbol>
+
+        <symbol id="icon-water" viewBox="0 0 24 24">
+            <path d="M12 3C8 8 6 11 6 14C6 17.3137 8.68629 20 12 20C15.3137 20 18 17.3137 18 14C18 11 16 8 12 3Z" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+            <path d="M9 14C9 15.6569 10.3431 17 12 17" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round"/>
+        </symbol>
+
+        <symbol id="icon-noise" viewBox="0 0 24 24">
+            <rect x="4" y="8" width="4" height="8" rx="1" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
+            <rect x="10" y="5" width="4" height="14" rx="1" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
+            <rect x="16" y="9" width="4" height="6" rx="1" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
+            <path d="M20 7L22 5M20 17L22 19" stroke="#ec4899" stroke-width="1.5" stroke-linecap="round"/>
+        </symbol>
+
+        <symbol id="icon-wildlife" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+            <path d="M12 6V3M12 21V18M6 12H3M21 12H18M7.05 7.05L4.93 4.93M19.07 19.07L16.95 16.95M7.05 16.95L4.93 19.07M19.07 4.93L16.95 7.05" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round"/>
+        </symbol>
+
+        <!-- Action Icons -->
+        <symbol id="icon-search" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" stroke="#6b7280" stroke-width="1.5" fill="none"/>
+            <path d="M20 20L16 16" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round"/>
+        </symbol>
+
+        <symbol id="icon-filter" viewBox="0 0 24 24">
+            <path d="M4 6H20M8 12H16M10 18H14" stroke="#2d5a27" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="7" cy="6" r="1.5" fill="#2d5a27"/>
+            <circle cx="17" cy="12" r="1.5" fill="#2d5a27"/>
+            <circle cx="12" cy="18" r="1.5" fill="#2d5a27"/>
+        </symbol>
+
+        <symbol id="icon-plus" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" fill="#2d5a27"/>
+            <path d="M12 8V16M8 12H16" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        </symbol>
+
+        <symbol id="icon-eye" viewBox="0 0 24 24">
+            <path d="M1 12S5 4 12 4S23 12 23 12S19 20 12 20S1 12 1 12Z" stroke="#2d5a27" stroke-width="1.5" fill="none"/>
+            <circle cx="12" cy="12" r="3" stroke="#2d5a27" stroke-width="1.5" fill="#2d5a27" fill-opacity="0.2"/>
+        </symbol>
+
+        <symbol id="icon-undo" viewBox="0 0 24 24">
+            <path d="M9 14L4 9L9 4" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M4 9H14C17.3137 9 20 11.6863 20 15V15C20 18.3137 17.3137 21 14 21H12" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round"/>
+        </symbol>
+
+        <symbol id="icon-tag" viewBox="0 0 24 24">
+            <path d="M4 4V9C4 10.1046 4.44772 11.1046 5.24264 11.8995L12.2426 18.8995C13.0297 19.6866 14.3431 19.6866 15.1303 18.8995L18.8995 15.1303C19.6866 14.3431 19.6866 13.0297 18.8995 12.2426L11.8995 5.24264C11.1046 4.44772 10.1046 4 9 4H4Z" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+            <circle cx="7" cy="7" r="1.5" fill="#9ca3af"/>
+        </symbol>
+
+        <symbol id="icon-chevron-right" viewBox="0 0 24 24">
+            <path d="M9 5L16 12L9 19" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </symbol>
+
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24">
+            <path d="M15 5L8 12L15 19" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </symbol>
+
+        <!-- Notification Bell -->
+        <symbol id="icon-bell" viewBox="0 0 24 24">
+            <path d="M12 3C9.5 3 7.5 5 7.5 7.5C7.5 10 6 11.5 4 13V15H20V13C18 11.5 16.5 10 16.5 7.5C16.5 5 14.5 3 12 3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M10 17C10 18.1046 10.8954 19 12 19C13.1046 19 14 18.1046 14 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="18" cy="5" r="3" fill="#ef4444" stroke="white" stroke-width="1.5"/>
+        </symbol>
+
+        <!-- User/Avatar -->
+        <symbol id="icon-user" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1.5"/>
+            <path d="M4 20C4 16.6863 6.68629 14 10 14H14C17.3137 14 20 16.6863 20 20" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1.5"/>
+        </symbol>
+
+        <!-- Home/Dashboard -->
+        <symbol id="icon-home" viewBox="0 0 24 24">
+            <path d="M3 10L12 3L21 10V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V10Z" fill="#f0fdf4" stroke="#2d5a27" stroke-width="1.5"/>
+            <path d="M9 22V14H15V22" stroke="#2d5a27" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+
+        <!-- Reports/Chart -->
+        <symbol id="icon-chart" viewBox="0 0 24 24">
+            <rect x="4" y="10" width="4" height="10" rx="1" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+            <rect x="10" y="6" width="4" height="14" rx="1" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+            <rect x="16" y="14" width="4" height="6" rx="1" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+        </symbol>
+
+        <!-- Map Pin -->
+        <symbol id="icon-map" viewBox="0 0 24 24">
+            <path d="M12 2C8.13401 2 5 5.13401 5 9C5 13.25 12 22 12 22C12 22 19 13.25 19 9C19 5.13401 15.866 2 12 2Z" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
+            <circle cx="12" cy="9" r="2.5" fill="#ef4444"/>
+        </symbol>
+
+        <!-- Services/Cogs -->
+        <symbol id="icon-services" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3" fill="#f3e8ff" stroke="#a855f7" stroke-width="1.5"/>
+            <path d="M19.4 15C19.2669 15.3016 19.2272 15.6362 19.286 15.9606C19.3448 16.285 19.4995 16.5843 19.73 16.82L19.79 16.88C19.976 17.0657 20.1235 17.2863 20.2241 17.5291C20.3248 17.7719 20.3766 18.0322 20.3766 18.295C20.3766 18.5578 20.3248 18.8181 20.2241 19.0609C20.1235 19.3037 19.976 19.5243 19.79 19.71C19.6043 19.896 19.3837 20.0435 19.1409 20.1441C18.8981 20.2448 18.6378 20.2966 18.375 20.2966C18.1122 20.2966 17.8519 20.2448 17.6091 20.1441C17.3663 20.0435 17.1457 19.896 16.96 19.71L16.9 19.65C16.6643 19.4195 16.365 19.2648 16.0406 19.206C15.7162 19.1472 15.3816 19.1869 15.08 19.32M14.96 15.1C15.2616 14.9669 15.5962 14.9272 15.9206 14.986C16.245 15.0448 16.5443 15.1995 16.78 15.43L16.84 15.49C17.0257 15.676 17.2463 15.8235 17.4891 15.9241C17.7319 16.0248 17.9922 16.0766 18.255 16.0766C18.5178 16.0766 18.7781 16.0248 19.0209 15.9241C19.2637 15.8235 19.4843 15.676 19.67 15.49M14.9 4.58C14.6183 4.43187 14.3074 4.35406 13.9915 4.35225C13.6756 4.35045 13.3639 4.42469 13.0805 4.56971C12.7971 4.71473 12.5499 4.92671 12.3598 5.18889C12.1696 5.45107 12.0419 5.75609 11.9873 6.07837C11.9327 6.40065 11.9527 6.73119 12.0455 7.04423C12.1383 7.35727 12.3015 7.64411 12.5217 7.8807C12.7419 8.11729 13.0127 8.29724 13.3115 8.40598C13.6104 8.51472 13.9288 8.54942 14.243 8.5075M9.17 19.32C8.86838 19.1869 8.53382 19.1472 8.20941 19.206C7.88501 19.2648 7.58569 19.4195 7.35 19.65L7.29 19.71C7.10427 19.896 6.88368 20.0435 6.64088 20.1441C6.39808 20.2448 6.13777 20.2966 5.875 20.2966C5.61223 20.2966 5.35192 20.2448 5.10912 20.1441C4.86632 20.0435 4.64573 19.896 4.46 19.71C4.27405 19.5243 4.12654 19.3037 4.02588 19.0609C3.92523 18.8181 3.87343 18.5578 3.87343 18.295C3.87343 18.0322 3.92523 17.7719 4.02588 17.5291C4.12654 17.2863 4.27405 17.0657 4.46 16.88L4.52 16.82C4.75054 16.5843 4.9052 16.285 4.96403 15.9606C5.02286 15.6362 4.98313 15.3016 4.85 15M9.02 15.1C8.71838 14.9669 8.38382 14.9272 8.05941 14.986C7.73501 15.0448 7.43569 15.1995 7.2 15.43L7.14 15.49C6.95427 15.676 6.73368 15.8235 6.49088 15.9241C6.24808 16.0248 5.98777 16.0766 5.725 16.0766C5.46223 16.0766 5.20192 16.0248 4.95912 15.9241C4.71632 15.8235 4.49573 15.676 4.31 15.49M9.08 4.58C9.36165 4.43187 9.67259 4.35406 9.98848 4.35225C10.3044 4.35045 10.6161 4.42469 10.8995 4.56971C11.1829 4.71473 11.4301 4.92671 11.6202 5.18889C11.8104 5.45107 11.9381 5.75609 11.9927 6.07837C12.0473 6.40065 12.0273 6.73119 11.9345 7.04423C11.8417 7.35727 11.6785 7.64411 11.4583 7.8807C11.2381 8.11729 10.9673 8.29724 10.6685 8.40598C10.3696 8.51472 10.0512 8.54942 9.737 8.5075" stroke="#a855f7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </symbol>
+
+        <!-- Contact/Envelope -->
+        <symbol id="icon-contact" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+            <path d="M3 7L12 13L21 7" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+
+        <!-- About/Info -->
+        <symbol id="icon-about" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" fill="#e0f2fe" stroke="#0ea5e9" stroke-width="1.5"/>
+            <path d="M12 8V8.01M12 11V16" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round"/>
+        </symbol>
+
+        <!-- Tracking/Route -->
+        <symbol id="icon-tracking" viewBox="0 0 24 24">
+            <path d="M12 2C8 2 5 5 5 9C5 13 9 16 12 21C15 16 19 13 19 9C19 5 16 2 12 2Z" fill="#f0fdf4" stroke="#2d5a27" stroke-width="1.5"/>
+            <circle cx="12" cy="9" r="2" fill="#2d5a27"/>
+            <path d="M12 11V15" stroke="#2d5a27" stroke-width="1.5" stroke-linecap="round"/>
+        </symbol>
+
+        <!-- Menu/Bars -->
+        <symbol id="icon-menu" viewBox="0 0 24 24">
+            <path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </symbol>
+
+        <!-- Dashboard/Tachometer -->
+        <symbol id="icon-dashboard" viewBox="0 0 24 24">
+            <circle cx="12" cy="14" r="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+            <path d="M12 14L16 10" stroke="#0284c7" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M12 6V4" stroke="#0284c7" stroke-width="1.5" stroke-linecap="round"/>
+        </symbol>
+
+        <!-- Settings/Cog -->
+        <symbol id="icon-settings" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+            <path d="M19.4 15C19.2669 15.3016 19.2272 15.6362 19.286 15.9606C19.3448 16.285 19.4995 16.5843 19.73 16.82L19.79 16.88C19.976 17.0657 20.1235 17.2863 20.2241 17.5291C20.3248 17.7719 20.3766 18.0322 20.3766 18.295C20.3766 18.5578 20.3248 18.8181 20.2241 19.0609C20.1235 19.3037 19.976 19.5243 19.79 19.71C19.6043 19.896 19.3837 20.0435 19.1409 20.1441C18.8981 20.2448 18.6378 20.2966 18.375 20.2966C18.1122 20.2966 17.8519 20.2448 17.6091 20.1441C17.3663 20.0435 17.1457 19.896 16.96 19.71L16.9 19.65C16.6643 19.4195 16.365 19.2648 16.0406 19.206C15.7162 19.1472 15.3816 19.1869 15.08 19.32M14.96 15.1C15.2616 14.9669 15.5962 14.9272 15.9206 14.986C16.245 15.0448 16.5443 15.1995 16.78 15.43L16.84 15.49C17.0257 15.676 17.2463 15.8235 17.4891 15.9241C17.7319 16.0248 17.9922 16.0766 18.255 16.0766C18.5178 16.0766 18.7781 16.0248 19.0209 15.9241C19.2637 15.8235 19.4843 15.676 19.67 15.49M14.9 4.58C14.6183 4.43187 14.3074 4.35406 13.9915 4.35225C13.6756 4.35045 13.3639 4.42469 13.0805 4.56971C12.7971 4.71473 12.5499 4.92671 12.3598 5.18889C12.1696 5.45107 12.0419 5.75609 11.9873 6.07837C11.9327 6.40065 11.9527 6.73119 12.0455 7.04423C12.1383 7.35727 12.3015 7.64411 12.5217 7.8807C12.7419 8.11729 13.0127 8.29724 13.3115 8.40598C13.6104 8.51472 13.9288 8.54942 14.243 8.5075M9.17 19.32C8.86838 19.1869 8.53382 19.1472 8.20941 19.206C7.88501 19.2648 7.58569 19.4195 7.35 19.65L7.29 19.71C7.10427 19.896 6.88368 20.0435 6.64088 20.1441C6.39808 20.2448 6.13777 20.2966 5.875 20.2966C5.61223 20.2966 5.35192 20.2448 5.10912 20.1441C4.86632 20.0435 4.64573 19.896 4.46 19.71C4.27405 19.5243 4.12654 19.3037 4.02588 19.0609C3.92523 18.8181 3.87343 18.5578 3.87343 18.295C3.87343 18.0322 3.92523 17.7719 4.02588 17.5291C4.12654 17.2863 4.27405 17.0657 4.46 16.88L4.52 16.82C4.75054 16.5843 4.9052 16.285 4.96403 15.9606C5.02286 15.6362 4.98313 15.3016 4.85 15M9.02 15.1C8.71838 14.9669 8.38382 14.9272 8.05941 14.986C7.73501 15.0448 7.43569 15.1995 7.2 15.43L7.14 15.49C6.95427 15.676 6.73368 15.8235 6.49088 15.9241C6.24808 16.0248 5.98777 16.0766 5.725 16.0766C5.46223 16.0766 5.20192 16.0248 4.95912 15.9241C4.71632 15.8235 4.49573 15.676 4.31 15.49M9.08 4.58C9.36165 4.43187 9.67259 4.35406 9.98848 4.35225C10.3044 4.35045 10.6161 4.42469 10.8995 4.56971C11.1829 4.71473 11.4301 4.92671 11.6202 5.18889C11.8104 5.45107 11.9381 5.75609 11.9927 6.07837C12.0473 6.40065 12.0273 6.73119 11.9345 7.04423C11.8417 7.35727 11.6785 7.64411 11.4583 7.8807C11.2381 8.11729 10.9673 8.29724 10.6685 8.40598C10.3696 8.51472 10.0512 8.54942 9.737 8.5075" stroke="#4b5563" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </symbol>
+
+        <!-- Logout/Sign Out -->
+        <symbol id="icon-logout" viewBox="0 0 24 24">
+            <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M16 17L21 12L16 7" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 12H9" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round"/>
+        </symbol>
+
+        <!-- Close/X -->
+        <symbol id="icon-close" viewBox="0 0 24 24">
+            <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </symbol>
+
+        <!-- Chevron Down -->
+        <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+            <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </symbol>
+
+        <!-- Headset/Support -->
+        <symbol id="icon-headset" viewBox="0 0 24 24">
+            <path d="M4 14V10C4 5.58172 7.58172 2 12 2C16.4183 2 20 5.58172 20 10V14" stroke="#4b5563" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M20 14H18C17.4477 14 17 14.4477 17 15V18C17 18.5523 17.4477 19 18 19H20V14Z" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+            <path d="M4 14H6C6.55228 14 7 14.4477 7 15V18C7 18.5523 6.55228 19 6 19H4V14Z" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+            <path d="M12 19V22" stroke="#4b5563" stroke-width="1.5" stroke-linecap="round"/>
+        </symbol>
+    </svg>
+
+    <style>
+        /* ── CSS VARIABLES ── */
+        :root {
+            --primary: #2d5a27;
+            --primary-light: #3d7a35;
+            --primary-bg: #f0f7f0;
+            --text-dark: #1f2937;
+            --text-medium: #4b5563;
+            --text-light: #6b7280;
+            --border: #e5e7eb;
+            --white: #ffffff;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f8faf8;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* ── SVG ICON UTILITIES ── */
+        .icon {
+            width: 1em;
+            height: 1em;
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+
+        .icon-lg {
+            width: 1.5em;
+            height: 1.5em;
+        }
+
+        .icon-xl {
+            width: 2em;
+            height: 2em;
+        }
+
+        /* ── MAIN LAYOUT ── */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        /* ── BREADCRUMB ── */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .breadcrumb a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+
+        .breadcrumb svg {
+            width: 14px;
+            height: 14px;
+            opacity: 0.5;
+        }
+
+        .breadcrumb .current {
+            color: var(--text-medium);
+            font-weight: 500;
+        }
+
+        /* ── PAGE HEADER ── */
+        .page-header {
+            margin-bottom: 30px;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        /* ── STATS CARDS ── */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .stat-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius);
+        }
+
+        .stat-icon svg,
+        .stat-icon img {
+            width: 28px;
+            height: 28px;
+        }
+
+        .stat-icon.total  { background: #eff6ff; }
+        .stat-icon.new    { background: #fef3c7; }
+        .stat-icon.progress { background: #ede9fe; }
+        .stat-icon.resolved { background: #d1fae5; }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-top: 4px;
+        }
+
+        /* ── FILTERS SECTION ── */
+        .filters-section {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+
+        .filters-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .filters-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .filters-title svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .filters-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .btn-reset {
+            background: transparent;
+            color: var(--text-medium);
+            border: 1px solid var(--border);
+        }
+
+        .btn-reset:hover {
+            background: #f3f4f6;
+            color: var(--text-dark);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
+        }
+
+        .filters-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 16px;
+            align-items: end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-medium);
+        }
+
+        .form-control {
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            background: var(--white);
+            color: var(--text-dark);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(45, 90, 39, 0.1);
+        }
+
+        .search-input {
+            position: relative;
+        }
+
+        .search-input svg {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: var(--text-light);
+            pointer-events: none;
+        }
+
+        .search-input input {
+            padding-left: 40px;
+        }
+
+        select.form-control {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 40px;
+        }
+
+        /* ── TABLE SECTION ── */
+        .table-section {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .table-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table-info {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .table-info strong {
+            color: var(--text-dark);
+        }
+
+        /* ── PAGINATION ── */
+        .pagination {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pagination button,
+        .pagination a {
+            min-width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--white);
+            color: var(--text-medium);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .pagination svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .pagination button:hover,
+        .pagination a:hover {
+            background: var(--primary-bg);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .pagination .active,
+        .pagination span.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--primary);
+            background: var(--primary);
+            color: var(--white);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .pagination .disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ── DATA TABLE ── */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            background: #f9fafb;
+            padding: 16px 24px;
+            text-align: left;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table td {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+
+        .data-table tr:hover {
+            background: #f9fafb;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ── COMPLAINT ID ── */
+        .complaint-id {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: var(--primary-bg);
+            padding: 4px 10px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        /* ── COMPLAINT INFO ── */
+        .complaint-info h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .complaint-info .category {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .category-icon {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ── USER INFO ── */
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar-sm {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border);
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: 500;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        /* ── BADGES ── */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .badge-urgency-high {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .badge-urgency-medium {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .badge-urgency-low {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .badge-status-new {
+            background: #eff6ff;
+            color: var(--info);
+        }
+
+        .badge-status-progress {
+            background: #ede9fe;
+            color: #7c3aed;
+        }
+
+        .badge-status-resolved {
+            background: #d1fae5;
+            color: var(--success);
+        }
+
+        /* ── ACTION BUTTONS ── */
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+        }
+
+        .action-btn:hover {
+            background: var(--primary-bg);
+            color: var(--primary-light);
+        }
+
+        .action-btn svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.2s;
+        }
+
+        .action-btn:hover svg {
+            transform: scale(1.1);
+        }
+
+        /* ── FOOTER ── */
+        .footer {
+            background: var(--white);
+            border-top: 1px solid var(--border);
+            margin-top: 60px;
+            padding: 50px 20px 30px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.3rem;
+            text-decoration: none;
+        }
+
+        .footer-logo img,
+        .footer-logo svg {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+        }
+
+        .footer-desc {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            max-width: 300px;
+        }
+
+        .footer-section h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .contact-box {
+            background: #f9fafb;
+            border-radius: var(--radius-sm);
+            padding: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .contact-address {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .btn-contact {
+            width: 100%;
+            justify-content: center;
+            background: var(--white);
+            border: 1px solid var(--border);
+            color: var(--text-dark);
+        }
+
+        .btn-contact:hover {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .btn-contact svg {
+            width: 18px;
+            height: 18px;
+            margin-right: 8px;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 40px auto 0;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .copyright {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-legal a {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-legal a:hover {
+            color: var(--primary);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1200px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .filters-row {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+                order: -1;
+                margin-right: 10px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .nav-left {
+                flex: 1;
+            }
+
+            .nav-user-pill span {
+                display: none;
+            }
+
+            .nav-user-pill {
+                padding: 5px;
+            }
+
+            .mobile-nav {
+                display: block;
+            }
+
+            .user-dropdown {
+                right: 0;
+                width: 320px;
+                max-width: calc(100vw - 40px);
+            }
+
+            .bell-dropdown {
+                right: -80px;
+                width: 340px;
+                max-width: calc(100vw - 40px);
+            }
+
+            .main-content {
+                padding: 20px 15px;
+            }
+            
+            .page-title {
+                font-size: 1.5rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+            
+            .data-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .data-table th,
+            .data-table td {
+                padding: 12px 16px;
+                white-space: nowrap;
+            }
+            
+            .table-header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                padding: 0 15px;
+            }
+
+            .logo span {
+                font-size: 1rem;
+            }
+
+            .logo svg {
+                width: 32px;
+                height: 32px;
+            }
+
+            .user-dropdown {
+                right: -10px;
+                width: calc(100vw - 30px);
+                max-width: 340px;
+            }
+
+            .bell-dropdown {
+                right: -100px;
+                width: calc(100vw - 30px);
+                max-width: 360px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .user-dropdown {
+                right: -5px;
+                width: calc(100vw - 20px);
+            }
+
+            .bell-dropdown {
+                right: -60px;
+                width: calc(100vw - 20px);
+            }
+        }
+
+        /* ── EMPTY STATE ── */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            color: var(--border);
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: var(--text-light);
+        }
+
+        /* ── ANIMATIONS ── */
+        .icon-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+    </style>
+</head>
+<body>
+
+    {% include "includes/navbar.html" %}
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="main-content">
+        
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb">
+            <a href="{% url 'manage_complaints' %}">Dashboard</a>
+            <svg><use href="#icon-chevron-right"/></svg>
+            <span class="current">Complaints</span>
+        </nav>
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title">Manage Complaints</h1>
+            <p class="page-subtitle">Review, update, and monitor all submitted environmental complaints</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon total">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 6C3 4.34315 4.34315 3 6 3H18C19.6569 3 21 4.34315 21 6V18C21 19.6569 19.6569 21 18 21H6C4.34315 21 3 19.6569 3 18V6Z" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+                            <path d="M3 9H7L9 12H15L17 9H21" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 12V16" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M10 14L12 16L14 14" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span class="stat-label">Total Complaints</span>
+                </div>
+                <div class="stat-value">{{ total_complaints }}</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon new">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="9" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+                            <path d="M12 7V13" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="12" cy="16" r="1" fill="#f59e0b"/>
+                        </svg>
+                    </div>
+                    <span class="stat-label">New Reports</span>
+                </div>
+                <div class="stat-value">{{ new_reports }}</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon progress">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="9" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5"/>
+                            <path d="M12 7V12L15 15" stroke="#8b5cf6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span class="stat-label">In Progress</span>
+                </div>
+                <div class="stat-value">{{ in_progress }}</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon resolved">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="9" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+                            <path d="M8 12L11 15L16 9" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span class="stat-label">Resolved</span>
+                </div>
+                <div class="stat-value">{{ resolved }}</div>
+            </div>
+        </div>
+
+        <!-- Filters Section -->
+        <div class="filters-section">
+            <div class="filters-header">
+                <div class="filters-title">
+                    <img src="{% static 'icons/filter.svg' %}" alt="Filter" width="20" height="20">
+                    Advanced Filters
+                </div>
+                <div class="filters-actions">
+                    <button type="button" class="btn btn-reset" onclick="resetFilters()">
+                        <img src="{% static 'icons/rotate.svg' %}" alt="Reset" width="16" height="16">
+                        Reset Filters
+                    </button>
+                    <a href="{% url 'report_issue' %}" class="btn btn-primary">
+                        <img src="{% static 'icons/plus.svg' %}" alt="Add" width="16" height="16">
+                        Report an Issue
+                    </a>
+                </div>
+            </div>
+            
+            <form method="get" action="{% url 'manage_complaints' %}" class="filters-row" id="filterForm">
+                <div class="form-group search-input">
+                    <svg><use href="#icon-search"/></svg>
+                    <input type="text" 
+                           name="search" 
+                           class="form-control" 
+                           placeholder="Search by ID, title, or submitter..." 
+                           value="{{ request.GET.search }}">
+                </div>
+                
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select name="category" id="category" class="form-control">
+                        <option value="">All Categories</option>
+                        <option value="waste_dumping" {% if request.GET.category == 'waste_dumping' %}selected{% endif %}>Waste Dumping</option>
+                        <option value="air_pollution" {% if request.GET.category == 'air_pollution' %}selected{% endif %}>Air Pollution</option>
+                        <option value="water_pollution" {% if request.GET.category == 'water_pollution' %}selected{% endif %}>Water Pollution</option>
+                        <option value="noise_pollution" {% if request.GET.category == 'noise_pollution' %}selected{% endif %}>Noise Pollution</option>
+                        <option value="other" {% if request.GET.category == 'other' %}selected{% endif %}>Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select name="status" id="status" class="form-control">
+                        <option value="">All Status</option>
+                        <option value="NEW" {% if request.GET.status == 'NEW' %}selected{% endif %}>New</option>
+                        <option value="IN_PROGRESS" {% if request.GET.status == 'IN_PROGRESS' %}selected{% endif %}>In Progress</option>
+                        <option value="RESOLVED" {% if request.GET.status == 'RESOLVED' %}selected{% endif %}>Resolved</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="urgency">Urgency</label>
+                    <select name="urgency" id="urgency" class="form-control">
+                        <option value="">All Urgency</option>
+                        <option value="high" {% if request.GET.urgency == 'high' %}selected{% endif %}>High</option>
+                        <option value="medium" {% if request.GET.urgency == 'medium' %}selected{% endif %}>Medium</option>
+                        <option value="low" {% if request.GET.urgency == 'low' %}selected{% endif %}>Low</option>
+                    </select>
+                </div>
+            </form>
+        </div>
+
+        <!-- Table Section -->
+        <div class="table-section">
+            <div class="table-header">
+                <div class="table-info">
+                    Showing <strong>{{ complaints.start_index|default:"1" }}-{{ complaints.end_index|default:"5" }}</strong> 
+                    of <strong>{{ complaints.paginator.count|default:"248" }}</strong> records
+                </div>
+                
+                <div class="pagination">
+                    {% if complaints.has_previous %}
+                        <a href="?page={{ complaints.previous_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}{% if request.GET.category %}&category={{ request.GET.category }}{% endif %}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}{% if request.GET.urgency %}&urgency={{ request.GET.urgency }}{% endif %}">
+                            <svg><use href="#icon-chevron-left"/></svg>
+                        </a>
+                    {% else %}
+                        <button class="disabled"><svg><use href="#icon-chevron-left"/></svg></button>
+                    {% endif %}
+                    
+                    {% for num in complaints.paginator.page_range %}
+                        {% if complaints.number == num %}
+                            <span class="active">{{ num }}</span>
+                        {% else %}
+                            <a href="?page={{ num }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}{% if request.GET.category %}&category={{ request.GET.category }}{% endif %}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}{% if request.GET.urgency %}&urgency={{ request.GET.urgency }}{% endif %}">{{ num }}</a>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    {% if complaints.has_next %}
+                        <a href="?page={{ complaints.next_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}{% if request.GET.category %}&category={{ request.GET.category }}{% endif %}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}{% if request.GET.urgency %}&urgency={{ request.GET.urgency }}{% endif %}">
+                            <svg><use href="#icon-chevron-right"/></svg>
+                        </a>
+                    {% else %}
+                        <button class="disabled"><svg><use href="#icon-chevron-right"/></svg></button>
+                    {% endif %}
+                </div>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title & Category</th>
+                        <th>Submitted By</th>
+                        <th>Urgency</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for complaint in complaints %}
+                    <tr>
+                        <td>
+                            <span class="complaint-id">{{ complaint.complaint_id }}</span>
+                        </td>
+                        <td>
+                            <div class="complaint-info">
+                                <h4>{{ complaint.title }}</h4>
+                                <div class="category">
+                                    {% if complaint.category == 'waste_dumping' %}
+                                        <svg class="category-icon"><use href="#icon-waste"/></svg>
+                                    {% elif complaint.category == 'air_pollution' %}
+                                        <svg class="category-icon"><use href="#icon-air"/></svg>
+                                    {% elif complaint.category == 'water_pollution' %}
+                                        <svg class="category-icon"><use href="#icon-water"/></svg>
+                                    {% elif complaint.category == 'noise_pollution' %}
+                                        <svg class="category-icon"><use href="#icon-noise"/></svg>
+                                    {% elif complaint.category == 'other' %}
+                                        <svg class="category-icon"><use href="#icon-tag"/></svg>
+                                    {% endif %}
+                                    {{ complaint.get_category_display }}
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="user-info">
+                                {% if complaint.user %}
+                                    {% if complaint.user.profile.avatar %}
+                                        <img src="{{ complaint.user.profile.avatar.url }}" alt="avatar" class="user-avatar-sm">
+                                    {% else %}
+                                        <img src="{% static 'images/avatar.png' %}" alt="avatar" class="user-avatar-sm">
+                                    {% endif %}
+                                    <div class="user-details">
+                                        <span class="user-name">{{ complaint.user.get_full_name|default:complaint.user.username }}</span>
+                                    </div>
+                                {% else %}
+                                    <img src="{% static 'images/avatar.png' %}" alt="avatar" class="user-avatar-sm">
+                                    <div class="user-details">
+                                        <span class="user-name">{{ complaint.name|default:"Unknown User" }}</span>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge badge-urgency-{{ complaint.urgency }}">
+                                {{ complaint.get_urgency_display }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if complaint.status == "NEW" %}
+                                <span class="badge badge-status-new">New</span>
+                            {% elif complaint.status == "IN_PROGRESS" %}
+                                <span class="badge badge-status-progress">In Progress</span>
+                            {% elif complaint.status == "RESOLVED" %}
+                                <span class="badge badge-status-resolved">Resolved</span>
+                            {% endif %}
+                        </td>
+                        <td style="color: var(--text-light); font-size: 0.9rem;">
+                            {{ complaint.created_at|date:"M d, Y" }}
+                        </td>
+                        <td>
+                            <a href="{% url 'admin_complaint_review' complaint.complaint_id %}" class="action-btn">
+                                <svg><use href="#icon-eye"/></svg>
+                                View Details
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7">
+                            <div class="empty-state">
+                                <svg><use href="#icon-inbox"/></svg>
+                                <h3>No complaints found</h3>
+                                <p>Try adjusting your filters or search criteria</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    
+                    <!-- Sample Data (Remove this when using real data) -->
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <!-- ── FOOTER ── -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="{% url 'home' %}" class="footer-logo">
+                    <img src="{% static 'images/leaflogo.png' %}" alt="ECO Track Logo" class="logo-img">
+                    ECO Track
+                </a>
+                <p class="footer-desc">
+                    Empowering communities to track and resolve environmental issues for a greener, more sustainable future.
+                </p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Staff Directory</a></li>
+                    <li><a href="#">Internal Policies</a></li>
+                    <li><a href="#">Compliance Docs</a></li>
+                    <li><a href="#">System Status</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul class="footer-links">
+                    <li><a href="#">IT Helpdesk</a></li>
+                    <li><a href="#">Admin Guide</a></li>
+                    <li><a href="#">Feedback</a></li>
+                    <li><a href="#">Emergency Protocols</a></li>
+                </ul>
+            </div>
+            
+        </div>
+        
+        <div class="footer-bottom">
+            <p class="copyright">© 2026 ECO Track Admin System. All rights reserved.</p>
+            <div class="footer-legal">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Cookie Settings</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ── JAVASCRIPT ── -->
+    <script>
+        // Auto-submit form on filter change
+        document.querySelectorAll('#filterForm select').forEach(select => {
+            select.addEventListener('change', () => {
+                document.getElementById('filterForm').submit();
+            });
+        });
+
+        // Reset filters
+        function resetFilters() {
+            window.location.href = "{% url 'manage_complaints' %}";
+        }
+
+        // Search debounce
+        let searchTimeout;
+        document.querySelector('input[name="search"]').addEventListener('input', function() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                document.getElementById('filterForm').submit();
+            }, 500);
+        });
+    </script>
+
+</body>
+</html>

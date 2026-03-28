@@ -1,0 +1,1253 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECO Track Services — Efficient Waste Collection</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts - Matching Home Page Exactly -->
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --green-dark: #1c4d2e;
+            --green-mid: #2e7d4f;
+            --green-accent: #3aaa5c;
+            --green-hero-bg: #dff0e3;
+            --green-light: #e8f5e9;
+            --text-dark: #111a14;
+            --text-mid: #3d4f42;
+            --text-muted: #6b7f70;
+            --white: #ffffff;
+            --border: #cce4d4;
+            --bg-light: #f8fbf9;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text-dark);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Fraunces', serif;
+        }
+
+        /* NAV - Matching Home Page Exactly */
+        .navbar-custom {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            font-family: 'Fraunces', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--green-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-mid);
+            transition: color .2s;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: var(--green-accent);
+        }
+
+        .nav-links a.active {
+            color: var(--green-accent);
+            font-weight: 700;
+        }
+
+        /* EXACT NAV SVG ICONS FROM YOUR ORIGINAL FILE */
+        .nav-icons {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .nav-icons a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .nav-icons a:hover {
+            opacity: 0.6;
+        }
+
+        /* FIXED: Nav icons size */
+        .nav-icons svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* HERO - Matching Home Page Style */
+        .hero {
+            background: linear-gradient(135deg, var(--green-hero-bg) 0%, var(--white) 60%);
+            padding: 110px 0 72px;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--green-light);
+            color: var(--green-dark);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        /* FIXED: Hero badge icon size */
+        .hero-badge svg {
+            width: 13px;
+            height: 13px;
+            flex-shrink: 0;
+        }
+
+        .hero h1 {
+            font-family: 'Fraunces', serif;
+            font-weight: 900;
+            font-size: clamp(36px, 4vw, 56px);
+            line-height: 1.1;
+            color: var(--green-dark);
+            margin-bottom: 6px;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            color: var(--green-accent);
+            display: block;
+        }
+
+        .hero-description {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--text-mid);
+            max-width: 460px;
+            margin: 14px 0 28px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-eco-primary {
+            background: var(--green-dark);
+            color: white;
+            border: none;
+            padding: 12px 26px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: background .2s, transform .15s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .btn-eco-primary:hover {
+            background: var(--green-mid);
+            transform: translateY(-1px);
+            color: white;
+        }
+
+        /* FIXED: Button icon size */
+        .btn-eco-primary svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
+        .btn-eco-outline {
+            background: transparent;
+            color: var(--green-dark);
+            border: 1.5px solid var(--green-dark);
+            padding: 12px 26px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: background .2s, transform .15s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .btn-eco-outline:hover {
+            background: var(--green-dark);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        /* EXACT HERO IMAGE FROM YOUR FILE */
+        .hero-image {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(28, 77, 46, 0.15);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 16px;
+            display: block;
+        }
+
+        /* RELIABILITY SECTION */
+        .reliability {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .reliability h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .reliability > p {
+            color: var(--text-mid);
+            font-size: 15px;
+            margin-bottom: 28px;
+            line-height: 1.7;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .feature-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--green-accent);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        /* FIXED: Feature label icon size */
+        .feature-label svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
+        .feature-item p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* EXACT DASHBOARD IMAGE FROM YOUR FILE */
+        .reliability-image {
+            background: var(--bg-light);
+            border-radius: 16px;
+            padding: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 340px;
+        }
+
+        .reliability-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+
+        /* COMPREHENSIVE FEATURES */
+        .comprehensive {
+            padding: 80px 0;
+            background: var(--bg-light);
+            text-align: center;
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--green-accent);
+            margin-bottom: 10px;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .comprehensive h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .comprehensive > p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 44px;
+        }
+
+        /* EXACT FEATURE CARD STYLING WITH SVG ICONS */
+        .feature-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: left;
+            transition: transform .2s, box-shadow .2s;
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(30, 80, 50, 0.1);
+        }
+
+        .feature-card-icon {
+            width: 52px;
+            height: 52px;
+            background: var(--green-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        /* EXACT SVG STYLES FROM YOUR FILE */
+        .feature-card-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--green-accent);
+            fill: none;
+            stroke-width: 1.8;
+        }
+
+        .feature-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 7px;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* HOW IT WORKS */
+        .how-it-works {
+            padding: 80px 0;
+            background: var(--white);
+            text-align: center;
+        }
+
+        .how-it-works h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .how-it-works > p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 48px;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 0;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            top: 24px;
+            left: calc(16.66% + 24px);
+            right: calc(16.66% + 24px);
+            height: 2px;
+            background: var(--border);
+            z-index: 0;
+        }
+
+        .step {
+            text-align: center;
+            flex: 1;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: var(--green-accent);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            box-shadow: 0 4px 14px rgba(58, 170, 92, 0.30);
+            font-family: 'Fraunces', serif;
+        }
+
+        .step h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .step p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            max-width: 220px;
+            margin: 0 auto;
+        }
+
+        /* FAQ */
+        .faq {
+            padding: 80px 0;
+            background: var(--bg-light);
+            text-align: center;
+        }
+
+        .faq h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .faq > p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 36px;
+        }
+
+        .faq-list {
+            max-width: 760px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 18px 22px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background .2s;
+            user-select: none;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .faq-question:hover { background: var(--bg-light); }
+
+        /* EXACT FAQ CHEVRON SVG FROM YOUR FILE */
+        .faq-chevron {
+            width: 18px;
+            height: 18px;
+            stroke: var(--text-muted);
+            fill: none;
+            stroke-width: 2;
+            flex-shrink: 0;
+            transition: transform .2s;
+        }
+
+        .faq-item.active .faq-chevron {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 22px 18px;
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            display: none;
+        }
+
+        .faq-item.active .faq-answer { display: block; }
+
+        .faq-help {
+            margin-top: 20px;
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        /* FIXED: FAQ help icon size */
+        .faq-help svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
+        .faq-help a {
+            color: var(--green-accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* CTA - Matching Home Page */
+        .cta-section {
+            padding: 0 20px 80px;
+            background: var(--bg-light);
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #2e7d4f 0%, #1c3a4d 100%);
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .cta-box h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 34px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 12px;
+            max-width: 520px;
+            margin-left: auto;
+            margin-right: auto;
+            letter-spacing: -0.5px;
+        }
+
+        .cta-box > p {
+            color: rgba(255,255,255,0.88);
+            font-size: 15px;
+            max-width: 520px;
+            margin: 0 auto 28px;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-cta-white {
+            background: white;
+            color: var(--green-dark);
+            border: none;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .btn-cta-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        /* FIXED: CTA button icon size */
+        .btn-cta-white svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
+        .btn-cta-outline {
+            background: transparent;
+            color: white;
+            border: 1.5px solid rgba(255,255,255,0.5);
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: all .2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .btn-cta-outline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+
+        /* FIXED: CTA outline button icon size */
+        .btn-cta-outline svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
+        /* FOOTER - Matching Home Page */
+        footer {
+            background: var(--green-dark);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 56px 0 32px;
+        }
+
+        .footer-brand p {
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.6);
+            max-width: 240px;
+        }
+
+        /* EXACT FOOTER SOCIAL SVGs FROM YOUR FILE */
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-socials a {
+            width: 32px;
+            height: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color .2s, background .2s;
+        }
+
+        .footer-socials a:hover {
+            border-color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-socials svg {
+            width: 14px;
+            height: 14px;
+            fill: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-col h4 {
+            font-size: 13px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 16px;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-col ul li a {
+            text-decoration: none;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            transition: color .2s;
+        }
+
+        .footer-col ul li a:hover {
+            color: white;
+        }
+
+        /* EXACT CONTACT SVG ICONS FROM YOUR FILE */
+        .contact-info {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 10px;
+        }
+
+        /* FIXED: Contact info icon size */
+        .contact-info li svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--green-accent);
+            fill: none;
+            stroke-width: 2;
+            flex-shrink: 0;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 24px;
+            text-align: center;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        /* ANIMATIONS - Matching Home Page */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp .7s ease both;
+        }
+
+        .delay-1 { animation-delay: .15s; }
+        .delay-2 { animation-delay: .3s; }
+
+        /* RESPONSIVE */
+        @media (max-width: 991px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero {
+                padding: 100px 0 50px;
+                text-align: center;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-image {
+                margin-top: 40px;
+            }
+
+            .features-list {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 32px;
+            }
+
+            .steps-container::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .comprehensive, .how-it-works, .faq, .reliability {
+                padding: 60px 0;
+            }
+
+            .cta-box {
+                padding: 40px 20px;
+            }
+
+            .cta-box h2 {
+                font-size: 28px;
+            }
+
+            footer {
+                padding: 40px 0 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV - Matching Home Page -->
+    <nav class="navbar-custom">
+        <div class="container h-100">
+            <div class="d-flex justify-content-between align-items-center h-100">
+                <a class="nav-logo" href="{% url 'home' %}">
+                    <img src="{% static 'images/leaflogo.png' %}" alt="ECO Track Logo">
+                    ECO Track
+                </a>
+                
+                <ul class="nav-links d-none d-lg-flex">
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'about' %}">About</a></li>
+                    <li><a class="active" href="{% url 'services' %}">Services</a></li>
+                    <li><a href="{% url 'reports' %}">Reports</a></li>
+                    <li><a href="{% url 'map' %}">Map</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+                
+                <!-- EXACT NAV SVG ICONS FROM YOUR ORIGINAL FILE -->
+                <div class="nav-icons">
+                    <a href="#">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M15.953 15.953C16.3191 15.5869 16.8981 15.5643 17.2909 15.8847L17.3671 15.953L21.7069 20.2929L21.7763 20.369C22.0963 20.7618 22.0729 21.3409 21.7069 21.7069C21.3409 22.0729 20.7618 22.0963 20.369 21.7763L20.2929 21.7069L15.953 17.3671L15.8847 17.2909C15.5643 16.8981 15.5869 16.3191 15.953 15.953Z" fill="#686583" />
+                            <path d="M18 11C18 7.13401 14.866 4 11 4C7.13401 4 4 7.13401 4 11C4 14.866 7.13401 18 11 18C14.866 18 18 14.866 18 11ZM20 11C20 15.9706 15.9706 20 11 20C6.02944 20 2 15.9706 2 11C2 6.02944 6.02944 2 11 2C15.9706 2 20 6.02944 20 11Z" fill="#686583" />
+                        </svg>
+                    </a>
+                    <a href="{% url 'login' %}">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M18 21V19C18 18.2044 17.6837 17.4415 17.1211 16.8789C16.6289 16.3867 15.9835 16.0829 15.2969 16.0146L15 16H9C8.20435 16 7.44152 16.3163 6.87891 16.8789C6.3163 17.4415 6 18.2044 6 19V21C6 21.5523 5.55228 22 5 22C4.44772 22 4 21.5523 4 21V19C4 17.6739 4.52716 16.4025 5.46484 15.4648C6.40253 14.5272 7.67392 14 9 14H15L15.248 14.0059C16.4838 14.0672 17.6561 14.5858 18.5352 15.4648C19.4728 16.4025 20 17.6739 20 19V21C20 21.5523 19.5523 22 19 22C18.4477 22 18 21.5523 18 21Z" fill="#686583" />
+                            <path d="M15 7C15 5.34315 13.6569 4 12 4C10.3431 4 9 5.34315 9 7C9 8.65685 10.3431 10 12 10C13.6569 10 15 8.65685 15 7ZM17 7C17 9.76142 14.7614 12 12 12C9.23858 12 7 9.76142 7 7C7 4.23858 9.23858 2 12 2C14.7614 2 17 4.23858 17 7Z" fill="#686583" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO - EXACT IMAGES FROM YOUR FILE -->
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 animate-fade-up">
+                    <div class="hero-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 8v4l3 3"/>
+                        </svg>
+                        Residential &amp; Commercial
+                    </div>
+                    <h1>Efficient Waste <span>Collection</span></h1>
+                    <p class="hero-description">Transforming urban sanitation with smart scheduling, real-time logistics, and sustainable disposal solutions for a cleaner tomorrow.</p>
+                    <div class="hero-buttons">
+                        <a href="#" class="btn-eco-primary">
+                            Get Started Today
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="9 18 15 12 9 6"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="btn-eco-outline">View Pricing</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 animate-fade-up delay-1">
+                    <!-- EXACT IMAGE FROM YOUR FILE -->
+                    <div class="hero-image">
+                        <img src="{% static 'images/waste-truck.webp' %}" alt="Waste Collection Truck">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RELIABILITY - EXACT DASHBOARD IMAGE FROM YOUR FILE -->
+    <section class="reliability">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 animate-fade-up">
+                    <h2>Redefining Reliability</h2>
+                    <p>We combine advanced technology with a deep commitment to environmental stewardship to provide waste management that actually works for you.</p>
+
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <div class="feature-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                    <polyline points="22 4 12 14.01 9 11.01"/>
+                                </svg>
+                                Residential Efficiency
+                            </div>
+                            <p>Reliable weekly pickups with automated notifications so you never miss a collection day again.</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                                    <path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/>
+                                </svg>
+                                Commercial Solutions
+                            </div>
+                            <p>Scalable waste management for businesses of all sizes, from small retail to large-scale industrial complexes.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 animate-fade-up delay-1">
+                    <!-- EXACT DASHBOARD IMAGE FROM YOUR FILE -->
+                    <div class="reliability-image">
+                        <img src="{% static 'images/dashboard.webp' %}" alt="Waste Management Dashboard">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPREHENSIVE - EXACT SVG ICONS FROM YOUR FILE -->
+    <section class="comprehensive">
+        <div class="container">
+            <p class="section-label animate-fade-up">Features</p>
+            <h2 class="animate-fade-up">Comprehensive Features</h2>
+            <p class="animate-fade-up delay-1">Designed to make waste management invisible, so you can focus on what matters.</p>
+
+            <div class="row g-4 mt-2">
+                <!-- Card 1 - EXACT SVG FROM YOUR FILE -->
+                <div class="col-md-6 col-lg-3 animate-fade-up delay-1">
+                    <div class="feature-card">
+                        <div class="feature-card-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                        </div>
+                        <h3>Smart Scheduling</h3>
+                        <p>Automated pickup reminders and flexible frequency options tailored to your household or business needs.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 - EXACT SVG FROM YOUR FILE -->
+                <div class="col-md-6 col-lg-3 animate-fade-up delay-1">
+                    <div class="feature-card">
+                        <div class="feature-card-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <h3>Real-time Tracking</h3>
+                        <p>Monitor our fleet and get precise ETAs for your collection via our integrated mobile tracking system.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 - EXACT SVG FROM YOUR FILE -->
+                <div class="col-md-6 col-lg-3 animate-fade-up delay-2">
+                    <div class="feature-card">
+                        <div class="feature-card-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                        </div>
+                        <h3>Hazardous Disposal</h3>
+                        <p>Certified handling for electronics, chemicals, and medical waste, ensuring safe and compliant processing.</p>
+                    </div>
+                </div>
+
+                <!-- Card 4 - EXACT SVG FROM YOUR FILE -->
+                <div class="col-md-6 col-lg-3 animate-fade-up delay-2">
+                    <div class="feature-card">
+                        <div class="feature-card-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="1" y="3" width="15" height="13" rx="1"/>
+                                <path d="M16 8h4l3 3v5h-7V8z"/>
+                                <circle cx="5.5" cy="18.5" r="2.5"/>
+                                <circle cx="18.5" cy="18.5" r="2.5"/>
+                            </svg>
+                        </div>
+                        <h3>Bulk Pickup</h3>
+                        <p>Convenient removal of oversized items like furniture and appliances with just a single click.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="animate-fade-up">How It Works</h2>
+            <p class="animate-fade-up delay-1">Three simple steps to a cleaner home and a greener community.</p>
+
+            <div class="steps-container animate-fade-up delay-2">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <h3>Sign Up</h3>
+                    <p>Create an account and choose a service plan that fits your volume and frequency requirements.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <h3>Schedule</h3>
+                    <p>Set your preferred pickup days and manage special requests through our intuitive dashboard.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <h3>We Collect</h3>
+                    <p>Our professional team arrives on time, utilizing quiet, eco-friendly fleet technology for collection.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ - EXACT SVG CHEVRON FROM YOUR FILE -->
+    <section class="faq">
+        <div class="container">
+            <h2 class="animate-fade-up">Common Questions</h2>
+            <p class="animate-fade-up delay-1">Everything you need to know about our waste collection services.</p>
+
+            <div class="faq-list animate-fade-up delay-2">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How is pricing calculated for waste collection?
+                        <!-- EXACT CHEVRON SVG FROM YOUR FILE -->
+                        <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="faq-answer">Pricing is based on three main factors: service frequency, container size, and waste type. We offer flat-rate monthly plans for standard residential service and volume-based pricing for commercial contracts.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What happens if a pickup is missed?
+                        <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="faq-answer">If we miss a pickup due to our error, we'll return within 24 hours at no extra charge. You can also report missed pickups instantly through our app for immediate resolution.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Which bins should I use for different waste types?
+                        <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="faq-answer">We provide color-coded bins: Green for organic waste, Blue for recyclables, and Gray for general waste. Detailed sorting guidelines are included in your welcome kit and available in our app.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Are there collection services on public holidays?
+                        <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="faq-answer">We observe major public holidays. If your pickup falls on a holiday, we'll collect on the next business day. You'll receive advance notifications for any schedule changes.</div>
+                </div>
+            </div>
+
+            <p class="faq-help animate-fade-up delay-2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+                Don't see your question? <a href="#">Visit our Help Center</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- CTA - Matching Home Page -->
+    <section class="cta-section">
+        <div class="cta-box animate-fade-up">
+            <h2>Ready to Experience Seamless Waste Management?</h2>
+            <p>Join thousands of residents and businesses who have switched to ECO Track for a cleaner, more efficient service.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn-cta-white">
+                    Request This Service
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                </a>
+                <a href="#" class="btn-cta-outline">
+                    Back to Services
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER - Matching Home Page with EXACT SVGs -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                
+                <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
+                    <div class="footer-brand">
+                        <a href="{% url 'home' %}" class="nav-logo mb-3" style="color: white;">
+                            <img src="{% static 'images/leaflogo.png' %}" alt="ECO Track Logo">
+                            ECO Track
+                        </a>
+                        <p>Leading the way in sustainable waste management and community environmental action since 2024.</p>
+                        <!-- EXACT FOOTER SOCIAL SVGs FROM YOUR FILE -->
+                        <div class="footer-socials">
+                            <a href="#"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+                            <a href="#"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg></a>
+                            <a href="#"><svg viewBox="0 0 24 24"><path d="M17 2H7a5 5 0 00-5 5v10a5 5 0 005 5h10a5 5 0 005-5V7a5 5 0 00-5-5zm3 15a3 3 0 01-3 3H7a3 3 0 01-3-3V7a3 3 0 013-3h10a3 3 0 013 3v10zm-9-9.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9zm0 7.5a3 3 0 110-6 3 3 0 010 6zm4.5-8a1 1 0 100 2 1 1 0 000-2z"/></svg></a>
+                            <a href="#"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zm2-7a2 2 0 110 4 2 2 0 010-4z"/></svg></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <div class="footer-col">
+                        <h4>Services</h4>
+                        <ul>
+                            <li><a href="#">Waste Collection</a></li>
+                            <li><a href="#">Recycling Centers</a></li>
+                            <li><a href="#">Hazardous Waste</a></li>
+                            <li><a href="#">Commercial Services</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <div class="footer-col">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="{% url 'about' %}">About Us</a></li>
+                            <li><a href="#">Our Impact</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="{% url 'contact' %}">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-col">
+                        <h4>Contact Us</h4>
+                        <!-- EXACT CONTACT SVG ICONS FROM YOUR FILE -->
+                        <ul class="contact-info">
+                            <li>
+                                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+                                1-800-ECO-TRCK
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                help@ecotrack.com
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                123 Green Way, Eco City
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="footer-bottom">
+                &copy; 2026 ECO Track Services. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- FAQ Toggle Script -->
+    <script>
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+    </script>
+
+</body>
+</html>

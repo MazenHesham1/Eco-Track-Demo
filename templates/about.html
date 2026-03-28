@@ -1,0 +1,1158 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About ECO Track - Sustainable Waste Management</title>
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #2D8A3E;
+            --dark-green: #1F5F2A;
+            --light-green: #E8F5E9;
+            --accent-green: #4CAF50;
+            --text-dark: #1A1A1A;
+            --text-body: #333333;
+            --text-light: #666666;
+            --white: #FFFFFF;
+            --gray-bg: #F8FAF8;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --shadow-hover: rgba(0, 0, 0, 0.15);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-body);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* ── NAVIGATION ── */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            height: 68px;
+            background: var(--white);
+            box-shadow: 0 2px 10px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .nav-logo svg { width: 38px; height: 38px; flex-shrink: 0; }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-body);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 2px;
+            background: var(--primary-green);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active { color: var(--primary-green); }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after { width: 100%; }
+
+        .nav-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .nav-icon {
+            width: 22px; height: 22px;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: color 0.3s ease;
+        }
+
+        .nav-icon:hover { color: var(--primary-green); }
+
+        /* Hamburger — hidden on desktop */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+            background: none;
+            border: none;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 24px; height: 2px;
+            background: var(--text-dark);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            position: relative;
+            padding: 5rem 5% 4rem;
+            background: linear-gradient(135deg, var(--light-green) 0%, var(--white) 100%);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .hero-bg-shape {
+            position: absolute;
+            top: -50%; right: -10%;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(45,138,62,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .hero-bg-shape-2 {
+            position: absolute;
+            bottom: -30%; left: -5%;
+            width: 350px; height: 350px;
+            background: radial-gradient(circle, rgba(76,175,80,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 6s ease-in-out infinite reverse;
+            pointer-events: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1);    opacity: 0.6; }
+            50%       { transform: scale(1.12); opacity: 0.3; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0);    }
+            50%       { transform: translateY(-16px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--white);
+            padding: 0.45rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--primary-green);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            color: var(--primary-green);
+            margin-bottom: 1.25rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--text-body);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.85;
+        }
+
+        /* ── SECTIONS ── */
+        .section-wrapper      { width: 100%; }
+        .section-wrapper.alt  { background: var(--gray-bg); }
+
+        .section {
+            padding: 4.5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.6rem, 3vw, 2.4rem);
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .section-header p {
+            font-size: 1.075rem;
+            color: var(--text-light);
+            max-width: 580px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* ── CONTENT BLOCKS ── */
+        .content-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .content-block.reverse          { direction: rtl; }
+        .content-block.reverse > *      { direction: ltr; }
+
+        .content-text h3 {
+            font-size: clamp(1.4rem, 2.5vw, 2rem);
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .content-text p {
+            font-size: 1.075rem;
+            line-height: 1.9;
+            color: var(--text-body);
+            margin-bottom: 1.25rem;
+        }
+
+        .content-text p:last-child { margin-bottom: 0; }
+
+        .content-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .visual-circle {
+            width: min(300px, 80vw);
+            height: min(300px, 80vw);
+            background: linear-gradient(135deg, var(--light-green) 0%, var(--white) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+
+        .visual-icon { width: 110px; height: 110px; color: var(--primary-green); }
+
+        .floating-elements {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .float-item {
+            position: absolute;
+            background: var(--white);
+            padding: 0.5rem 0.85rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px var(--shadow);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--primary-green);
+            white-space: nowrap;
+            animation: float 3s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .float-item svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+            color: var(--primary-green);
+        }
+
+        .float-item:nth-child(1) { top: 10%;  right: -5%;  animation-delay: 0s; }
+        .float-item:nth-child(2) { bottom: 15%; left: -5%; animation-delay: 1s; }
+        .float-item:nth-child(3) { top: 48%;  right: -12%; animation-delay: 2s; }
+
+        /* ── CORE VALUES ── */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .value-card {
+            background: var(--white);
+            padding: 2.5rem 1.75rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(45,138,62,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--primary-green), var(--accent-green));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .value-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px var(--shadow-hover); }
+        .value-card:hover::before { transform: scaleX(1); }
+
+        .value-icon {
+            width: 72px; height: 72px;
+            margin: 0 auto 1.5rem;
+            background: var(--light-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-green);
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover .value-icon {
+            background: var(--primary-green);
+            color: var(--white);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .value-card h3 { font-size: 1.3rem; color: var(--text-dark); margin-bottom: 0.75rem; font-weight: 700; }
+        .value-card p  { font-size: 1rem; line-height: 1.8; color: var(--text-light); }
+
+        /* ── TEAM ── */
+        .team-section {
+            background: linear-gradient(180deg, var(--light-green) 0%, var(--white) 100%);
+            padding: 5rem 5%;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 2.5rem auto 0;
+        }
+
+        .team-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: all 0.4s ease;
+        }
+
+        .team-card:hover { transform: translateY(-10px); box-shadow: 0 25px 50px var(--shadow-hover); }
+
+        .team-image-wrapper { position: relative; height: 240px; overflow: hidden; }
+
+        .team-image { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .team-card:hover .team-image { transform: scale(1.08); }
+
+        .team-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(to top, rgba(45,138,62,0.92), transparent);
+            padding: 2rem 1.5rem 1.25rem;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+        }
+
+        .team-card:hover .team-overlay { opacity: 1; }
+
+        .social-link {
+            width: 38px; height: 38px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-green);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            transform: translateY(16px);
+            opacity: 0;
+        }
+
+        .team-card:hover .social-link                  { transform: translateY(0); opacity: 1; }
+        .team-card:hover .social-link:nth-child(1)     { transition-delay: 0.08s; }
+        .team-card:hover .social-link:nth-child(2)     { transition-delay: 0.16s; }
+        .team-card:hover .social-link:nth-child(3)     { transition-delay: 0.24s; }
+        .social-link:hover                             { background: var(--primary-green); color: var(--white); }
+
+        .team-info { padding: 1.25rem 1rem; text-align: center; }
+        .team-info h4 { font-size: 1.1rem; color: var(--text-dark); margin-bottom: 0.3rem; font-weight: 700; }
+        .team-info p  { color: var(--primary-green); font-weight: 600; font-size: 0.875rem; }
+
+        /* ── CTA BUTTON ── */
+        .cta-container { text-align: center; margin-top: 3.5rem; }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+            color: var(--white);
+            padding: 1.1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            box-shadow: 0 8px 28px rgba(45,138,62,0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover              { transform: translateY(-3px) scale(1.04); box-shadow: 0 14px 36px rgba(45,138,62,0.4); }
+        .btn-primary:hover::before      { left: 100%; }
+        .btn-primary:active             { transform: translateY(-1px) scale(1.02); }
+
+        /* ── FOOTER ── */
+        .footer {
+            background: linear-gradient(135deg, var(--dark-green) 0%, #1a4d22 100%);
+            color: var(--white);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.8);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            max-width: 280px;
+        }
+
+        .footer-contact { margin-top: 1.5rem; }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            color: rgba(255,255,255,0.85);
+            font-size: 0.9rem;
+        }
+
+        .footer-social { display: flex; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap; }
+
+        .social-icon {
+            width: 38px; height: 38px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover { background: var(--white); color: var(--primary-green); transform: translateY(-3px); }
+
+        .footer-column h4 { font-size: 1rem; margin-bottom: 1.25rem; color: var(--white); font-weight: 600; }
+
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 0.65rem; }
+        .footer-links a {
+            color: rgba(255,255,255,0.75);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .footer-links a:hover { color: var(--white); transform: translateX(5px); }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.75rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            color: rgba(255,255,255,0.55);
+            font-size: 0.85rem;
+        }
+
+        .footer-bottom-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+        .footer-bottom-links a { color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.3s ease; }
+        .footer-bottom-links a:hover { color: var(--white); }
+
+        /* ── RESPONSIVE ── */
+
+        /* Tablet ≤ 992px */
+        @media (max-width: 992px) {
+            .content-block {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+                text-align: center;
+            }
+
+            .content-block.reverse { direction: ltr; }
+            .content-visual        { justify-content: center; }
+            .float-item:nth-child(3) { display: none; }
+
+            .values-grid { grid-template-columns: 1fr 1fr; }
+            .team-grid   { grid-template-columns: repeat(2, 1fr); }
+            .footer-content { grid-template-columns: 1fr 1fr; gap: 2rem; }
+        }
+
+        /* Mobile ≤ 640px */
+        @media (max-width: 640px) {
+            .nav-links { display: none; }
+
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 68px; left: 0; right: 0;
+                background: var(--white);
+                padding: 1.25rem 5%;
+                box-shadow: 0 8px 20px var(--shadow);
+                gap: 1rem;
+                z-index: 999;
+            }
+
+            .nav-toggle { display: flex; }
+
+            .hero    { padding: 3.5rem 5% 3rem; }
+            .section { padding: 3rem 5%; }
+
+            .values-grid  { grid-template-columns: 1fr; }
+            .team-grid    { grid-template-columns: 1fr; max-width: 320px; margin-inline: auto; }
+            .team-image-wrapper { height: 220px; }
+            .float-item   { display: none; }
+
+            .footer-content { grid-template-columns: 1fr; gap: 2rem; }
+
+            .footer-bottom     { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+            .footer-bottom-links { gap: 1rem; }
+
+            .btn-primary { width: 100%; justify-content: center; }
+        }
+
+        /* Extra small ≤ 380px */
+        @media (max-width: 380px) {
+            .navbar { padding: 0 4%; }
+            .hero h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ── NAVIGATION ── -->
+    <nav class="navbar">
+
+        <a href="{% url 'home' %}" class="nav-logo">
+            <img src="{% static 'images/leaflogo.png' %}"
+                 alt="ECO Track logo"
+                 width="38" height="38"
+                 style="object-fit:contain;flex-shrink:0;">
+            ECO Track
+        </a>
+
+        <!-- Hamburger (shown on mobile) -->
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'about' %}" class="active">About</a></li>
+            <li><a href="{% url 'services' %}">Services</a></li>
+            <li><a href="{% url 'reports' %}">Reports</a></li>
+            <li><a href="{% url 'map' %}">Map</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="Search">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="Account">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+            </svg>
+        </div>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <section class="hero">
+        <div class="hero-bg-shape"  aria-hidden="true"></div>
+        <div class="hero-bg-shape-2" aria-hidden="true"></div>
+
+        <div class="hero-content">
+            <div class="hero-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm0 0c0 6-4 10-10 10"/>
+                </svg>
+                Sustainable Future
+            </div>
+
+            <h1>About ECO Track</h1>
+
+            <p>
+                Learn about our commitment to sustainable waste management and how
+                we're making a difference for a cleaner, greener planet through
+                innovation and community engagement.
+            </p>
+            <!-- Stats row removed as requested -->
+        </div>
+    </section>
+
+    <!-- ── MISSION ── -->
+    <div class="section-wrapper">
+        <div class="section">
+            <div class="content-block">
+                <div class="content-text">
+                    <h3>Our Mission</h3>
+                    <p><strong>Pioneering Sustainable Waste Management</strong></p>
+                    <p>
+                        Our project is to revolutionize waste control via revolutionary, handy,
+                        and green answers. We empower groups and individuals to take part actively
+                        in recycling and right waste disposal, fostering a culture of environmental
+                        responsibility that spans generations.
+                    </p>
+                    <p>
+                        Through cutting-edge technology and community-driven initiatives, we're
+                        building a future where waste is not just managed, but transformed into
+                        valuable resources.
+                    </p>
+                </div>
+
+                <div class="content-visual">
+                    <div class="visual-circle">
+                        <svg class="visual-icon" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                        <div class="floating-elements" aria-hidden="true">
+                            <!-- Recycling -->
+                            <div class="float-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/>
+                                    <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4-4.64 4.36A9 9 0 0 1 3.51 15"/>
+                                </svg>
+                                Recycling
+                            </div>
+                            <!-- Leaf / Green -->
+                            <div class="float-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm0 0c0 6-4 10-10 10"/>
+                                </svg>
+                                Green
+                            </div>
+                            <!-- Lightbulb / Innovation -->
+                            <div class="float-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9.663 17h4.673M12 3v1m6.364 1.636-.707.707M21 12h-1M4 12H3m3.343-5.657-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                </svg>
+                                Innovation
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── VISION (reversed layout) ── -->
+    <div class="section-wrapper alt">
+        <div class="section">
+            <div class="content-block reverse">
+                <div class="content-text">
+                    <h3>Our Vision</h3>
+                    <p><strong>A World Free from Waste</strong></p>
+                    <p>
+                        We imagine a future where waste is minimized, resources are customized,
+                        and each community thrives in a healthy environment. ECO Track strives to
+                        be a leading catalyst in global waste reduction and sustainable living.
+                    </p>
+                    <p>
+                        By 2030, we aim to achieve zero-landfill status for recyclable materials
+                        and create a circular economy model that can be replicated worldwide.
+                    </p>
+                </div>
+
+                <div class="content-visual">
+                    <div class="visual-circle" style="background:linear-gradient(135deg,#E3F2FD 0%,var(--white) 100%);">
+                        <svg class="visual-icon" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.5"
+                             style="color:#1976D2" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+                            <path d="M2 12h20"/>
+                        </svg>
+                        <div class="floating-elements" aria-hidden="true">
+                            <!-- Globe / Global -->
+                            <div class="float-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+                                    <path d="M2 12h20"/>
+                                </svg>
+                                Global
+                            </div>
+                            <!-- Target / Zero Waste -->
+                            <div class="float-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <circle cx="12" cy="12" r="6"/>
+                                    <circle cx="12" cy="12" r="2"/>
+                                </svg>
+                                Zero Waste
+                            </div>
+                            <!-- Rocket / Future -->
+                            <div class="float-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+                                    <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+                                    <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+                                    <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+                                </svg>
+                                Future
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── ENVIRONMENTAL GOALS ── -->
+    <div class="section-wrapper">
+        <div class="section">
+            <div class="content-block">
+                <div class="content-text">
+                    <h3>Environmental Goals</h3>
+                    <p><strong>Driving Real Ecological Impact</strong></p>
+                    <p>
+                        Our key environmental goals include achieving zero-landfill for recyclable
+                        materials, significantly reducing carbon emissions from waste transportation,
+                        and educating over a million people annually on best recycling practices.
+                    </p>
+                    <p>
+                        We are committed to measurable, positive change that you can track in
+                        real-time through our innovative reporting dashboard.
+                    </p>
+                </div>
+
+                <div class="content-visual">
+                    <div class="visual-circle" style="background:linear-gradient(135deg,#FFF3E0 0%,var(--white) 100%);">
+                        <svg class="visual-icon" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.5"
+                             style="color:#F57C00" aria-hidden="true">
+                            <path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/>
+                            <rect x="2" y="8" width="20" height="8" rx="2"/>
+                        </svg>
+                        <div class="floating-elements" aria-hidden="true">
+                            <!-- Bar chart / Data -->
+                            <div class="float-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="18" y1="20" x2="18" y2="10"/>
+                                    <line x1="12" y1="20" x2="12" y2="4"/>
+                                    <line x1="6"  y1="20" x2="6"  y2="14"/>
+                                    <line x1="2"  y1="20" x2="22" y2="20"/>
+                                </svg>
+                                Data
+                            </div>
+                            <!-- Leaf / Impact -->
+                            <div class="float-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm0 0c0 6-4 10-10 10"/>
+                                </svg>
+                                Impact
+                            </div>
+                            <!-- Trending up / Growth -->
+                            <div class="float-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                                    <polyline points="17 6 23 6 23 12"/>
+                                </svg>
+                                Growth
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── CORE VALUES ── -->
+    <div class="section-wrapper alt">
+        <div class="section">
+            <div class="section-header">
+                <h2>Our Core Values</h2>
+                <p>The principles that guide every decision we make and every action we take toward a sustainable future.</p>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                    </div>
+                    <h3>Integrity</h3>
+                    <p>Upholding the highest standards of honesty and transparency in all our operations and interactions with stakeholders.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M9.663 17h4.673M12 3v1m6.364 1.636-.707.707M21 12h-1M4 12H3m3.343-5.657-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                    </div>
+                    <h3>Innovation</h3>
+                    <p>Continuously seeking and implementing new technologies and methods to improve waste management efficiency.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <h3>Community</h3>
+                    <p>Engaging and empowering communities to be active participants in creating a cleaner environment for everyone.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── MEET THE TEAM ── -->
+    <section class="team-section">
+        <div class="section-header">
+            <h2>Meet Our Team</h2>
+            <p>Dedicated professionals working tirelessly to create a sustainable future for our planet.</p>
+        </div>
+
+        <div class="team-grid">
+
+            {% comment %} Alice Johnson {% endcomment %}
+            <div class="team-card">
+                <div class="team-image-wrapper">
+                    <img src="{% static 'images/person.jpg' %}"
+                         onerror="this.src='https://ui-avatars.com/api/?name=Alice+Johnson&background=E8F5E9&color=2D8A3E&size=300'"
+                         alt="Alice Johnson" class="team-image" loading="lazy">
+                    <div class="team-overlay">
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7H10v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Email">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h4>Alice Johnson</h4>
+                    <p>CEO &amp; Founder</p>
+                </div>
+            </div>
+
+            {% comment %} Robert Smith {% endcomment %}
+            <div class="team-card">
+                <div class="team-image-wrapper">
+                    <img src="{% static 'images/person2.jpg' %}"
+                         onerror="this.src='https://ui-avatars.com/api/?name=Robert+Smith&background=E8F5E9&color=2D8A3E&size=300'"
+                         alt="Robert Smith" class="team-image" loading="lazy">
+                    <div class="team-overlay">
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7H10v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Email">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h4>Robert Smith</h4>
+                    <p>Head of Operations</p>
+                </div>
+            </div>
+
+            {% comment %} Emily Chen {% endcomment %}
+            <div class="team-card">
+                <div class="team-image-wrapper">
+                    <img src="{% static 'images/person3.jpg' %}"
+                         onerror="this.src='https://ui-avatars.com/api/?name=Emily+Chen&background=E8F5E9&color=2D8A3E&size=300'"
+                         alt="Emily Chen" class="team-image" loading="lazy">
+                    <div class="team-overlay">
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7H10v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Email">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h4>Emily Chen</h4>
+                    <p>Environmental Lead</p>
+                </div>
+            </div>
+
+            {% comment %} David Green {% endcomment %}
+            <div class="team-card">
+                <div class="team-image-wrapper">
+                    <img src="{% static 'images/person4.jpg' %}"
+                         onerror="this.src='https://ui-avatars.com/api/?name=David+Green&background=E8F5E9&color=2D8A3E&size=300'"
+                         alt="David Green" class="team-image" loading="lazy">
+                    <div class="team-overlay">
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7H10v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Email">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h4>David Green</h4>
+                    <p>Community Engagement</p>
+                </div>
+            </div>
+
+        </div>
+
+  
+        <div class="cta-container">
+            <form method="get" action="{% url 'contact' %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn-primary">
+                    Contact Our Team
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <line x1="22" y1="2" x2="11" y2="13"/>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer class="footer">
+        <div class="footer-content">
+
+            <div class="footer-brand">
+                <h3>
+                    <img src="{% static 'images/leaflogo.png' %}"
+                         alt="ECO Track logo"
+                         width="28" height="28"
+                         style="object-fit:contain;filter:brightness(0) invert(1);flex-shrink:0;">
+                    ECO Track
+                </h3>
+                <p>A sustainable solution for waste management and recycling for a greener future. Join us in making a difference.</p>
+
+                <div class="footer-contact">
+                    <div class="contact-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                        hello@ecotrack.com
+                    </div>
+                    <div class="contact-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                        +1 (555) 123-4567
+                    </div>
+                    <div class="contact-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        123 Green Street, Eco City
+                    </div>
+                </div>
+
+                <div class="footer-social">
+                    <a href="#" class="social-icon" aria-label="Facebook">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="Twitter">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="Instagram">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="LinkedIn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7H10v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'about' %}">About Us</a></li>
+                    <li><a href="{% url 'services' %}">Services</a></li>
+                    <li><a href="{% url 'reports' %}">Reports</a></li>
+                    <li><a href="{% url 'map' %}">Map</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Recycling Guide</a></li>
+                    <li><a href="#">Waste Management Tips</a></li>
+                    <li><a href="#">Partners</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                    <li><a href="#">Accessibility</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 ECO Track. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const navToggle = document.getElementById('navToggle');
+        const navLinks  = document.getElementById('navLinks');
+
+        navToggle.addEventListener('click', () => {
+            const open = navLinks.classList.toggle('open');
+            navToggle.setAttribute('aria-expanded', open);
+        });
+
+        navLinks.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                navToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+        document.addEventListener('click', e => {
+            if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
+                navLinks.classList.remove('open');
+                navToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    </script>
+
+</body>
+</html>

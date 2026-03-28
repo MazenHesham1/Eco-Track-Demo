@@ -1,0 +1,1723 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Locations – ECO Track</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --g900: #0d2b14;
+            --g800: #1F5F2A;
+            --g700: #2D8A3E;
+            --g600: #3a9e4e;
+            --g400: #4CAF50;
+            --g200: #c8eacc;
+            --g100: #e8f5e9;
+            --g50: #f4fbf5;
+
+            --amber: #f59e0b;
+            --blue: #3b82f6;
+            --red: #ef4444;
+
+            --text-dark: #111c14;
+            --text-body: #2e4038;
+            --text-muted: #5a7265;
+            --white: #ffffff;
+
+            --shadow-xs: 0 1px 4px rgba(0, 0, 0, .06);
+            --shadow-sm: 0 2px 12px rgba(0, 0, 0, .08);
+            --shadow-md: 0 8px 28px rgba(0, 0, 0, .12);
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, .16);
+
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --transition: .25s cubic-bezier(.4, 0, .2, 1);
+
+            --sidebar-w: 360px;
+            --nav-h: 66px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--white);
+            color: var(--text-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* NAV - Clean white style */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            height: var(--nav-h);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            background: rgba(255, 255, 255, .98);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, .07);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .nav-logo img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+        }
+
+        .nav-logo span {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.35rem;
+            color: var(--g700);
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: .9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: color var(--transition);
+            position: relative;
+        }
+
+        .nav-links a.active {
+            color: var(--g700);
+            font-weight: 600;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--g700);
+            border-radius: 2px;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: .8rem;
+            align-items: center;
+        }
+
+        .nav-icon-btn {
+            width: 36px;
+            height: 36px;
+            border: none;
+            cursor: pointer;
+            background: none;
+            color: var(--text-muted);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background var(--transition), color var(--transition);
+        }
+
+        .nav-icon-btn:hover {
+            background: var(--g100);
+            color: var(--g700);
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--text-dark);
+            border-radius: 2px;
+            transition: all var(--transition);
+        }
+
+        /* MAIN LAYOUT - No hero, map directly under nav */
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr var(--sidebar-w);
+            height: calc(100vh - var(--nav-h));
+            min-height: 600px;
+        }
+
+        /* MAP PANEL */
+        .map-panel {
+            position: relative;
+            background: #e8ede9;
+            overflow: hidden;
+        }
+
+        #leaflet-map {
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* Locations count badge - top left */
+        .map-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            z-index: 800;
+            background: rgba(255, 255, 255, .98);
+            border-radius: var(--radius-sm);
+            padding: .6rem 1rem;
+            box-shadow: var(--shadow-sm);
+            font-size: .8rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(0, 0, 0, .06);
+        }
+
+        .map-badge span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--g700);
+            color: var(--white);
+            font-size: .75rem;
+            font-weight: 700;
+        }
+
+        /* Legend - bottom left */
+        .map-legend {
+            position: absolute;
+            bottom: 14px;
+            left: 14px;
+            z-index: 800;
+            background: rgba(255, 255, 255, .98);
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            box-shadow: var(--shadow-sm);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(0, 0, 0, .06);
+            min-width: 140px;
+        }
+
+        .map-legend h6 {
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: .6rem;
+        }
+
+        .legend-row {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            font-size: .8rem;
+            color: var(--text-dark);
+            margin-bottom: .4rem;
+        }
+
+        .legend-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* Custom markers */
+        .custom-marker {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+            cursor: pointer;
+            transition: transform .2s;
+        }
+
+        .custom-marker:hover {
+            transform: scale(1.1);
+        }
+
+        .custom-marker svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .marker-recycle {
+            background: #2D8A3E;
+        }
+
+        .marker-collect {
+            background: #1976D2;
+        }
+
+        .marker-dropoff {
+            background: #F57C00;
+        }
+
+        .marker-ewaste {
+            background: #7B1FA2;
+        }
+
+        /* Detail card floating */
+        .detail-card {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            z-index: 850;
+            width: 280px;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            transform: translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition), transform var(--transition);
+            border: 1px solid rgba(0, 0, 0, .07);
+        }
+
+        .detail-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+
+        .detail-card-img {
+            width: 100%;
+            height: 100px;
+            background: var(--g100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .detail-card-img svg {
+            width: 40px;
+            height: 40px;
+            color: var(--g700);
+            opacity: .4;
+        }
+
+        .detail-card-body {
+            padding: 1rem;
+        }
+
+        .detail-type-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .35rem;
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            padding: .25rem .6rem;
+            border-radius: 100px;
+            margin-bottom: .5rem;
+        }
+
+        .detail-card-body h4 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-bottom: .3rem;
+        }
+
+        .detail-meta {
+            display: flex;
+            flex-direction: column;
+            gap: .2rem;
+            margin-bottom: .6rem;
+        }
+
+        .detail-meta-row {
+            display: flex;
+            align-items: flex-start;
+            gap: .4rem;
+            font-size: .78rem;
+            color: var(--text-muted);
+        }
+
+        .detail-meta-row svg {
+            width: 12px;
+            height: 12px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .materials-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .25rem;
+            margin-bottom: .6rem;
+        }
+
+        .material-tag {
+            font-size: .65rem;
+            font-weight: 600;
+            padding: .15rem .5rem;
+            border-radius: 100px;
+            background: var(--g100);
+            color: var(--g700);
+            border: 1px solid var(--g200);
+        }
+
+        .detail-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .4rem;
+        }
+
+        .btn-dir {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .3rem;
+            padding: .5rem;
+            border-radius: var(--radius-sm);
+            font-size: .75rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            transition: all var(--transition);
+        }
+
+        .btn-dir svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        .btn-dir.primary {
+            background: var(--g700);
+            color: var(--white);
+        }
+
+        .btn-dir.primary:hover {
+            background: var(--g800);
+        }
+
+        .btn-dir.secondary {
+            background: var(--g100);
+            color: var(--g700);
+            border: 1px solid var(--g200);
+        }
+
+        .detail-close {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, .4);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+
+        .detail-close:hover {
+            background: rgba(0, 0, 0, .6);
+        }
+
+        .detail-close svg {
+            width: 10px;
+            height: 10px;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            background: var(--white);
+            border-left: 1px solid #e5ece6;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .search-box {
+            padding: 1.2rem;
+            border-bottom: 1px solid #eef3ef;
+        }
+
+        .search-input-wrap {
+            position: relative;
+            margin-bottom: .6rem;
+        }
+
+        .search-input-wrap svg {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            color: var(--text-muted);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: .8rem 1rem .8rem 2.5rem;
+            border: 1.5px solid #e5ece6;
+            border-radius: var(--radius-md);
+            font-family: 'DM Sans', sans-serif;
+            font-size: .9rem;
+            color: var(--text-dark);
+            background: var(--white);
+            outline: none;
+            transition: border-color var(--transition);
+        }
+
+        .search-input:focus {
+            border-color: var(--g700);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-actions {
+            display: flex;
+            gap: .5rem;
+        }
+
+        .sbtn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .4rem;
+            padding: .6rem .8rem;
+            border-radius: var(--radius-sm);
+            font-family: 'DM Sans', sans-serif;
+            font-size: .8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            flex: 1;
+        }
+
+        .sbtn svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .sbtn-locate {
+            background: var(--g700);
+            color: var(--white);
+            border: none;
+        }
+
+        .sbtn-locate:hover {
+            background: var(--g800);
+        }
+
+        .sbtn-reset {
+            background: var(--white);
+            color: var(--text-muted);
+            border: 1.5px solid #e5ece6;
+        }
+
+        .sbtn-reset:hover {
+            border-color: var(--g700);
+            color: var(--g700);
+        }
+
+        /* Filter bar */
+        .filter-bar {
+            padding: .8rem 1.2rem;
+            border-bottom: 1px solid #eef3ef;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .filter-label {
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .sort-select {
+            padding: .4rem .8rem;
+            border: 1.5px solid #e5ece6;
+            border-radius: var(--radius-sm);
+            font-family: 'DM Sans', sans-serif;
+            font-size: .8rem;
+            color: var(--text-dark);
+            background: var(--white);
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* Filter chips */
+        .filter-chips {
+            padding: 1rem 1.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+            border-bottom: 1px solid #eef3ef;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            padding: .4rem .9rem;
+            border-radius: 100px;
+            font-size: .78rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            background: var(--g100);
+            color: var(--text-muted);
+            transition: all var(--transition);
+            user-select: none;
+        }
+
+        .chip-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .chip.active {
+            color: var(--white);
+        }
+
+        .chip.active.c-recycle {
+            background: #2D8A3E;
+        }
+
+        .chip.active.c-collect {
+            background: #1976D2;
+        }
+
+        .chip.active.c-dropoff {
+            background: #F57C00;
+        }
+
+        .chip.active.c-ewaste {
+            background: #7B1FA2;
+        }
+
+        .chip:not(.active) {
+            opacity: 0.6;
+        }
+
+        /* Locations list */
+        .locations-header {
+            padding: .8rem 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #eef3ef;
+        }
+
+        .locations-header h3 {
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .locations-count {
+            font-size: .8rem;
+            color: var(--g700);
+            font-weight: 600;
+        }
+
+        .locations-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: .5rem;
+        }
+
+        .locations-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .locations-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .locations-list::-webkit-scrollbar-thumb {
+            background: #d1e0d3;
+            border-radius: 3px;
+        }
+
+        /* Location card */
+        .loc-card {
+            background: var(--white);
+            border: 1.5px solid transparent;
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            margin-bottom: .5rem;
+            cursor: pointer;
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loc-card:hover,
+        .loc-card.selected {
+            border-color: var(--g400);
+            box-shadow: var(--shadow-sm);
+            background: var(--g50);
+        }
+
+        .loc-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: .4rem;
+        }
+
+        .loc-type-badge {
+            font-size: .65rem;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            padding: .2rem .5rem;
+            border-radius: 100px;
+        }
+
+        .open-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .3rem;
+            font-size: .7rem;
+            font-weight: 600;
+            padding: .15rem .5rem;
+            border-radius: 100px;
+        }
+
+        .open-badge.open {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .open-badge.closed {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .open-badge-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+        }
+
+        .open-badge.open .open-badge-dot {
+            background: #16a34a;
+        }
+
+        .open-badge.closed .open-badge-dot {
+            background: #dc2626;
+        }
+
+        .loc-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-bottom: .2rem;
+            font-weight: 600;
+        }
+
+        .loc-addr {
+            font-size: .8rem;
+            color: var(--text-muted);
+            margin-bottom: .4rem;
+            line-height: 1.4;
+        }
+
+        .loc-meta-row {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            margin-bottom: .4rem;
+            flex-wrap: wrap;
+        }
+
+        .loc-distance {
+            font-size: .75rem;
+            font-weight: 600;
+            color: var(--g700);
+        }
+
+        .loc-hours {
+            font-size: .75rem;
+            color: var(--text-muted);
+        }
+
+        .loc-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .3rem;
+            margin-bottom: .6rem;
+        }
+
+        .loc-tag {
+            font-size: .7rem;
+            font-weight: 500;
+            padding: .15rem .5rem;
+            border-radius: 100px;
+            background: var(--g100);
+            color: var(--g700);
+        }
+
+        .loc-actions {
+            display: flex;
+            gap: .4rem;
+        }
+
+        .loc-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .3rem;
+            padding: .5rem;
+            border-radius: var(--radius-sm);
+            font-family: 'DM Sans', sans-serif;
+            font-size: .75rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all var(--transition);
+        }
+
+        .loc-btn.primary {
+            background: var(--g700);
+            color: var(--white);
+        }
+
+        .loc-btn.primary:hover {
+            background: var(--g800);
+        }
+
+        .loc-btn.secondary {
+            background: var(--white);
+            color: var(--g700);
+            border: 1.5px solid var(--g200);
+        }
+
+        .nearest-ribbon {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--amber);
+            color: #fff;
+            font-size: .6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: .2rem .5rem;
+            border-radius: 0 var(--radius-md) 0 var(--radius-sm);
+        }
+
+        /* FOOTER - Dark green like screenshot */
+        .footer {
+            background: linear-gradient(135deg, #1a4d22 0%, #0d2b14 100%);
+            color: var(--white);
+            padding: 3rem 5% 1.5rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand img {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+        }
+
+        .footer-brand span {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.4rem;
+            color: white;
+        }
+
+        .footer-desc {
+            color: rgba(255, 255, 255, .7);
+            line-height: 1.7;
+            font-size: .9rem;
+            max-width: 280px;
+            margin-bottom: 1rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: .6rem;
+        }
+
+        .fsocial {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: all var(--transition);
+        }
+
+        .fsocial:hover {
+            background: var(--white);
+            color: var(--g800);
+        }
+
+        .fsocial svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .footer-col h4 {
+            font-size: .85rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: .5rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, .65);
+            text-decoration: none;
+            font-size: .85rem;
+            transition: color var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, .1);
+            padding-top: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: .8rem;
+            color: rgba(255, 255, 255, .5);
+        }
+
+        /* List view */
+        .list-view-panel {
+            display: none;
+            padding: 2rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .list-view-panel.active {
+            display: block;
+        }
+
+        .list-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.25rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            :root {
+                --sidebar-w: 320px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                grid-template-rows: 50vh auto;
+                height: auto;
+            }
+
+            .sidebar {
+                border-left: none;
+                border-top: 1px solid #e5ece6;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: var(--nav-h);
+                left: 0;
+                right: 0;
+                background: rgba(255, 255, 255, .98);
+                padding: 1rem 5%;
+                flex-direction: column;
+                gap: 1rem;
+                box-shadow: var(--shadow-md);
+                z-index: 899;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .main-container {
+                grid-template-rows: 45vh auto;
+            }
+
+            .detail-card {
+                width: calc(100% - 28px);
+                max-width: 300px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                text-align: center;
+            }
+
+            .footer-brand {
+                justify-content: center;
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-container {
+                grid-template-rows: 40vh auto;
+            }
+
+            .detail-card {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                width: 100%;
+                max-width: 100%;
+                border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            }
+
+            .filter-chips {
+                gap: .3rem;
+            }
+
+            .chip {
+                padding: .3rem .6rem;
+                font-size: .7rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav class="navbar">
+        <a href="{% url 'home' %}" class="nav-logo">
+            <img src="{% static 'images/leaflogo.png' %}" alt="ECO Track">
+            <span>ECO Track</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="{% url 'services' %}">Services</a></li>
+            <li><a href="{% url 'reports' %}">Reports</a></li>
+            <li><a href="{% url 'map' %}" class="active">Map</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button class="nav-icon-btn" aria-label="Search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                </svg>
+            </button>
+            <button class="nav-icon-btn" aria-label="Account">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MAIN - Map directly under nav, no hero -->
+    <div class="main-container" id="mapView">
+
+        <!-- MAP -->
+        <div class="map-panel">
+            <div id="leaflet-map"></div>
+
+            <div class="map-badge">
+                <span id="visibleCount">0</span>
+                <span class="locations-count" id="sidebarLocationCount">0 found</span>
+            </div>
+
+            <div class="map-legend">
+                <h6>Legend</h6>
+                <div class="legend-row">
+                    <div class="legend-dot" style="background:#2D8A3E;"></div>
+                    Recycling Center
+                </div>
+                <div class="legend-row">
+                    <div class="legend-dot" style="background:#1976D2;"></div>
+                    Collection Point
+                </div>
+                <div class="legend-row">
+                    <div class="legend-dot" style="background:#F57C00;"></div>
+                    Drop-off Zone
+                </div>
+                <div class="legend-row">
+                    <div class="legend-dot" style="background:#7B1FA2;"></div>
+                    E-Waste Center
+                </div>
+            </div>
+
+            <div class="detail-card" id="detailCard">
+                <button class="detail-close" id="detailClose">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                </button>
+                <div class="detail-card-img">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                    </svg>
+                </div>
+                <div class="detail-card-body">
+                    <div id="detailBadge" class="detail-type-badge"></div>
+                    <h4 id="detailName"></h4>
+                    <div class="detail-meta">
+                        <div class="detail-meta-row">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg>
+                            <span id="detailAddr"></span>
+                        </div>
+                        <div class="detail-meta-row">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg>
+                            <span id="detailHours"></span>
+                        </div>
+                        <div class="detail-meta-row">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 8v4l3 3" />
+                            </svg>
+                            <span id="detailDist"></span>
+                        </div>
+                    </div>
+                    <div class="materials-row" id="detailMaterials"></div>
+                    <div class="detail-actions">
+                        <a href="#" class="btn-dir primary" id="detailDirBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="3 11 22 2 13 21 11 13 3 11" />
+                            </svg>
+                            Directions
+                        </a>
+                        <a href="#" class="btn-dir secondary">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="12" y1="8" x2="12" y2="12" />
+                                <line x1="12" y1="16" x2="12.01" y2="16" />
+                            </svg>
+                            Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="search-box">
+                <div class="search-input-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search by name or address…"
+                        oninput="filterLocations()">
+                </div>
+                <div class="search-actions">
+                    <button class="sbtn sbtn-locate" onclick="useMyLocation()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3" />
+                            <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+                        </svg>
+                        Use My Location
+                    </button>
+                    <button class="sbtn sbtn-reset" onclick="resetFilters()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="1 4 1 10 7 10" />
+                            <path d="M3.51 15a9 9 0 1 0 .49-3.5" />
+                        </svg>
+                        Reset Filters
+                    </button>
+                </div>
+            </div>
+
+            <div class="filter-bar">
+                <span class="filter-label">Sort by</span>
+                <select class="sort-select" id="sortSelect" onchange="filterLocations()">
+                    <option value="distance">Distance</option>
+                    <option value="name">Name A–Z</option>
+                    <option value="open">Open Now</option>
+                </select>
+            </div>
+
+            <div class="filter-chips">
+                <div class="chip active c-recycle" data-type="recycle" onclick="toggleChip(this)">
+                    <div class="chip-dot" style="background:#fff;"></div>
+                    Recycling
+                </div>
+                <div class="chip active c-collect" data-type="collect" onclick="toggleChip(this)">
+                    <div class="chip-dot" style="background:#fff;"></div>
+                    Collection
+                </div>
+                <div class="chip active c-dropoff" data-type="dropoff" onclick="toggleChip(this)">
+                    <div class="chip-dot" style="background:#fff;"></div>
+                    Drop-off
+                </div>
+                <div class="chip active c-ewaste" data-type="ewaste" onclick="toggleChip(this)">
+                    <div class="chip-dot" style="background:#fff;"></div>
+                    E-Waste
+                </div>
+            </div>
+
+            <div class="locations-header">
+                <h3>Nearby Locations</h3>
+                <span class="locations-count" id="locationCount">7 found</span>
+            </div>
+
+            <div class="locations-list" id="locationsList"></div>
+        </aside>
+    </div>
+
+    <!-- LIST VIEW -->
+    <div id="listView" class="list-view-panel">
+        <div class="list-grid" id="listGrid"></div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <div class="footer-brand">
+                    <img src="{% static 'images/leaflogo.png' %}" alt="ECO Track">
+                    <span>ECO Track</span>
+                </div>
+                <p class="footer-desc">A sustainable solution for waste management and recycling for a greener future.
+                </p>
+                <div class="footer-social">
+                    <a href="#" class="fsocial">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                        </svg>
+                    </a>
+                    <a href="#" class="fsocial">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+                        </svg>
+                    </a>
+                    <a href="#" class="fsocial">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5" />
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                        </svg>
+                    </a>
+                    <a href="#" class="fsocial">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+                            <rect x="2" y="9" width="4" height="12" />
+                            <circle cx="4" cy="4" r="2" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'about' %}">About</a></li>
+                    <li><a href="{% url 'services' %}">Services</a></li>
+                    <li><a href="{% url 'reports' %}">Reports</a></li>
+                    <li><a href="{% url 'map' %}">Map</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Recycling Guide</a></li>
+                    <li><a href="#">Waste Tips</a></li>
+                    <li><a href="#">Partners</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                    <li><a href="#">Accessibility</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 ECO Track. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+    <script>
+        let LOCATIONS = [];
+        let map, markers = {}, activeFilters = new Set(["recycle", "collect", "dropoff", "ewaste"]);
+        let selectedId = null;
+
+        const TYPE_CONFIG = {
+            recycling: {
+                type: "recycle",
+                typeColor: "#2D8A3E",
+                typeBg: "#dcfce7",
+                typeLabel: "Recycling Center",
+            },
+            collection: {
+                type: "collect",
+                typeColor: "#1976D2",
+                typeBg: "#dbeafe",
+                typeLabel: "Collection Point",
+            },
+            dropoff: {
+                type: "dropoff",
+                typeColor: "#F57C00",
+                typeBg: "#ffedd5",
+                typeLabel: "Drop-off Zone",
+            },
+            ewaste: {
+                type: "ewaste",
+                typeColor: "#7B1FA2",
+                typeBg: "#f3e8ff",
+                typeLabel: "E-Waste Center",
+            }
+        };
+
+        function normalizeLocation(item, index = 0) {
+            const config = TYPE_CONFIG[item.location_type] || {
+                type: item.location_type || "recycle",
+                typeColor: "#2D8A3E",
+                typeBg: "#dcfce7",
+                typeLabel: item.type_label || "Location",
+            };
+
+            return {
+                id: item.id,
+                name: item.name,
+                type: config.type,
+                typeLabel: item.type_label || config.typeLabel,
+                typeColor: config.typeColor,
+                typeBg: config.typeBg,
+                address: item.address,
+                hours: item.opening_hours || "Not available",
+                distance: item.distance || `${((index + 1) * 0.8).toFixed(1)} mi`, distVal: item.distVal || ((index + 1) * 0.8),
+                open: item.is_open,
+                lat: parseFloat(item.latitude),
+                lng: parseFloat(item.longitude),
+                materials: item.materials_list || [],
+                nearest: index === 0,
+            };
+        }
+
+        async function loadLocations() {
+            try {
+                const response = await fetch("/api/locations/");
+
+                if (!response.ok) {
+                    throw new Error("Failed to fetch locations");
+                }
+
+                const data = await response.json();
+
+                LOCATIONS = data.map((item, index) => normalizeLocation(item, index));
+
+                if (!LOCATIONS.length) {
+                    document.getElementById("visibleCount").textContent = "0";
+                    document.getElementById("locationCount").textContent = "0 found";
+                    renderSidebarCards([]);
+                    return;
+                }
+
+                initMap();
+                filterLocations();
+            } catch (error) {
+                console.error("Error loading locations:", error);
+                const list = document.getElementById("locationsList");
+                document.getElementById("visibleCount").textContent = "0";
+                document.getElementById("locationCount").textContent = "0 found";
+                if (list) {
+                    list.innerHTML = '<div style="text-align:center;padding:2rem;color:#b91c1c;">Failed to load locations</div>';
+                }
+            }
+        }
+
+        function initMap() {
+            if (map) return;
+
+            const firstLocation = LOCATIONS[0];
+            const centerLat = firstLocation ? firstLocation.lat : 40.713;
+            const centerLng = firstLocation ? firstLocation.lng : -74.007;
+
+            map = L.map("leaflet-map", {
+                center: [centerLat, centerLng],
+                zoom: 13,
+                zoomControl: true,
+                attributionControl: true,
+            });
+
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+                subdomains: 'abcd',
+                maxZoom: 19,
+                attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
+            }).addTo(map);
+
+            LOCATIONS.forEach(loc => addMarker(loc));
+        }
+
+        function makeIcon(loc) {
+            const typeClass = {
+                recycle: "marker-recycle",
+                collect: "marker-collect",
+                dropoff: "marker-dropoff",
+                ewaste: "marker-ewaste",
+            }[loc.type];
+
+            return L.divIcon({
+                className: "",
+                html: `<div class="custom-marker ${typeClass}"></div>`,
+                iconSize: [32, 32],
+                iconAnchor: [16, 16],
+                popupAnchor: [0, -16],
+            });
+        }
+
+        function addMarker(loc) {
+            const marker = L.marker([loc.lat, loc.lng], { icon: makeIcon(loc) }).addTo(map);
+
+            const popupHtml = `
+        <div style="padding:10px;min-width:200px;">
+            <h4 style="margin:0 0 5px;font-family:DM Serif Display;font-size:1rem;">${loc.name}</h4>
+            <p style="margin:0 0 5px;font-size:.8rem;color:#5a7265;">${loc.address}</p>
+            <div style="display:flex;gap:10px;align-items:center;">
+                <span style="font-size:.75rem;padding:2px 8px;border-radius:10px;background:${loc.open ? "#dcfce7" : "#fee2e2"};color:${loc.open ? "#166534" : "#991b1b"};">
+                    ${loc.open ? "Open" : "Closed"}
+                </span>
+                <span style="font-size:.75rem;color:#5a7265;">${loc.distance}</span>
+            </div>
+        </div>
+    `;
+
+            marker.bindPopup(popupHtml);
+            marker.on("click", () => showDetail(loc.id));
+
+            markers[loc.id] = marker;
+        }
+        function showDetail(id) {
+            const loc = LOCATIONS.find(l => l.id === id);
+            if (!loc) return;
+
+            selectedId = id;
+
+            document.getElementById("detailName").textContent = loc.name;
+            document.getElementById("detailAddr").textContent = loc.address;
+            document.getElementById("detailHours").textContent = loc.hours;
+            document.getElementById("detailDist").textContent = loc.distance + " away";
+
+            const badge = document.getElementById("detailBadge");
+            badge.textContent = loc.typeLabel;
+            badge.style.background = loc.typeBg;
+            badge.style.color = loc.typeColor;
+
+            document.getElementById("detailMaterials").innerHTML = loc.materials.map(m =>
+                `<span class="material-tag">${m}</span>`
+            ).join("");
+
+            document.getElementById("detailDirBtn").href =
+                `https://www.google.com/maps/dir/?api=1&destination=${loc.lat},${loc.lng}`;
+            document.getElementById("detailDirBtn").target = "_blank";
+
+            document.getElementById("detailCard").classList.add("visible");
+
+            document.querySelectorAll(".loc-card").forEach(c => c.classList.remove("selected"));
+            const sCard = document.getElementById("loc-" + id);
+            if (sCard) {
+                sCard.classList.add("selected");
+                sCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+
+            if (map) map.panTo([loc.lat, loc.lng], { animate: true });
+        }
+
+        const detailCloseBtn = document.getElementById("detailClose");
+        if (detailCloseBtn) {
+            detailCloseBtn.addEventListener("click", () => {
+                document.getElementById("detailCard").classList.remove("visible");
+                document.querySelectorAll(".loc-card").forEach(c => c.classList.remove("selected"));
+                selectedId = null;
+            });
+        }
+
+        function renderSidebarCards(locs) {
+            const list = document.getElementById("locationsList");
+            document.getElementById("locationCount").textContent = locs.length + " found";
+            document.getElementById("visibleCount").textContent = locs.length;
+
+            if (!locs.length) {
+                list.innerHTML = '<div style="text-align:center;padding:2rem;color:#5a7265;">No locations found</div>';
+                return;
+            }
+
+            list.innerHTML = locs.map(loc => `
+        <div class="loc-card${selectedId === loc.id ? " selected" : ""}" id="loc-${loc.id}" onclick="selectCard(${loc.id})">
+            ${loc.nearest ? '<div class="nearest-ribbon">Nearest</div>' : ""}
+            <div class="loc-card-top">
+                <span class="loc-type-badge" style="background:${loc.typeBg};color:${loc.typeColor};">
+                    ${loc.typeLabel}
+                </span>
+                <span class="open-badge ${loc.open ? "open" : "closed"}">
+                    <span class="open-badge-dot"></span>
+                    ${loc.open ? "Open" : "Closed"}
+                </span>
+            </div>
+            <div class="loc-name">${loc.name}</div>
+            <div class="loc-addr">${loc.address}</div>
+            <div class="loc-meta-row">
+                <span class="loc-distance">${loc.distance}</span>
+                <span class="loc-hours">${loc.hours}</span>
+            </div>
+            <div class="loc-tags">
+                ${loc.materials.slice(0, 3).map(m => `<span class="loc-tag">${m}</span>`).join("")}
+            </div>
+            <div class="loc-actions">
+                <button class="loc-btn primary" onclick="event.stopPropagation();getDirections(${loc.id})">Directions</button>
+                <button class="loc-btn secondary" onclick="event.stopPropagation();showDetail(${loc.id})">Details</button>
+            </div>
+        </div>
+    `).join("");
+        }
+
+        function selectCard(id) {
+            if (map && markers[id]) {
+                const loc = LOCATIONS.find(l => l.id === id);
+                map.panTo([loc.lat, loc.lng], { animate: true });
+                markers[id].openPopup();
+            }
+            showDetail(id);
+        }
+
+        function filterLocations() {
+            const query = document.getElementById("searchInput").value.toLowerCase();
+            const sort = document.getElementById("sortSelect").value;
+
+            let filtered = LOCATIONS.filter(loc => {
+                const matchType = activeFilters.has(loc.type);
+                const matchQ = !query ||
+                    loc.name.toLowerCase().includes(query) ||
+                    loc.address.toLowerCase().includes(query);
+                return matchType && matchQ;
+            });
+
+            if (sort === "distance") filtered.sort((a, b) => a.distVal - b.distVal);
+            if (sort === "name") filtered.sort((a, b) => a.name.localeCompare(b.name));
+            if (sort === "open") filtered.sort((a, b) => (b.open ? 1 : 0) - (a.open ? 1 : 0));
+
+            renderSidebarCards(filtered);
+
+            LOCATIONS.forEach(loc => {
+                if (markers[loc.id]) {
+                    if (filtered.find(f => f.id === loc.id)) {
+                        if (!map.hasLayer(markers[loc.id])) markers[loc.id].addTo(map);
+                    } else {
+                        if (map.hasLayer(markers[loc.id])) map.removeLayer(markers[loc.id]);
+                    }
+                }
+            });
+        }
+
+        function toggleChip(el) {
+            const type = el.dataset.type;
+            el.classList.toggle("active");
+
+            if (activeFilters.has(type)) activeFilters.delete(type);
+            else activeFilters.add(type);
+
+            filterLocations();
+        }
+
+        function resetFilters() {
+            document.getElementById("searchInput").value = "";
+            document.getElementById("sortSelect").value = "distance";
+            activeFilters = new Set(["recycle", "collect", "dropoff", "ewaste"]);
+            document.querySelectorAll(".chip").forEach(c => c.classList.add("active"));
+            filterLocations();
+        }
+
+        function useMyLocation() {
+            if (!navigator.geolocation) {
+                alert("Geolocation not supported");
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(pos => {
+                if (map) {
+                    map.setView([pos.coords.latitude, pos.coords.longitude], 14);
+                }
+            }, () => {
+                alert("Unable to get location");
+            });
+        }
+
+        function getDirections(id) {
+            const loc = LOCATIONS.find(l => l.id === id);
+            if (loc) {
+                window.open(`https://www.google.com/maps/dir/?api=1&destination=${loc.lat},${loc.lng}`, "_blank");
+            }
+        }
+
+        const navToggle = document.getElementById("navToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        if (navToggle && navLinks) {
+            navToggle.addEventListener("click", () => {
+                navLinks.classList.toggle("open");
+            });
+
+            document.addEventListener("click", e => {
+                if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
+                    navLinks.classList.remove("open");
+                }
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            loadLocations();
+        });
+    </script>
+</body>
+
+</html>

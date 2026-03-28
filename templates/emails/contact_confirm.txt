@@ -1,0 +1,15 @@
+Hello {{ msg.full_name }},
+
+✅ Message Sent Successfully!
+
+Subject: {{ msg.subject }}
+
+Summary:
+{{ msg.message }}
+
+Links:
+- Back to Home: {{ home_url }}
+- Send Another Message: {{ contact_url }}
+
+Thanks,
+{{ site_name }}

@@ -1,0 +1,206 @@
+{% load static %} 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Sent Successfully</title>
+</head>
+
+<body
+    style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color: #f8faf9;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #f8faf9; padding: 20px 0;">
+        <tr>
+            <td align="center">
+                <!-- Main Container -->
+                <table width="600" cellpadding="0" cellspacing="0" border="0"
+                    style="max-width: 600px; background-color: #ffffff; border-radius: 16px; box-shadow: 0 20px 60px rgba(45, 95, 63, 0.15); overflow: hidden;">
+
+                    <!-- Header Section -->
+                    <tr>
+                        <td 
+                            style="background: linear-gradient(135deg, #2d5f3f 0%, #3d7a50 100%); padding: 40px 30px; text-align: center;">
+                            <!-- Success Icon -->
+                            <table width="80" cellpadding="0" cellspacing="0" border="0" align="center"
+                                style="margin-bottom: 20px;">
+                                
+                            </table>
+
+                            <!-- Header Text -->
+                            <h1
+                                style="margin: 0 0 12px 0; font-size: 32px; font-weight: 700; color: #ffffff; font-family: Georgia, serif; letter-spacing: -0.5px;">
+                                Message Sent Successfully!
+                            </h1>
+                            <p style="margin: 0; color: rgba(255, 255, 255, 0.9); font-size: 16px; font-weight: 400;">
+                                We've received your message and will respond soon
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- Content Section -->
+                    <tr>
+                        <td style="padding: 40px 30px;">
+
+                            <!-- Message Summary Box -->
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0"
+                                style="background-color:#e8f3ed; border-left:4px solid #c5a572; border-radius:8px; margin-bottom:32px;">
+                                <tr>
+                                    <td style="padding:24px;">
+                                        <h2
+                                            style="margin:0 0 16px 0; font-size:18px; font-weight:600; color:#2d5f3f; font-family:Georgia, serif;">
+                                            Message Summary
+                                        </h2>
+
+                                        <!-- Name Row -->
+                                        <table width="100%" cellpadding="0" cellspacing="0" border="0"
+                                            style="margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid rgba(45,95,63,0.1);">
+                                            <tr>
+                                                <td style="font-weight:500; color:#666666; font-size:14px;">Name:</td>
+                                                <td align="right"
+                                                    style="color:#1a1a1a; font-weight:500; font-size:14px;">
+                                                    {{ msg.full_name }}
+                                                </td>
+                                            </tr>
+                                        </table>
+
+                                        <!-- Subject Row -->
+                                        <table width="100%" cellpadding="0" cellspacing="0" border="0"
+                                            style="margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid rgba(45,95,63,0.1);">
+                                            <tr>
+                                                <td style="font-weight:500; color:#666666; font-size:14px;">Subject:
+                                                </td>
+                                                <td align="right"
+                                                    style="color:#1a1a1a; font-weight:500; font-size:14px;">
+                                                    {{ msg.subject }}
+                                                </td>
+                                            </tr>
+                                        </table>
+
+                                        <!-- Status Row (UNDER SUBJECT & INSIDE BOX) -->
+                                        <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                            <tr>
+                                                <td style="font-weight:500; color:#666666; font-size:14px;">Status:</td>
+                                                <td align="right"
+                                                    style="color:#1a1a1a; font-weight:500; font-size:14px;">
+                                                    {{ msg.status|default:"New" }}
+                                                </td>
+                                            </tr>
+                                        </table>
+
+                                    </td>
+                                </tr>
+                            </table>
+
+
+
+                            <!-- Info Box -->
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0"
+                                style="background-color: #fef9f3; border: 1px solid #f0e6d7; border-radius: 8px; margin-bottom: 32px;">
+                                <tr>
+                                    <td
+                                        style="padding: 20px; color: #1a1a1a; font-size: 14px; line-height: 1.6; text-align:center;">
+
+                                        <strong>What happens next?</strong><br>
+                                        Our team will review your message and get back to you within 24
+                                        hours during business days.
+
+                                    </td>
+                                </tr>
+                            </table>
+
+
+                            <!-- Buttons -->
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                    <td align="center" style="padding-bottom: 12px;">
+                                        <a href="{{ home_url }}"
+                                            style="display: inline-block; padding: 14px 40px; background-color: #2d5f3f; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 500; font-size: 15px; box-shadow: 0 4px 12px rgba(45, 95, 63, 0.2);">
+                                            Back to Home
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="center">
+                                        <a href="{{ contact_url }}"
+                                            style="display: inline-block; padding: 12px 40px; background-color: #ffffff; color: #2d5f3f; text-decoration: none; border-radius: 8px; border: 2px solid #2d5f3f; font-weight: 500; font-size: 15px;">
+                                            Send Another Message
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+
+                        </td>
+                    </tr>
+
+                    <!-- Footer Section -->
+                    <tr>
+                        <td
+                            style="background-color: #2d5f3f; padding: 32px 30px; color: rgba(255, 255, 255, 0.8); font-size: 13px;">
+
+                            <!-- Footer Content -->
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 20px;">
+                                <tr>
+                                    <!-- Quick Links -->
+                                    <td valign="top" width="33%" style="padding-right: 15px;">
+                                        <h3
+                                            style="margin: 0 0 12px 0; color: #ffffff; font-size: 14px; font-weight: 600; font-family: Georgia, serif;">
+                                            Quick Links</h3>
+                                        <a href="#"
+                                            style="display: block; color: rgba(255, 255, 255, 0.8); text-decoration: none; margin-bottom: 8px;">Home</a>
+                                        <a href="#"
+                                            style="display: block; color: rgba(255, 255, 255, 0.8); text-decoration: none; margin-bottom: 8px;">About</a>
+                                        <a href="#"
+                                            style="display: block; color: rgba(255, 255, 255, 0.8); text-decoration: none;">Services</a>
+                                    </td>
+
+                                    <!-- Resources -->
+                                    <td valign="top" width="33%" style="padding-right: 15px;">
+                                        <h3
+                                            style="margin: 0 0 12px 0; color: #ffffff; font-size: 14px; font-weight: 600; font-family: Georgia, serif;">
+                                            Resources</h3>
+                                        <a href="#"
+                                            style="display: block; color: rgba(255, 255, 255, 0.8); text-decoration: none; margin-bottom: 8px;">Recycling
+                                            Guide</a>
+                                        <a href="#"
+                                            style="display: block; color: rgba(255, 255, 255, 0.8); text-decoration: none; margin-bottom: 8px;">Waste
+                                            Management Tips</a>
+                                        <a href="#"
+                                            style="display: block; color: rgba(255, 255, 255, 0.8); text-decoration: none;">Partners</a>
+                                    </td>
+
+                                    <!-- Legal -->
+                                    <td valign="top" width="33%">
+                                        <h3
+                                            style="margin: 0 0 12px 0; color: #ffffff; font-size: 14px; font-weight: 600; font-family: Georgia, serif;">
+                                            Legal</h3>
+                                        <a href="#"
+                                            style="display: block; color: rgba(255, 255, 255, 0.8); text-decoration: none; margin-bottom: 8px;">Privacy
+                                            Policy</a>
+                                        <a href="#"
+                                            style="display: block; color: rgba(255, 255, 255, 0.8); text-decoration: none;">Terms
+                                            of Service</a>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Footer Bottom -->
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0"
+                                style="border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: 20px;">
+                                <tr>
+                                    <td align="center" style="color: rgba(255, 255, 255, 0.8);">
+                                        © 2026 ECO Track. All rights reserved.
+                                    </td>
+                                </tr>
+                            </table>
+
+                        </td>
+                    </tr>
+
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

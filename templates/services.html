@@ -1,0 +1,548 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECO Track — Services</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --green-dark: #1c4d2e;
+            --green-mid: #2e7d4f;
+            --green-accent: #3aaa5c;
+            --green-hero-bg: #dff0e3;
+            --text-dark: #111a14;
+            --text-mid: #3d4f42;
+            --text-muted: #6b7f70;
+            --white: #ffffff;
+            --border: #cce4d4;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text-dark);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Fraunces', serif;
+        }
+
+        /* NAV - Same as home page */
+        .navbar-custom {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            font-family: 'Fraunces', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--green-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-mid);
+            transition: color .2s;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: var(--green-accent);
+        }
+
+        .nav-links a.active {
+            color: var(--green-accent);
+            font-weight: 700;
+        }
+
+        /* YOUR EXACT SVG NAV ICONS - UNCHANGED */
+        .nav-icons {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .nav-icons a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .nav-icons a:hover {
+            opacity: 0.6;
+        }
+
+        /* HERO - Matching home page style */
+        .hero {
+            background: var(--white);
+            padding: 110px 0 50px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Fraunces', serif;
+            font-weight: 900;
+            font-size: clamp(28px, 4vw, 46px);
+            line-height: 1.15;
+            color: var(--green-accent);
+            margin-bottom: 18px;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-mid);
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        /* SERVICES - Matching home page cards */
+        .services-section {
+            padding: 40px 0 80px;
+            background: var(--white);
+        }
+
+        /* YOUR EXACT CARD STYLING - PRESERVED */
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px 22px 26px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 14px;
+            transition: transform .2s, box-shadow .2s;
+            height: 100%;
+        }
+
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            height: 100%;
+        }
+
+        .card:hover,
+        .card-link:hover .card {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(30, 80, 50, 0.1);
+        }
+
+        .card .icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 40px;
+        }
+
+        /* YOUR EXACT SVG FILTER - PRESERVED */
+        .card .icon img {
+            width: 36px;
+            height: 36px;
+            filter: invert(55%) sepia(60%) saturate(400%) hue-rotate(95deg) brightness(90%);
+        }
+
+        .card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.3;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        /* YOUR EXACT CARD IMAGES - PRESERVED */
+        .card .card-img {
+            width: 100%;
+            height: 160px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #e5e7eb;
+        }
+
+        .card .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: none;
+        }
+
+        .card p {
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--text-muted);
+            flex: 1;
+        }
+
+        .btn-contact {
+            background: var(--green-mid);
+            color: white;
+            border: none;
+            padding: 11px 28px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: background .2s, transform .15s;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 6px;
+        }
+
+        .btn-contact:hover {
+            background: var(--green-dark);
+            transform: translateY(-1px);
+            color: white;
+        }
+
+        /* FOOTER - Matching home page */
+        footer {
+            background: var(--green-dark);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 56px 0 0;
+        }
+
+        .footer-brand p {
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.6);
+            max-width: 200px;
+        }
+
+        /* YOUR EXACT FOOTER SOCIAL SVGs - UNCHANGED */
+        .footer-socials {
+            display: flex;
+            gap: 10px;
+        }
+
+        .footer-socials a {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity .2s;
+        }
+
+        .footer-socials a:hover {
+            opacity: 0.7;
+        }
+
+        .footer-socials svg {
+            width: 16px;
+            height: 16px;
+            fill: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-col h4 {
+            font-size: 13px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 14px;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-col ul li a {
+            text-decoration: none;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            transition: color .2s;
+        }
+
+        .footer-col ul li a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 20px 0;
+            text-align: left;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* ANIMATIONS - Matching home page */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp .7s ease both;
+        }
+
+        .delay-1 { animation-delay: .15s; }
+
+        /* RESPONSIVE */
+        @media (max-width: 991px) {
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 100px 0 40px;
+            }
+
+            .services-section {
+                padding: 30px 0 60px;
+            }
+
+            .card {
+                margin-bottom: 20px;
+            }
+
+            footer {
+                padding: 40px 0 0;
+            }
+
+            .footer-bottom {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV - Matching home page structure -->
+    <nav class="navbar-custom">
+        <div class="container h-100">
+            <div class="d-flex justify-content-between align-items-center h-100">
+                <a class="nav-logo" href="{% url 'home' %}">
+                    <img src="{% static 'images/leaflogo.png' %}" alt="ECO Track Logo">
+                    ECO Track
+                </a>
+                
+                <ul class="nav-links d-none d-lg-flex">
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'about' %}">About</a></li>
+                    <li><a class="active" href="{% url 'services' %}">Services</a></li>
+                    <li><a href="{% url 'reports' %}">Reports</a></li>
+                    <li><a href="{% url 'map' %}">Map</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+                
+                <!-- YOUR EXACT SVG NAV ICONS - UNCHANGED -->
+                <div class="nav-icons">
+                    <a href="#">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M15.953 15.953C16.3191 15.5869 16.8981 15.5643 17.2909 15.8847L17.3671 15.953L21.7069 20.2929L21.7763 20.369C22.0963 20.7618 22.0729 21.3409 21.7069 21.7069C21.3409 22.0729 20.7618 22.0963 20.369 21.7763L20.2929 21.7069L15.953 17.3671L15.8847 17.2909C15.5643 16.8981 15.5869 16.3191 15.953 15.953Z" fill="#686583" />
+                            <path d="M18 11C18 7.13401 14.866 4 11 4C7.13401 4 4 7.13401 4 11C4 14.866 7.13401 18 11 18C14.866 18 18 14.866 18 11ZM20 11C20 15.9706 15.9706 20 11 20C6.02944 20 2 15.9706 2 11C2 6.02944 6.02944 2 11 2C15.9706 2 20 6.02944 20 11Z" fill="#686583" />
+                        </svg>
+                    </a>
+                    <a href="{% url 'login' %}">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M18 21V19C18 18.2044 17.6837 17.4415 17.1211 16.8789C16.6289 16.3867 15.9835 16.0829 15.2969 16.0146L15 16H9C8.20435 16 7.44152 16.3163 6.87891 16.8789C6.3163 17.4415 6 18.2044 6 19V21C6 21.5523 5.55228 22 5 22C4.44772 22 4 21.5523 4 21V19C4 17.6739 4.52716 16.4025 5.46484 15.4648C6.40253 14.5272 7.67392 14 9 14H15L15.248 14.0059C16.4838 14.0672 17.6561 14.5858 18.5352 15.4648C19.4728 16.4025 20 17.6739 20 19V21C20 21.5523 19.5523 22 19 22C18.4477 22 18 21.5523 18 21Z" fill="#686583" />
+                            <path d="M15 7C15 5.34315 13.6569 4 12 4C10.3431 4 9 5.34315 9 7C9 8.65685 10.3431 10 12 10C13.6569 10 15 8.65685 15 7ZM17 7C17 9.76142 14.7614 12 12 12C9.23858 12 7 9.76142 7 7C7 4.23858 9.23858 2 12 2C14.7614 2 17 4.23858 17 7Z" fill="#686583" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="animate-fade-up">Our Comprehensive Waste<br>Management Services</h1>
+            <p class="animate-fade-up delay-1">The Eco Track is dedicated to the revolution of how the community manage waste. Explore our integrated solutions designed for efficiency, stability and community engagement.</p>
+        </div>
+    </section>
+
+    <!-- SERVICES - Your exact images preserved -->
+    <section class="services-section">
+        <div class="container">
+            <div class="row g-4 justify-content-center">
+                
+                <!-- Card 1 - YOUR EXACT IMAGES -->
+                <div class="col-md-4 animate-fade-up">
+                    <a class="card-link" href="{% url 'waste_service' %}">
+                        <div class="card">
+                            <div class="icon">
+                                <img src="{% static 'icons/box.svg' %}" alt="Waste Collection">
+                            </div>
+                            <h3>Efficient Waste Collection</h3>
+                            <div class="card-img">
+                                <img src="{% static 'images/hq.jpg' %}" alt="Waste Collection">
+                            </div>
+                            <p>Streamlined residential and commercial waste pickup services, ensuring timely and responsible disposal tailored to your community's needs.</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Card 2 - YOUR EXACT IMAGES -->
+                <div class="col-md-4 animate-fade-up delay-1">
+                    <a class="card-link" href="{% url 'recycling_service' %}">
+                        <div class="card">
+                            <div class="icon">
+                                <img src="{% static 'icons/recycle.svg' %}" alt="Recycling Centers">
+                            </div>
+                            <h3>Accessible Recycling Centers</h3>
+                            <div class="card-img">
+                                <img src="{% static 'images/fir.png' %}" alt="Recycling Centers">
+                            </div>
+                            <p>Locate and utilize our state-of-the-art recycling facilities for plastics, paper, glass, and electronics, contributing to a circular economy.</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Card 3 - YOUR EXACT IMAGES -->
+                <div class="col-md-4 animate-fade-up delay-1">
+                    <div class="card">
+                        <div class="icon">
+                            <img src="{% static 'icons/phone.svg' %}" alt="Phone">
+                        </div>
+                        <h3>Report &amp; Request Services</h3>
+                        <div class="card-img">
+                            <img src="{% static 'images/sec.png' %}" alt="Report Services">
+                        </div>
+                        <p>By ensuring faster answers, easily report illegal dumping through our dedicated civil request portal, request special pickups, or inquire about our services.</p>
+                        <a href="{% url 'contact' %}" class="btn-contact">Contact Us</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER - Matching home page with YOUR EXACT SVGs -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                
+                <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
+                    <div class="footer-brand">
+                        <p>A sustainable solution for waste management and recycling.</p>
+                        <!-- YOUR EXACT FOOTER SOCIAL SVGs - UNCHANGED -->
+                        <div class="footer-socials">
+                            <a href="#"><svg viewBox="0 0 24 24">
+                                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+                            </svg></a>
+                            <a href="#"><svg viewBox="0 0 24 24">
+                                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" />
+                            </svg></a>
+                            <a href="#"><svg viewBox="0 0 24 24">
+                                <path d="M17 2H7a5 5 0 00-5 5v10a5 5 0 005 5h10a5 5 0 005-5V7a5 5 0 00-5-5zm3 15a3 3 0 01-3 3H7a3 3 0 01-3-3V7a3 3 0 013-3h10a3 3 0 013 3v10zm-9-9.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9zm0 7.5a3 3 0 110-6 3 3 0 010 6zm4.5-8a1 1 0 100 2 1 1 0 000-2z" />
+                            </svg></a>
+                            <a href="#"><svg viewBox="0 0 24 24">
+                                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zm2-7a2 2 0 110 4 2 2 0 010-4z" />
+                            </svg></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <div class="footer-col">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="{% url 'home' %}">Home</a></li>
+                            <li><a href="{% url 'about' %}">About</a></li>
+                            <li><a href="{% url 'services' %}">Services</a></li>
+                            <li><a href="{% url 'reports' %}">Reports</a></li>
+                            <li><a href="{% url 'map' %}">Map</a></li>
+                            <li><a href="{% url 'contact' %}">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <div class="footer-col">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="{% url 'recycling_service' %}">Recycling Guide</a></li>
+                            <li><a href="{% url 'about' %}">Waste Management Tips</a></li>
+                            <li><a href="{% url 'about' %}">Partners</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <div class="footer-col">
+                        <h4>Legal</h4>
+                        <ul>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="footer-bottom">&copy; 2026 ECO Track. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
